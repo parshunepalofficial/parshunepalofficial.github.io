@@ -742,7 +742,7 @@ $("#year").textContent=new Date().getFullYear();
    IMAGE SETS — wired by exact name; .jpg tried first, then .jpeg
    (covers b58–b68, b74, b75, b90, b91 which are .jpeg)
 ================================================================ */
-function imgCandidates(base){return [base+".jpg",base+".jpeg",base+".JFIF"];}
+function imgCandidates(base){return [base+".jpg",base+".jpeg",base+".jfif"];}
 const A_IMGS = Array.from({length:19},(_,i)=>({base:"a"+(i+1),label:"व्यक्तिगत क्षण "+(i+1)+" / 19"}));
 const B_IMGS = Array.from({length:93},(_,i)=>({base:"b"+(i+1),label:"नगरका विकासका काम · फोटो "+(i+1)+" / 93"}));
 const SPOT = B_IMGS.slice(0,8); /* auto spotlight: first 8 work photos */
