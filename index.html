@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Parshu Nepal — Mayor, Mahalaxmi Municipality, Dhankuta. Official personal website: vision, work, gallery and contact." />
+<title>पर्शु नेपाल |  मेयर, महालक्ष्मी नगरपालिका, धनकुटा</title>
+<style>
+/* ============ 2026 Tactile Neo-Editorial & Luminous Bento ============ */
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface-2:#f1ede4;
+  --ink:#141821; --ink-2:#454b58; --ink-3:#6d7482;
+  --line:rgba(20,24,33,.10);
+  --cobalt:#2b4bd8; --indigo:#4f46e5; --emerald:#0d9d76; --teal:#0ea5a5;
+  --amber:#f59e0b; --coral:#ef6351; --violet:#8b5cf6; --magenta:#d946ef;
+  --glass:rgba(255,255,255,.62);
+  --shadow:0 10px 30px rgba(20,24,33,.08), 0 2px 8px rgba(20,24,33,.05);
+  --shadow-lg:0 24px 60px rgba(20,24,33,.14);
+  --r-lg:22px; --r-md:16px;
+  --ease:cubic-bezier(.22,.9,.28,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --nav-bg:rgba(247,244,238,.82);
+  --mesh-1:rgba(43,75,216,.18); --mesh-2:rgba(13,157,118,.16);
+  --mesh-3:rgba(245,158,11,.16); --mesh-4:rgba(139,92,246,.14);
+}
+html[data-theme="dark"]{
+  --bg:#0c0f16; --surface:#151a24; --surface-2:#1b2130;
+  --ink:#f2f4f8; --ink-2:#b8bfcc; --ink-3:#8b93a4;
+  --line:rgba(255,255,255,.10); --glass:rgba(21,26,36,.6);
+  --shadow:0 10px 30px rgba(0,0,0,.4); --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+  --nav-bg:rgba(12,15,22,.82);
+  --mesh-1:rgba(43,75,216,.28); --mesh-2:rgba(13,157,118,.22);
+  --mesh-3:rgba(245,158,11,.14); --mesh-4:rgba(139,92,246,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;
+  transition:background .4s var(--ease),color .4s var(--ease)}
+html[lang="zh"] body{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+html[lang="ja"] body{font-family:Inter,"Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+html[lang="ko"] body{font-family:Inter,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+::selection{background:var(--cobalt);color:#fff}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;border-radius:6px}
+.container{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
+
+/* ---------- circular pro preloader ---------- */
+#preloader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0c0f16,#1a1f2e);
+  transition:opacity .6s var(--ease),visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+.pre-inner{text-align:center;color:#fff}
+.pre-ring{position:relative;width:120px;height:120px;margin:0 auto 1.4rem}
+.pre-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pre-ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.pre-ring .track{stroke:rgba(255,255,255,.12)}
+.pre-ring .bar{stroke:url(#preGrad);stroke-dasharray:314;stroke-dashoffset:314;
+  transition:stroke-dashoffset .3s ease;filter:drop-shadow(0 0 8px rgba(43,75,216,.8))}
+.pre-ring .spin{position:absolute;inset:10px;border-radius:50%;
+  border:2px solid transparent;border-top-color:rgba(139,92,246,.9);
+  border-right-color:rgba(14,165,165,.9);animation:spin 1s linear infinite}
+.pre-pct{position:absolute;inset:0;display:grid;place-items:center;
+  font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.pre-inner p{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- scroll progress + cursor glow ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1500;
+  background:linear-gradient(90deg,var(--cobalt),var(--teal),var(--amber),var(--magenta))}
+#glow{position:fixed;width:480px;height:480px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,var(--mesh-4),transparent 60%);filter:blur(60px);
+  transform:translate(-50%,-50%)}
+
+/* ---------- nav ---------- */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:900;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:var(--nav-bg);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.scrolled{border-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;text-decoration:none}
+.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;
+  font-size:.95rem;background:linear-gradient(135deg,var(--cobalt),var(--violet));
+  box-shadow:0 4px 14px rgba(43,75,216,.35)}
+.brand small{display:block;font-size:.68rem;font-weight:600;color:var(--ink-3);letter-spacing:.04em}
+nav.links{display:flex;gap:1.4rem;align-items:center}
+nav.links a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--ink-2);padding:.5rem .2rem;position:relative}
+nav.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--cobalt),var(--teal));transition:width .25s var(--ease)}
+nav.links a:hover,nav.links a.active{color:var(--ink)}
+nav.links a:hover::after,nav.links a.active::after{width:100%}
+.nav-actions{display:flex;gap:.5rem;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:1rem;color:var(--ink);
+  position:relative;overflow:hidden;
+  transition:transform .2s var(--ease),box-shadow .2s}
+.icon-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.icon-btn:active{transform:scale(.94)}
+#langBtn{font-weight:800;font-size:.8rem}
+#menuBtn{display:none}
+.mobile-menu{flex-direction:column;padding:0 0;gap:.15rem;max-height:0;overflow:hidden;
+  transition:max-height .4s var(--ease)}
+.mobile-menu.open{max-height:440px}
+.mobile-menu a{text-decoration:none;font-weight:700;padding:.85rem .6rem;border-radius:10px;color:var(--ink-2)}
+.mobile-menu a:hover{background:var(--surface-2);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:9.5rem 0 4.5rem;overflow:hidden}
+.mesh{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.mesh::before,.mesh::after{content:"";position:absolute;border-radius:50%;filter:blur(80px)}
+.mesh::before{width:60vw;height:60vw;max-width:720px;max-height:720px;top:-18%;right:-10%;
+  background:radial-gradient(circle,var(--mesh-1),transparent 65%)}
+.mesh::after{width:50vw;height:50vw;max-width:600px;max-height:600px;bottom:-25%;left:-12%;
+  background:radial-gradient(circle,var(--mesh-2),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);
+  font-size:.8rem;font-weight:700}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(13,157,118,.45)}70%{box-shadow:0 0 0 10px rgba(13,157,118,0)}100%{box-shadow:0 0 0 0 rgba(13,157,118,0)}}
+.hero h1{font-size:clamp(2.2rem,6.2vw,4.4rem);margin:1.1rem 0 .5rem}
+.grad{background:linear-gradient(92deg,var(--cobalt),var(--teal) 45%,var(--amber));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tagline{font-size:clamp(1.02rem,2vw,1.25rem);color:var(--ink-2);max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.95rem 1.7rem;border-radius:14px;font-weight:700;font-size:.95rem;text-decoration:none;
+  border:none;cursor:pointer;overflow:hidden;min-height:44px;
+  transition:transform .2s var(--ease),box-shadow .25s,opacity .2s}
+.btn:active{transform:scale(.96)}
+.btn.loading{opacity:.75;pointer-events:none}
+.btn.loading::after{content:"";width:16px;height:16px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+.btn-primary{color:#fff;background:linear-gradient(135deg,var(--cobalt),var(--indigo));
+  box-shadow:0 8px 24px rgba(43,75,216,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(43,75,216,.45)}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn-wa{color:#fff;background:linear-gradient(135deg,#16a34a,#0d9d76);
+  box-shadow:0 8px 24px rgba(13,157,118,.35)}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,157,118,.5)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);
+  animation:rip .6s ease-out forwards;pointer-events:none}
+.btn-ghost .ripple,.icon-btn .ripple{background:rgba(43,75,216,.25)}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.hero-facts{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.4rem}
+.fact b{display:block;font-size:1.5rem;background:linear-gradient(90deg,var(--ink),var(--ink-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.fact span{font-size:.76rem;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.portrait-wrap{position:relative;display:grid;place-items:center}
+.portrait{width:min(380px,100%);aspect-ratio:4/5;border-radius:26px;overflow:hidden;position:relative;
+  border:1px solid var(--line);box-shadow:var(--shadow-lg);
+  transition:transform .5s var(--ease)}
+.portrait:hover{transform:rotate(-1.2deg) scale(1.02)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait .badge{position:absolute;bottom:1rem;left:1rem;right:1rem;padding:.8rem 1rem;border-radius:14px;
+  background:rgba(12,15,22,.65);backdrop-filter:blur(10px);color:#fff;font-size:.85rem;font-weight:600;
+  display:flex;align-items:center;gap:.6rem}
+.portrait .badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399;flex:none}
+.float-tag{position:absolute;padding:.5rem .9rem;border-radius:12px;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);font-size:.78rem;font-weight:700;
+  animation:floaty 5s ease-in-out infinite}
+.float-tag.t1{top:6%;left:-4%;color:var(--cobalt)}
+.float-tag.t2{bottom:20%;right:-6%;animation-delay:-2.5s;color:var(--emerald)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- sections ---------- */
+section{padding:4.5rem 0}
+.sec-head{margin-bottom:2.4rem;max-width:680px}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--cobalt),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head h2{font-size:clamp(1.75rem,4vw,2.55rem);margin-top:.4rem}
+.sec-head p{color:var(--ink-2);margin-top:.6rem}
+
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
+.b-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:1.5rem;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.b-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;
+  background:linear-gradient(120deg,var(--cobalt),var(--teal),var(--amber));
+  -webkit-mask-composite:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .3s;pointer-events:none}
+.b-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.b-card:hover::before{opacity:1}
+.b-card h3{font-size:1.1rem;margin-bottom:.45rem}
+.b-card p{color:var(--ink-2);font-size:.92rem}
+.b-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;margin-bottom:1rem}
+.b-a,.b-b{grid-column:span 3}.b-c,.b-d,.b-e{grid-column:span 2}
+.b-metric{font-size:2.1rem;font-weight:800;background:linear-gradient(90deg,var(--cobalt),var(--teal));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.i-blue{background:rgba(43,75,216,.12)}.i-green{background:rgba(13,157,118,.12)}
+.i-amber{background:rgba(245,158,11,.14)}.i-violet{background:rgba(139,92,246,.12)}
+.i-coral{background:rgba(239,99,81,.13)}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;margin-left:.4rem;padding-left:1.8rem;border-left:2px solid var(--line)}
+.tl-item{position:relative;padding-bottom:2rem}
+.tl-item::before{content:"";position:absolute;left:-2.45rem;top:.3rem;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--cobalt)}
+.tl-item:nth-child(2)::before{border-color:var(--teal)}
+.tl-item:nth-child(3)::before{border-color:var(--amber)}
+.tl-item:nth-child(4)::before{border-color:var(--violet)}
+.tl-item time{font-size:.78rem;font-weight:700;color:var(--ink-3);letter-spacing:.06em}
+.tl-item h3{font-size:1.05rem;margin:.2rem 0}
+.tl-item p{color:var(--ink-2);font-size:.92rem;max-width:62ch}
+
+/* ---------- auto spotlight slider ---------- */
+.slider{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);aspect-ratio:16/8;background:var(--surface-2);touch-action:pan-y}
+.slides{display:flex;height:100%;transition:transform .6s var(--ease)}
+.slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;margin:0}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);
+  transition:transform 1.2s var(--ease)}
+.slide.on img{transform:scale(1)}
+.slide::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;
+  background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
+.slide figcaption{position:absolute;inset:auto 0 0 0;padding:1rem 1.2rem 1rem;color:#fff;
+  font-size:.92rem;font-weight:600;z-index:1}
+.slide-cap{position:absolute;top:1rem;left:1rem;z-index:1;display:inline-flex;align-items:center;gap:.5rem;
+  padding:.4rem .9rem;border-radius:999px;background:rgba(12,15,22,.6);backdrop-filter:blur(6px);
+  color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.06em}
+.img-missing{background:linear-gradient(135deg,#2b4bd8,#4f46e5 40%,#0d9d76 70%,#f59e0b);
+  color:#fff;text-align:center}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+  border:none;cursor:pointer;background:rgba(12,15,22,.55);backdrop-filter:blur(6px);color:#fff;font-size:1.15rem;
+  display:grid;place-items:center;transition:background .2s,transform .2s;z-index:2;overflow:hidden}
+.slider-btn:hover{background:rgba(12,15,22,.8);transform:translateY(-50%) scale(1.08)}
+.slider-btn:active{transform:translateY(-50%) scale(.9)}
+.slider-btn.prev{left:.8rem}.slider-btn.next{right:.8rem}
+.dots{position:absolute;bottom:.9rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;z-index:2}
+.dots button{width:24px;height:22px;border:none;cursor:pointer;background:none;position:relative;padding:0}
+.dots button::after{content:"";position:absolute;top:50%;left:0;transform:translateY(-50%);
+  width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.4)}
+.dots button.on::after{background:rgba(255,255,255,.25)}
+.dots button.on::before{content:"";position:absolute;top:50%;left:0;height:4px;border-radius:4px;
+  background:#fff;width:100%;transform-origin:left;transform:translateY(-50%) scaleX(0);
+  animation:dotFill 5s linear forwards}
+@keyframes dotFill{to{transform:translateY(-50%) scaleX(1)}}
+.auto-badge{position:absolute;top:1rem;right:1rem;z-index:2;display:inline-flex;align-items:center;gap:.4rem;
+  padding:.35rem .8rem;border-radius:999px;background:rgba(12,15,22,.6);backdrop-filter:blur(6px);
+  color:#fff;font-size:.72rem;font-weight:700}
+.auto-badge .dot{width:7px;height:7px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+
+/* ---------- gallery grid ---------- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
+.g-item{border-radius:var(--r-md);overflow:hidden;position:relative;aspect-ratio:4/3;cursor:pointer;
+  border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface-2);margin:0;
+  transition:transform .3s var(--ease),box-shadow .3s}
+.g-item:hover{transform:translateY(-5px) scale(1.01);box-shadow:var(--shadow-lg)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.g-item:hover img{transform:scale(1.08)}
+.g-item .img-missing{width:100%;height:100%;display:grid;place-items:center;padding:1rem;font-weight:700;font-size:.9rem}
+.g-item figcaption{position:absolute;inset:auto 0 0 0;padding:1.8rem .9rem .7rem;color:#fff;
+  font-size:.82rem;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.72));
+  opacity:0;transition:opacity .3s;z-index:1}
+.g-item:hover figcaption,.g-item:focus-visible figcaption{opacity:1}
+.g-item .zoom{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border-radius:10px;
+  background:rgba(12,15,22,.55);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;
+  font-size:.85rem;opacity:0;transform:scale(.7);transition:all .3s var(--spring);z-index:1}
+.g-item:hover .zoom{opacity:1;transform:scale(1)}
+.fadein{opacity:0;transition:opacity .5s ease}
+.fadein.loaded{opacity:1}
+.g-note{margin-top:1.2rem;font-size:.85rem;color:var(--ink-3)}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;background:rgba(8,10,15,.92);backdrop-filter:blur(8px);
+  z-index:1300;display:none;place-items:center;padding:1rem}
+.lightbox.open{display:grid}
+.lb-frame{max-width:min(1000px,94vw);width:100%;position:relative;animation:pop .35s var(--spring)}
+#lbMedia img{width:100%;max-height:76vh;object-fit:contain;border-radius:16px}
+#lbMedia .img-missing{width:100%;min-height:280px;display:grid;place-items:center;color:#fff;
+  font-weight:700;padding:2rem;border-radius:16px;
+  background:linear-gradient(135deg,#1a1f2e,#2b4bd8 60%,#0d9d76)}
+.lb-count{position:absolute;top:.6rem;left:1rem;color:#fff;font-weight:700;font-size:.85rem;z-index:2;
+  font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:.3rem .8rem;border-radius:999px}
+.lb-cap{color:#fff;text-align:center;margin-top:.8rem;font-size:.92rem;font-weight:600}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
+  border:none;cursor:pointer;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;
+  font-size:1.3rem;display:grid;place-items:center;transition:background .2s,transform .2s;overflow:hidden}
+.lb-btn:hover{background:rgba(255,255,255,.3)}
+.lb-btn:active{transform:translateY(-50%) scale(.88)}
+.lb-btn.prev{left:0}.lb-btn.next{right:0}
+.lb-close{position:absolute;top:0;right:0;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;font-size:1rem;transition:background .2s;z-index:2}
+.lb-close:hover{background:rgba(239,99,81,.7)}
+@keyframes pop{from{transform:scale(.92) translateY(12px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- services / voices / cta ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.7rem;
+  box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s}
+.svc:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.svc .num{font-size:.75rem;font-weight:800;letter-spacing:.12em;color:var(--ink-3)}
+.svc h3{margin:.4rem 0 .5rem;font-size:1.15rem}
+.svc ul{margin:.8rem 0 1.1rem;padding-left:1.1rem;color:var(--ink-2);font-size:.9rem}
+.svc li{margin-bottom:.35rem}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:2rem;
+  box-shadow:var(--shadow);max-width:720px;margin-inline:auto;text-align:center}
+.q-slide{display:none;animation:qIn .45s var(--ease)}
+.q-slide.on{display:block}
+@keyframes qIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.quote p{font-size:1.05rem;color:var(--ink-2)}
+.quote footer{margin-top:1.1rem;font-weight:700;font-size:.9rem}
+.quote footer span{display:block;font-weight:500;color:var(--ink-3);font-size:.8rem}
+.stars{color:var(--amber);letter-spacing:.15em;margin-bottom:.7rem}
+.q-nav{display:flex;justify-content:center;gap:.6rem;margin-top:1.3rem}
+.q-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+  cursor:pointer;font-size:1rem;color:var(--ink);transition:all .2s var(--ease);overflow:hidden;position:relative}
+.q-nav button:hover{background:linear-gradient(135deg,var(--cobalt),var(--indigo));color:#fff;border-color:transparent}
+.q-nav button:active{transform:scale(.9)}
+.cta{border-radius:28px;padding:clamp(2rem,5vw,4rem);text-align:center;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1e3ac0,#4f46e5 55%,#0d9d76)}
+.cta::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;top:-40%;right:-10%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
+.cta h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+.cta p{opacity:.92;max-width:56ch;margin:.8rem auto 1.6rem}
+.btn-light{background:#fff;color:var(--cobalt)}
+.btn-light:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.copy-row{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;padding:.7rem 1.1rem;border-radius:12px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);
+  font-family:ui-monospace,Menlo,monospace;font-size:.92rem}
+.copy-row button{background:none;border:none;color:#fff;cursor:pointer;font-size:1rem;min-width:44px;min-height:44px}
+.copy-badge{font-size:.72rem;font-weight:800;background:#34d399;color:#06281e;padding:.15rem .5rem;border-radius:6px;
+  display:none}
+.copy-badge.show{display:inline-block;animation:qIn .3s}
+
+/* ---------- footer ---------- */
+footer.site{border-top:1px solid var(--line);padding:3rem 0 2rem;margin-top:2rem;position:relative;overflow:hidden}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem}
+.foot-brand{max-width:340px}
+.foot-grid nav{display:flex;flex-direction:column;gap:.6rem}
+.foot-grid a{text-decoration:none;color:var(--ink-2);font-size:.9rem;font-weight:600;transition:color .2s,padding-left .25s var(--ease)}
+.foot-grid a:hover{color:var(--cobalt);padding-left:.4rem}
+.copyright{margin-top:2rem;font-size:.8rem;color:var(--ink-3)}
+/* --- 3D animated developer credit --- */
+.dev-credit{perspective:900px;margin-top:2.2rem;display:flex;justify-content:center}
+.dev-card{position:relative;width:min(560px,100%);border-radius:20px;padding:1.6rem 1.8rem;
+  color:#fff;background:linear-gradient(135deg,#0c1230,#2b4bd8 55%,#0d9d76);
+  box-shadow:0 20px 50px rgba(20,24,60,.4);
+  transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;
+  animation:devFloat 6s ease-in-out infinite;overflow:hidden;cursor:default}
+.dev-card::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);
+  background-size:250% 100%;background-position:120% 0;transition:background-position .9s var(--ease)}
+.dev-card:hover{transform:rotateX(8deg) rotateY(-8deg) translateZ(24px) scale(1.03);
+  box-shadow:0 34px 70px rgba(20,24,60,.55);animation-play-state:paused}
+.dev-card:hover::before{background-position:-40% 0}
+@keyframes devFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.dev-head{display:flex;align-items:center;gap:.9rem;transform:translateZ(30px)}
+.dev-logo{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#fff,#dbe4ff);color:#1e3ac0;font-weight:900;font-size:1rem;
+  box-shadow:0 6px 18px rgba(0,0,0,.3);transform:translateZ(40px);
+  transition:transform .4s var(--spring)}
+.dev-card:hover .dev-logo{transform:translateZ(55px) rotate(-6deg) scale(1.08)}
+.dev-name{font-size:1.15rem;font-weight:800;letter-spacing:.04em}
+.dev-name small{display:block;font-size:.72rem;font-weight:600;opacity:.85;letter-spacing:.14em;text-transform:uppercase}
+.dev-line{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;transform:translateZ(20px)}
+.dev-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 1rem;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);
+  font-size:.85rem;font-weight:700;text-decoration:none;
+  transition:transform .25s var(--spring),background .25s}
+a.dev-chip:hover{background:rgba(255,255,255,.32);transform:translateY(-3px) scale(1.05)}
+.dev-note{text-align:center;margin-top:.9rem;font-size:.75rem;color:var(--ink-3)}
+
+/* ---------- toast / reveal / contact ---------- */
+#toast{position:fixed;bottom:1.4rem;left:50%;transform:translate(-50%,20px);z-index:1400;
+  background:var(--ink);color:var(--bg);padding:.8rem 1.4rem;border-radius:12px;font-weight:700;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:all .35s var(--ease);box-shadow:var(--shadow-lg);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+form .field{margin-bottom:1rem}
+form label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.35rem;color:var(--ink-2)}
+form input,form textarea{width:100%;padding:.9rem 1rem;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:inherit;min-height:44px;transition:border-color .2s,box-shadow .2s}
+form textarea{min-height:120px;resize:vertical}
+form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px rgba(43,75,216,.18)}
+.err{color:#dc2626;font-size:.78rem;margin-top:.25rem;display:none}
+.contact-info{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.7rem;box-shadow:var(--shadow)}
+.contact-info .row{display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.contact-info .row:last-of-type{border:none}
+.contact-info .row b{display:block;font-size:.92rem}
+.contact-info .row span{font-size:.88rem;color:var(--ink-2)}
+.contact-info .ico{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--surface-2)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1023px){
+  .hero-grid{grid-template-columns:1fr;gap:2.6rem}
+  .portrait-wrap{order:-1}
+  .b-a,.b-b,.b-c,.b-d,.b-e{grid-column:span 3}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .slider{aspect-ratio:16/10}
+}
+@media(max-width:639px){
+  .hero{padding-top:7.5rem}
+  nav.links{display:none}
+  #menuBtn{display:grid}
+  .b-a,.b-b,.b-c,.b-d,.b-e{grid-column:span 6}
+  .svc-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .hero-cta .btn{width:100%}
+  .float-tag.t1{left:2%}.float-tag.t2{right:2%}
+  .slider{aspect-ratio:4/3}
+  .slider-btn{width:40px;height:40px}
+  .dev-card{padding:1.3rem 1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .dev-card{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ CIRCULAR PRO PRELOADER ============ -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <div class="pre-ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><linearGradient id="preGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2b4bd8"/><stop offset=".5" stop-color="#0ea5a5"/><stop offset="1" stop-color="#f59e0b"/>
+        </linearGradient></defs>
+        <circle class="track" cx="60" cy="60" r="50"/>
+        <circle class="bar" id="preBar" cx="60" cy="60" r="50"/>
+      </svg>
+      <div class="spin"></div>
+      <div class="pre-pct" id="prePct">0%</div>
+    </div>
+    <p data-i18n="pre">लोड हुँदैछ</p>
+  </div>
+</div>
+
+<div id="progress" role="presentation"></div>
+<div id="glow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Parshu Nepal — home">
+        <span class="brand-mark" aria-hidden="true">PN</span>
+        <span>पर्शु नेपाल<small data-i18n="brandSub">महालक्ष्मी नगरपालिका · धनकुटा</small></span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#work" data-i18n="navWork">कामहरू</a>
+        <a href="#story" data-i18n="navStory">मेरो कथा</a>
+        <a href="#moments" data-i18n="navMoments">व्यक्तिगत क्षण</a>
+        <a href="#development" data-i18n="navDev">विकासका काम</a>
+        <a href="#services" data-i18n="navServices">जोडिने बाटाहरू</a>
+        <a href="#contact" data-i18n="navContact">सम्पर्क</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="langBtn" aria-label="भाषा परिवर्तन / Change language">EN</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Theme">🌙</button>
+        <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+      <a href="#work" data-i18n="navWork">कामहरू</a><a href="#story" data-i18n="navStory">मेरो कथा</a>
+      <a href="#moments" data-i18n="navMoments">व्यक्तिगत क्षण</a><a href="#development" data-i18n="navDev">विकासका काम</a>
+      <a href="#services" data-i18n="navServices">जोडिने बाटाहरू</a><a href="#contact" data-i18n="navContact">सम्पर्क</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="chip"><span class="dot"></span><span data-i18n="heroChip">महालक्ष्मी · धनकुटाका जनताको सेवामा</span></span>
+      <h1 data-i18n-html="heroTitle">धनकुटाको <span class="grad">भविष्य निर्माण</span> गर्दै, एक–एक वडा गरेर।</h1>
+      <p class="tagline" data-i18n="heroTag">नमस्ते! म पर्शु नेपाल — महालक्ष्मी नगरपालिकाका पूर्व मेयर। पारदर्शी शासन, सुधारिएको सडक र खानेपानी, गुणस्तरीय शिक्षा, र हाम्रा युवालाई आफ्नो डाँडापाखामै रोज्ने अवसरका लागि म काम गर्छु।</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#work" data-i18n="ctaWork">मेरो काम हेर्नुहोस्</a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="ctaTouch">सम्पर्क गर्नुहोस्</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>9</b><span data-i18n="factWards">वडाहरू</span></div>
+        <div class="fact"><b>25k+</b><span data-i18n="factResidents">नागरिक</span></div>
+        <div class="fact"><b>1982</b><span data-i18n="factBorn">धनकुटामा जन्म</span></div>
+        <div class="fact"><b>2011</b><span data-i18n="factPublic">सार्वजनिक जीवन सुरु</span></div>
+      </div>
+    </div>
+    <div class="portrait-wrap reveal">
+      <div class="portrait">
+        <img src="a1.jpg" alt="पर्शु नेपाल, मेयर, महालक्ष्मी नगरपालिका" loading="eager" />
+        <div class="badge"><span class="dot"></span><span data-i18n="phBadge">मेयर · महालक्ष्मी नगरपालिका</span></div>
+      </div>
+      <span class="float-tag t1">🏘️ <span data-i18n="tag1">स्थानीय विकास</span></span>
+      <span class="float-tag t2">🌱 <span data-i18n="tag2">हरित धनकुटा</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUTO SPOTLIGHT SLIDER (b1–b8) ================= -->
+<section id="spotlight">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="spotKicker">झलक</span>
+      <h2 data-i18n="spotTitle">हाम्रा कामका मुख्य उपलब्धिहरू</h2>
+      
+    </div>
+    <div class="slider reveal" id="slider" aria-roledescription="carousel" aria-label="Highlights carousel">
+      <button class="slider-btn prev" id="sPrev" aria-label="Previous slide">‹</button>
+      <div class="slides" id="slides"></div>
+      <button class="slider-btn next" id="sNext" aria-label="Next slide">›</button>
+      <div class="dots" id="sDots" role="tablist" aria-label="Slide indicators"></div>
+      <span class="auto-badge"><span class="dot"></span>Auto</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENTO ================= -->
+<section id="work">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="workKicker">प्राथमिकता र प्रगति</span>
+      <h2 data-i18n="workTitle">महालक्ष्मीका लागि हामी के काम गर्दैछौँ</h2>
+      <p data-i18n="workDesc">पूर्वाधार, शिक्षा, कृषि र पारदर्शी शासन — नगरपालिकाका मुख्य क्षेत्रहरूको ताजा तस्बिर।</p>
+    </div>
+    <div class="bento">
+      <article class="b-card b-a reveal">
+        <div class="b-icon i-blue">🛣️</div>
+        <h3 data-i18n="b1t">सडक र जोडाजोड मिशन</h3>
+        <p data-i18n="b1d">हरेक वडालाई बजारसँग जोड्ने ग्रामीण सडक सञ्जालको स्तरोन्नति। सुरक्षित बाटा, गाडी चल्ने पुल, र वर्षैभरि चल्ने ढुवानी।</p>
+        <p style="margin-top:1rem"><b class="b-metric">[120+ km]</b> <span style="color:var(--ink-3);font-size:.85rem" data-i18n="b1m">कि.मि. सडक सुधार — ताजा तथ्याङ्कले बदल्नुहोस्</span></p>
+      </article>
+      <article class="b-card b-b reveal">
+        <div class="b-icon i-green">💧</div>
+        <h3 data-i18n="b2t">हरेक घरधुरीमा सफा खानेपानी</h3>
+        <p data-i18n="b2d">पहाडी बस्तीहरूमा खानेपानी आयोजना र स्रोत संरक्षण विस्तार — कोही परिवारलाई पानीका लागि घण्टौँ हिँड्नु नपरोस्।</p>
+        <p style="margin-top:1rem"><b class="b-metric">[85%]</b> <span style="color:var(--ink-3);font-size:.85rem" data-i18n="b2m">घरधुरी आवरण — आयोजना पूरा हुँदै जाँदा अद्यावधिक</span></p>
+      </article>
+      <article class="b-card b-c reveal">
+        <div class="b-icon i-amber">📚</div>
+        <h3 data-i18n="b3t">शिक्षा सबैभन्दा अगाडि</h3>
+        <p data-i18n="b3d">छात्रवृत्ति, पुस्तकालय र ICT ल्याबमार्फत धनकुटा बहुमुखी क्याम्पस र सामुदायिक विद्यालयको सहयोग।</p>
+      </article>
+      <article class="b-card b-d reveal">
+        <div class="b-icon i-violet">🌾</div>
+        <h3 data-i18n="b4t">कृषक र स्थानीय अर्थतन्त्र</h3>
+        <p data-i18n="b4d">अलैँची, कीवी र दुग्ध उत्पादनमा अनुदान, तालिम र बजार विस्तार।</p>
+      </article>
+      <article class="b-card b-e reveal">
+        <div class="b-icon i-coral">🏛️</div>
+        <h3 data-i18n="b5t">पारदर्शी शासन</h3>
+        <p data-i18n="b5d">खुला बजेट, वडास्तरीय सार्वजनिक सुनुवाइ, र साँच्चै जवाफ दिने गुनासो डेस्क।</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section id="story">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="storyKicker">मेरो यात्रा</span>
+      <h2 data-i18n="storyTitle">धनकुटाका कक्षाकोठादेखि मेयरको कुर्सीसम्म</h2>
+      <p data-i18n="storyDesc">म वि.सं. २०३९ (२२ डिसेम्बर १९८२) मा यहीँ जन्मेँ। मेरो यात्राका हरेक पाइला यस सहर र यहाँका मान्छेले बनाएका हुन्।</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal"><time data-i18n="tl1t">बाल्यकाल · जितपुर, धनकुटा</time><h3 data-i18n="tl1h">श्री जनता माध्यमिक विद्यालय</h3><p data-i18n="tl1d">सबै थालनी यहीँबाट — जितपुरका कक्षाकोठामा मेहनत र समुदायको महत्त्व सिक्दै।</p></div>
+      <div class="tl-item reveal"><time data-i18n="tl2t">विद्यार्थी राजनीति</time><h3 data-i18n="tl2h">धनकुटा बहुमुखी क्याम्पस</h3><p data-i18n="tl2d">उच्च अध्ययन र विद्यार्थीको हक तथा क्याम्पस विकासका लागि संगठित हुने पहिलो अनुभव।</p></div>
+      <div class="tl-item reveal"><time data-i18n="tl3t">सन् २०११ देखि</time><h3 data-i18n="tl3h">सार्वजनिक सेवाको जीवन</h3><p data-i18n="tl3d">धनकुटाभर वर्षौँको तल्लो तहको राजनीतिक काम — सुन्दै, मिलाउँदै, साना उपलब्धिले ठूलो विश्वास बनाउँदै।</p></div>
+      <div class="tl-item reveal"><time data-i18n="tl4t">आज</time><h3 data-i18n="tl4h">मेयर, महालक्ष्मी नगरपालिका</h3><p data-i18n="tl4d">महालक्ष्मीलाई कोशी प्रदेशको नमुना नगरपालिका बनाउने टिमको नेतृत्व — सफा, जोडिएको र आत्मविश्वासी।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PERSONAL MOMENTS (a2–a19) ================= -->
+<section id="moments">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="pmKicker">व्यक्तिगत क्षण</span>
+      <h2 data-i18n="pmTitle">जमिनमा, जनतासँग</h2>
+      <p data-i18n="pmDesc">कुनै पनि फोटोमा क्लिक गर्नुहोस् — फुल-स्क्रिन भ्यूअरमा एरो कि वा स्वाइप गरेर हेर्न सकिन्छ।</p>
+    </div>
+    <div class="gallery" id="aGallery"></div>
+    
+  </div>
+</section>
+
+<!-- ================= DEVELOPMENT WORK (b1–b93) ================= -->
+<section id="development">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="dwKicker">नगरमा गरिएका काम</span>
+      <h2 data-i18n="dwTitle">हाम्रो नगरपालिकाको विकासका कामहरू</h2>
+      <p data-i18n="dwDesc">प्रगतिका ९३ क्षणहरू — सडक, खानेपानी, विद्यालय र महोत्सव। भ्यूअर खोलेर स्वाइप गर्दै जानुहोस्।</p>
+    </div>
+    <div class="gallery" id="bGallery"></div>
+    
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="svcKicker">जोडिने बाटाहरू</span>
+      <h2 data-i18n="svcTitle">हामी कसरी सँगै काम गर्न सक्छौँ</h2>
+      <p data-i18n="svcDesc">नागरिक, लगानीकर्ता, पत्रकार वा विकास साझेदार — तपाईंका लागि स्पष्ट ढोका छ।</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal"><span class="num">01</span><h3 data-i18n="s1t">नागरिक सेवा र गुनासो</h3>
+        <ul><li data-i18n="s1a">वडास्तरमा समस्या दर्ता</li><li data-i18n="s1b">शासन सम्बन्धी जिज्ञासा</li><li data-i18n="s1c">[X] कार्यदिनभित्र जवाफ</li></ul>
+        <a class="btn btn-ghost" href="#contact" data-i18n="s1btn">समस्या पठाउनुहोस्</a></article>
+      <article class="svc reveal"><span class="num">02</span><h3 data-i18n="s2t">लगानी र साझेदारी</h3>
+        <ul><li data-i18n="s2a">पर्यटन र कृषि-व्यापार अवसर</li><li data-i18n="s2b">PPP आयोजना प्रस्ताव</li><li data-i18n="s2c">विकास साझेदार समन्वय</li></ul>
+        <a class="btn btn-ghost" href="#contact" data-i18n="s2btn">आयोजना प्रस्ताव गर्नुहोस्</a></article>
+      <article class="svc reveal"><span class="num">03</span><h3 data-i18n="s3t">मिडिया र भाषण</h3>
+        <ul><li data-i18n="s3a">पत्रकारिता सम्बन्धी</li><li data-i18n="s3b">अन्तर्वार्ता र पोडकास्ट</li><li data-i18n="s3c">कार्यक्रम निमन्त्रणा</li></ul>
+        <a class="btn btn-ghost" href="#contact" data-i18n="s3btn">अनुरोध पठाउनुहोस्</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOICES ================= -->
+<section id="voices">
+  <div class="container">
+    <div class="sec-head reveal" style="text-align:center;margin-inline:auto"><span class="kicker" data-i18n="qKicker">जनआवाज</span><h2 data-i18n="qTitle">मान्छेहरू के भन्छन्</h2></div>
+    <div class="reveal" id="quotes" aria-live="polite">
+      <blockquote class="q-slide on"><div class="quote"><div class="stars" aria-hidden="true">★★★★★</div>
+        <p data-i18n="q1">"[ नयाँ सडक वा खानेपानीले दैनिकी कसरी सजिलो भयो भन्ने वडावासीको अनुभव।]"</p>
+        <footer><span data-i18n="q1n">[नाम]</span><span data-i18n="q1s">वडा [X], महालक्ष्मी</span></footer></div></blockquote>
+      <blockquote class="q-slide"><div class="quote"><div class="stars" aria-hidden="true">★★★★★</div>
+        <p data-i18n="q2">"[ छात्रवृत्ति र विद्यालय सहयोगबारे शिक्षक वा प्रधानाध्यापकको भनाइ।]"</p>
+        <footer><span data-i18n="q2n">[नाम]</span><span data-i18n="q2s">प्रधानाध्यापक, [विद्यालयको नाम]</span></footer></div></blockquote>
+      <blockquote class="q-slide"><div class="quote"><div class="stars" aria-hidden="true">★★★★★</div>
+        <p data-i18n="q3">"[कृषि अनुदान र बजार विस्तारबारे कृषक वा उद्यमीको भनाइ।]"</p>
+        <footer><span data-i18n="q3n">[नाम]</span><span data-i18n="q3s">[पेसा], धनकुटा</span></footer></div></blockquote>
+    </div>
+    <div class="q-nav">
+      <button id="qPrev" aria-label="Previous testimonial">‹</button>
+      <button id="qNext" aria-label="Next testimonial">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / CTA ================= -->
+<section id="contact">
+  <div class="container">
+    <div class="cta reveal">
+      <h2 data-i18n="ctaTitle">आउनुहोस्, महालक्ष्मी सँगै बनाऔँ।</h2>
+      <p data-i18n="ctaDesc">कुनै विचार, समस्या वा निमन्त्रणा छ? हरेक सन्देश हामी पढ्छौँ। पठाउनुहोस् — कुरा गरौँ।</p>
+      <a class="btn btn-light" href="tel:+9779852050280">📞 <span data-i18n="ctaCall">फोन गर्नुहोस्</span> +977 985-2050280</a>
+      <div class="copy-row">
+        <span id="phoneText">+977 985-2050280</span>
+        <span class="copy-badge" id="copyBadge" data-i18n="copied">कपी भयो!</span>
+        <button id="copyPhone" aria-label="Copy phone number" title="Copy number">📋</button>
+      </div>
+    </div>
+
+    <div class="contact-grid" style="margin-top:3rem">
+      <form id="contactForm" novalidate class="reveal">
+        <div class="field"><label for="fName" data-i18n="lblName">तपाईंको नाम</label>
+          <input id="fName" name="name" type="text" data-i18n-ph="phName" placeholder="जस्तै: सीता शर्मा" required />
+          <p class="err" id="eName" data-i18n="errName">कृपया आफ्नो नाम लेख्नुहोस्।</p></div>
+        <div class="field"><label for="fEmail" data-i18n="lblContact"> फोन</label>
+          <input id="fEmail" name="contact" type="text" value=" 985-2050280"  />
+          <p class="err" id="eEmail" data-i18n="errEmail">कृपया सही १० अंकको फोन नम्बर दिनुहोस्।</p></div>
+        <div class="field"><label for="fMsg" data-i18n="lblMsg">सन्देश</label>
+          <textarea id="fMsg" name="message" data-i18n-ph="phMsg" placeholder="कसरी सहयोग गर्न सक्छौँ?" required></textarea>
+          <p class="err" id="eMsg" data-i18n="errMsg">कृपया छोटो सन्देश लेख्नुहोस्।</p></div>
+        <button class="btn btn-wa" type="submit" id="submitBtn"><span data-i18n="btnWa">💬 WhatsApp मा पठाउनुहोस्</span></button>
+      </form>
+      <aside class="contact-info reveal">
+        <div class="row"><div class="ico">🏛️</div><div><b data-i18n="ciOffice">कार्यालय</b><span data-i18n="ciOfficeV">मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</span></div></div>
+        <div class="row"><div class="ico">📞</div><div><b data-i18n="ciPhone">फोन</b><span>+977 985-2050280</span></div></div>
+        <div class="row"><div class="ico">💬</div><div><b>WhatsApp</b><span>+977 985-2050280</span></div></div>
+        <div class="row"><div class="ico">📘</div><div><b>Facebook</b><span><a href="https://www.facebook.com/share/1A3EKb4W7d/" target="_blank" rel="noopener" data-i18n="ciFb1">आधिकारिक पेज</a> · <a href="https://www.facebook.com/share/1CU1bUjCKa/" target="_blank" rel="noopener">Page 2</a></span></div></div>
+        <div class="row"><div class="ico">🎓</div><div><b data-i18n="ciEdu">शिक्षा</b><span data-i18n="ciEduV">धनकुटा बहुमुखी क्याम्पस · श्री जनता माध्यमिक विद्यालय, जितपुर</span></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= PROFESSIONAL FOOTER ================= -->
+<footer class="site">
+  <div class="container foot-grid">
+    <div class="foot-brand">
+      <strong>पर्शु नेपाल</strong>
+      <p style="color:var(--ink-3);font-size:.88rem;margin-top:.4rem" data-i18n="footSub">पूर्व मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#work" data-i18n="navWork">कामहरू</a>
+      <a href="#story" data-i18n="navStory">मेरो कथा</a>
+      <a href="#moments" data-i18n="navMoments">व्यक्तिगत क्षण</a>
+      <a href="#development" data-i18n="navDev">विकासका काम</a>
+      <a href="#contact" data-i18n="navContact">सम्पर्क</a>
+      <a href="https://www.facebook.com/share/1A3EKb4W7d/" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+
+  <!-- 3D animated developer credit -->
+  <div class="dev-credit">
+    <div class="dev-card" id="devCard">
+      <div class="dev-head">
+        <span class="dev-logo" aria-hidden="true">&lt;/&gt;</span>
+        <div class="dev-name">CODEPLAY IT SOLUTION
+          <small data-i18n="devTag">Professional IT Company</small>
+        </div>
+      </div>
+      <div class="dev-line">
+        <span class="dev-chip">Developed by: <strong>&nbsp;CODEPLAY IT SOLUTION</strong></span>
+        <a class="dev-chip" href="tel:+9779842147661">📞 Cont No: 9842147661</a>
+        <a class="dev-chip" href="https://wa.me/9779842147661" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <p class="dev-note" data-i18n="devNote">© <span id="year"></span> पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटामा गर्वका साथ निर्मित 🇳🇵</p>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-frame">
+    <button class="lb-close" id="lbClose" aria-label="Close viewer">✕</button>
+    <span class="lb-count" id="lbCount"></span>
+    <div id="lbMedia"></div>
+    <p class="lb-cap" id="lbCap"></p>
+    <button class="lb-btn prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <button class="lb-btn next" id="lbNext" aria-label="Next photo">›</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,c)=>(c||document).querySelector(s), $$=(s,c)=>[...(c||document).querySelectorAll(s)];
+$("#year").textContent=new Date().getFullYear();
+
+/* ================================================================
+   IMAGE SETS — wired by exact name; .jpg tried first, then .jpeg
+   (covers b58–b68, b74, b75, b90, b91 which are .jpeg)
+================================================================ */
+function imgCandidates(base){return [base+".jpg",base+".jpeg",base+".JFIF"];}
+const A_IMGS = Array.from({length:19},(_,i)=>({base:"a"+(i+1),label:"व्यक्तिगत क्षण "+(i+1)+" / 19"}));
+const B_IMGS = Array.from({length:93},(_,i)=>({base:"b"+(i+1),label:"नगरका विकासका काम · फोटो "+(i+1)+" / 93"}));
+const SPOT = B_IMGS.slice(0,8); /* auto spotlight: first 8 work photos */
+const CAPS = ["सडक उद्घाटन — वडा जोड्ने अभियान","खानेपानी आयोजनाको साइट अवलोकन","छात्रवृत्ति वितरण दिवस",
+  "कृषक तालिम र बजार विस्तार","वडा अवलोकन भ्रमण","सार्वजनिक सुनुवाइ","पूर्वाधार प्रगति समीक्षा","सांस्कृतिक मेला, धनकुटा"];
+
+function makeMissing(msg){
+  const d=document.createElement("div");d.className="img-missing";
+  d.innerHTML="🖼️<br><small>"+msg+"</small>";return d;
+}
+/* tries .jpg, then .jpeg, then shows a graceful fallback tile */
+function makeImg(base,alt,lazy){
+  const list=imgCandidates(base);let i=0;
+  const im=document.createElement("img");
+  im.alt=alt;if(lazy)im.loading="lazy";
+  im.className="fadein";im.onload=()=>im.classList.add("loaded");
+  im.onerror=()=>{
+    i++;
+    if(i<list.length){im.src=list[i];}
+    else im.replaceWith(makeMissing("फोटो फेला परेन — <b>"+base+".jpg / .jpeg</b> यो फाइलसँगै राख्नुहोस्"));
+  };
+  im.src=list[0];
+  return im;
+}
+
+/* ================================================================
+   i18n — 6 languages, default नेपाली, single cycle toggle button
+================================================================ */
+const LANGS=["ne","en","hi","zh","ja","ko"];
+const LANG_LABEL={ne:"ने",en:"EN",hi:"हि",zh:"中",ja:"あ",ko:"한"};
+const T={
+ne:{pre:"लोड हुँदैछ",brandSub:"महालक्ष्मी नगरपालिका · धनकुटा",
+ navWork:"कामहरू",navStory:"मेरो कथा",navMoments:"व्यक्तिगत क्षण",navDev:"विकासका काम",navServices:"जोडिने बाटाहरू",navContact:"सम्पर्क",
+ heroChip:"महालक्ष्मी · धनकुटाका जनताको सेवामा",
+ heroTitle:'धनकुटाको <span class="grad">भविष्य निर्माण</span> गर्दै, एक–एक वडा गरेर।',
+ heroTag:"नमस्ते! म पर्शु नेपाल — महालक्ष्मी नगरपालिकाका मेयर। पारदर्शी शासन, सुधारिएको सडक र खानेपानी, गुणस्तरीय शिक्षा, र हाम्रा युवालाई आफ्नो डाँडापाखामै रोज्ने अवसरका लागि म काम गर्छु।",
+ ctaWork:"मेरो काम हेर्नुहोस्",ctaTouch:"सम्पर्क गर्नुहोस्",
+ factWards:"वडाहरू",factResidents:"नागरिक",factBorn:"धनकुटामा जन्म",factPublic:"सार्वजनिक जीवन सुरु",
+ phBadge:"मेयर · महालक्ष्मी नगरपालिका",tag1:"स्थानीय विकास",tag2:"हरित धनकुटा",
+ spotKicker:"झलक",spotTitle:"हाम्रा कामका मुख्य उपलब्धिहरू",spotDesc:"स्वतः चल्ने स्लाइडसो — एरो, डट, स्वाइप र किबोर्ड सबै चल्छ।",
+ workKicker:"प्राथमिकता र प्रगति",workTitle:"महालक्ष्मीका लागि हामी के काम गर्दैछौँ",workDesc:"पूर्वाधार, शिक्षा, कृषि र पारदर्शी शासन — नगरपालिकाका मुख्य क्षेत्रहरूको ताजा तस्बिर।",
+ b1t:"सडक र जोडाजोड मिशन",b1d:"हरेक वडालाई बजारसँग जोड्ने ग्रामीण सडक सञ्जालको स्तरोन्नति। सुरक्षित बाटा, गाडी चल्ने पुल, र वर्षैभरि चल्ने ढुवानी।",b1m:"कि.मि. सडक सुधार — ताजा तथ्याङ्कले बदल्नुहोस्",
+ b2t:"हरेक घरधुरीमा सफा खानेपानी",b2d:"पहाडी बस्तीहरूमा खानेपानी आयोजना र स्रोत संरक्षण विस्तार — कोही परिवारलाई पानीका लागि घण्टौँ हिँड्नु नपरोस्।",b2m:"घरधुरी आवरण — आयोजना पूरा हुँदै जाँदा अद्यावधिक",
+ b3t:"शिक्षा सबैभन्दा अगाडि",b3d:"छात्रवृत्ति, पुस्तकालय र ICT ल्याबमार्फत धनकुटा बहुमुखी क्याम्पस र सामुदायिक विद्यालयको सहयोग।",
+ b4t:"कृषक र स्थानीय अर्थतन्त्र",b4d:"अलैँची, कीवी र दुग्ध उत्पादनमा अनुदान, तालिम र बजार विस्तार।",
+ b5t:"पारदर्शी शासन",b5d:"खुला बजेट, वडास्तरीय सार्वजनिक सुनुवाइ, र साँच्चै जवाफ दिने गुनासो डेस्क।",
+ storyKicker:"मेरो यात्रा",storyTitle:"धनकुटाका कक्षाकोठादेखि मेयरको कुर्सीसम्म",storyDesc:"म वि.सं. २०३९ (२२ डिसेम्बर १९८२) मा यहीँ जन्मेँ। मेरो यात्राका हरेक पाइला यस सहर र यहाँका मान्छेले बनाएका हुन्।",
+ tl1t:"बाल्यकाल · जितपुर, धनकुटा",tl1h:"श्री जनता माध्यमिक विद्यालय",tl1d:"सबै थालनी यहीँबाट — जितपुरका कक्षाकोठामा मेहनत र समुदायको महत्त्व सिक्दै।",
+ tl2t:"विद्यार्थी राजनीति",tl2h:"धनकुटा बहुमुखी क्याम्पस",tl2d:"उच्च अध्ययन र विद्यार्थीको हक तथा क्याम्पस विकासका लागि संगठित हुने पहिलो अनुभव।",
+ tl3t:"सन् २०११ देखि",tl3h:"सार्वजनिक सेवाको जीवन",tl3d:"धनकुटाभर वर्षौँको तल्लो तहको राजनीतिक काम — सुन्दै, मिलाउँदै, साना उपलब्धिले ठूलो विश्वास बनाउँदै।",
+ tl4t:"आज",tl4h:"मेयर, महालक्ष्मी नगरपालिका",tl4d:"महालक्ष्मीलाई कोशी प्रदेशको नमुना नगरपालिका बनाउने टिमको नेतृत्व — सफा, जोडिएको र आत्मविश्वासी।",
+ pmKicker:"व्यक्तिगत क्षण",pmTitle:"जमिनमा, जनतासँग",pmDesc:"कुनै पनि फोटोमा क्लिक गर्नुहोस् — फुल-स्क्रिन भ्यूअरमा एरो कि वा स्वाइप गरेर हेर्न सकिन्छ।",
+ pmNote:"📷 a1.jpg … a19.jpg यो HTML फाइलसँगै राख्नुहोस् — .jpg र .jpeg दुवै चल्छ, हरेक स्लट आफैँ भरिन्छ।",
+ dwKicker:"नगरमा गरिएका काम",dwTitle:"हाम्रो नगरपालिकाको विकासका कामहरू",dwDesc:"प्रगतिका ९३ क्षणहरू — सडक, खानेपानी, विद्यालय र महोत्सव। भ्यूअर खोलेर स्वाइप गर्दै जानुहोस्।",
+ dwNote:"📷 ",
+ svcKicker:"जोडिने बाटाहरू",svcTitle:"हामी कसरी सँगै काम गर्न सक्छौँ",svcDesc:"नागरिक, लगानीकर्ता, पत्रकार वा विकास साझेदार — तपाईंका लागि स्पष्ट ढोका छ।",
+ s1t:"नागरिक सेवा र गुनासो",s1a:"वडास्तरमा समस्या दर्ता",s1b:"शासन सम्बन्धी जिज्ञासा",s1c:"[X] कार्यदिनभित्र जवाफ",s1btn:"समस्या पठाउनुहोस्",
+ s2t:"लगानी र साझेदारी",s2a:"पर्यटन र कृषि-व्यापार अवसर",s2b:"PPP आयोजना प्रस्ताव",s2c:"विकास साझेदार समन्वय",s2btn:"आयोजना प्रस्ताव गर्नुहोस्",
+ s3t:"मिडिया र भाषण",s3a:"पत्रकारिता सम्बन्धी",s3b:"अन्तर्वार्ता र पोडकास्ट",s3c:"कार्यक्रम निमन्त्रणा",s3btn:"अनुरोध पठाउनुहोस्",
+ qKicker:"जनआवाज",qTitle:"मान्छेहरू के भन्छन्",
+ q1:'" नयाँ सडक वा खानेपानीले दैनिकी कसरी सजिलो भयो भन्ने वडावासीको अनुभव।"',q1n:"",q1s:"वडा , महालक्ष्मी",
+ q2:'" छात्रवृत्ति र विद्यालय सहयोगबारे शिक्षक वा प्रधानाध्यापकको भनाइ।"',q2n:"",q2s:"प्रधानाध्यापक, ",
+ q3:'" कृषि अनुदान र बजार विस्तारबारे कृषक वा उद्यमीको भनाइ।"',q3n:"",q3s:" धनकुटा",
+ ctaTitle:"आउनुहोस्, महालक्ष्मी सँगै बनाऔँ।",ctaDesc:"कुनै विचार, समस्या वा निमन्त्रणा छ? हरेक सन्देश हामी पढ्छौँ। पठाउनुहोस् — कुरा गरौँ।",ctaCall:"फोन गर्नुहोस्",
+ lblName:"तपाईंको नाम",phName:"जस्तै: सीता शर्मा",lblContact:"इमेल वा फोन",lblMsg:"सन्देश",phMsg:"कसरी सहयोग गर्न सक्छौँ?",
+ btnWa:"💬 WhatsApp मा पठाउनुहोस्",
+ errName:"कृपया आफ्नो नाम लेख्नुहोस्।",errEmail:"कृपया सही इमेल वा १० अंकको फोन नम्बर दिनुहोस्।",errMsg:"कृपया छोटो सन्देश लेख्नुहोस्।",
+ ciOffice:"पूर्व कार्यालय",ciOfficeV:"मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",ciPhone:"फोन",ciFb1:"आधिकारिक पेज",
+ ciEdu:"शिक्षा",ciEduV:"धनकुटा बहुमुखी क्याम्पस · श्री जनता माध्यमिक विद्यालय, जितपुर",
+ footSub:"पूर्व मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",
+ devTag:"प्रोफेसनल आईटी कम्पनी",devNote:"© पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटामा गर्वका साथ निर्मित 🇳🇵",
+ copied:"कपी भयो!",toastCopy:"📱 नम्बर कपी भयो: ",toastWa:"✅ WhatsApp खुल्दैछ — सन्देश तयार छ।"},
+en:{pre:"Loading",brandSub:"Mahalaxmi Municipality · Dhankuta",
+ navWork:"Work",navStory:"My Story",navMoments:"Moments",navDev:"Development",navServices:"Ways to Connect",navContact:"Contact",
+ heroChip:"Serving the people of Mahalaxmi · Dhankuta",
+ heroTitle:'Building <span class="grad">Dhankuta\u2019s future</span>, one ward at a time.',
+ heroTag:"Namaste! I'm Parshu Nepal — Mayor of Mahalaxmi Municipality. I work for transparent governance, better roads and water, quality education, and opportunities that keep our young people rooted in the hills they love.",
+ ctaWork:"Explore My Work",ctaTouch:"Get in Touch",
+ factWards:"Wards Served",factResidents:"Residents",factBorn:"Born in Dhankuta",factPublic:"Public Life Began",
+ phBadge:"Mayor · Mahalaxmi Municipality",tag1:"Local Development",tag2:"Green Dhankuta",
+ spotKicker:"Spotlight",spotTitle:"Highlights of our work",spotDesc:"An auto-playing showcase — arrows, dots, swipe and keyboard all work.",
+ workKicker:"Priorities & Progress",workTitle:"What we're working on for Mahalaxmi",workDesc:"A live snapshot of the municipality's key focus areas — infrastructure, education, agriculture and transparent governance.",
+ b1t:"Road & Connectivity Mission",b1d:"Upgrading the rural road network that links every ward to the bazaar. Safer trails, motorable bridges and year-round access.",b1m:"km of roads upgraded — replace with live figure",
+ b2t:"Clean Water for Every Household",b2d:"Expanding drinking-water schemes and spring protection, so no family walks hours for water.",b2m:"household coverage — update as schemes complete",
+ b3t:"Education First",b3d:"Supporting Dhankuta Multiple Campus and community schools with scholarships, libraries and ICT labs.",
+ b4t:"Farmers & Local Economy",b4d:"Cardamom, kiwi and dairy programs with subsidies, training and market linkages.",
+ b5t:"Transparent Governance",b5d:"Open budgets, ward-level public hearings, and a grievance desk that actually responds.",
+ storyKicker:"My Journey",storyTitle:"From Dhankuta's classrooms to the mayor's chair",storyDesc:"I was born here on 22 December 1982. Every step of my journey has been shaped by this town and its people.",
+ tl1t:"Early years · Jitpur, Dhankuta",tl1h:"Shree Janata Higher Secondary School",tl1d:"Where it all began — learning the value of hard work and community.",
+ tl2t:"Student politics",tl2h:"Dhankuta Multiple Campus",tl2d:"Higher studies and my first taste of organizing for students' rights.",
+ tl3t:"2011 onwards",tl3h:"A life in public service",tl3d:"Years of grassroots work across Dhankuta — listening, mediating, building trust.",
+ tl4t:"Today",tl4h:"Mayor, Mahalaxmi Municipality",tl4d:"Leading a team making Mahalaxmi a model municipality of Koshi Province.",
+ pmKicker:"Personal Moments",pmTitle:"On the ground, with the people",pmDesc:"Click any photo to open the full-screen viewer — arrows or swipe to browse.",
+ pmNote:"📷 Keep a1.jpg … a19.jpg next to this HTML file — .jpg and .jpeg both work, every slot fills automatically.",
+ dwKicker:"Work in our municipality",dwTitle:"Development work in Mahalaxmi",dwDesc:"93 moments of progress — roads, water, schools and festivals. Open the viewer and keep swiping.",
+ dwNote:"📷 Keep b1.jpg … b93.jpg next to this HTML file — .jpg and .jpeg are both recognized automatically, no photo is left out.",
+ svcKicker:"Ways to Connect",svcTitle:"How we can work together",svcDesc:"Resident, investor, journalist or development partner — there's a clear door for you.",
+ s1t:"Citizen Services & Grievances",s1a:"Ward-level issue registration",s1b:"Governance queries",s1c:"Response within [X] working days",s1btn:"Raise an issue",
+ s2t:"Investment & Partnerships",s2a:"Tourism & agri-business opportunities",s2b:"PPP project proposals",s2c:"Development partner coordination",s2btn:"Propose a project",
+ s3t:"Media & Speaking",s3a:"Press inquiries",s3b:"Interviews & podcasts",s3c:"Event invitations",s3btn:"Send a request",
+ qKicker:"Voices",qTitle:"What people say",
+ q1:'"[Placeholder — a ward resident on how the new road or water scheme changed daily life.]"',q1n:"[Name]",q1s:"Ward [X], Mahalaxmi",
+ q2:'"[Placeholder — a teacher or principal on scholarship and school support programs.]"',q2n:"[Name]",q2s:"Principal, [School Name]",
+ q3:'"[Placeholder — a farmer or entrepreneur on subsidies and market linkage.]"',q3n:"[Name]",q3s:"[Occupation], Dhankuta",
+ ctaTitle:"Let's build Mahalaxmi together.",ctaDesc:"Have an idea, an issue, or an invitation? My office and I read every message. Let's talk.",ctaCall:"Call",
+ lblName:"Your name",phName:"e.g. Sita Sharma",lblContact:"Email or phone",lblMsg:"Message",phMsg:"How can we help?",
+ btnWa:"💬 Send via WhatsApp",
+ errName:"Please enter your name.",errEmail:"Please enter a valid email or a 10-digit phone number.",errMsg:"Please write a short message.",
+ ciOffice:"Office",ciOfficeV:"Mayor's Office, Mahalaxmi Municipality, Dhankuta, Koshi Province, Nepal",ciPhone:"Phone",ciFb1:"Official page",
+ ciEdu:"Education",ciEduV:"Dhankuta Multiple Campus · Shree Janata Higher Secondary School, Jitpur",
+ footSub:"Mayor · Mahalaxmi Municipality, Dhankuta, Koshi Province, Nepal",
+ devTag:"Professional IT Company",devNote:"© Parshu Nepal. All rights reserved. · Built with pride in Dhankuta 🇳🇵",
+ copied:"Copied!",toastCopy:"📱 Number copied: ",toastWa:"✅ Opening WhatsApp — your message is ready."},
+hi:{pre:"लोड हो रहा है",brandSub:"महालक्ष्मी नगरपालिका · धनकुटा",
+ navWork:"काम",navStory:"मेरी कहानी",navMoments:"व्यक्तिगत क्षण",navDev:"विकास कार्य",navServices:"जुड़ने के रास्ते",navContact:"संपर्क",
+ heroChip:"महालक्ष्मी · धनकुटा की जनता की सेवा में",
+ heroTitle:'धनकुटा का <span class="grad">भविष्य</span> गढ़ते हुए, एक-एक वड़ा।',
+ heroTag:"नमस्ते! मैं पर्शु नेपाल — महालक्ष्मी नगरपालिका के मेयर। पारदर्शी शासन, बेहतर सड़कें और पेयजल, गुणवत्तापूर्ण शिक्षा और युवाओं के लिए अवसरों के लिए मैं काम करता हूँ।",
+ ctaWork:"मेरा काम देखें",ctaTouch:"संपर्क करें",
+ factWards:"वड़े",factResidents:"नागरिक",factBorn:"धनकुटा में जन्म",factPublic:"लोक सेवा प्रारंभ",
+ phBadge:"मेयर · महालक्ष्मी नगरपालिका",tag1:"स्थानीय विकास",tag2:"हरित धनकुटा",
+ spotKicker:"झलकियाँ",spotTitle:"हमारे काम की मुख्य उपलब्धियाँ",spotDesc:"स्वतः चलने वाला स्लाइडशो — तीर, बिंदु, स्वाइप और कीबोर्ड सब चलते हैं।",
+ workKicker:"प्राथमिकता और प्रगति",workTitle:"महालक्ष्मी के लिए हम क्या कर रहे हैं",workDesc:"बुनियादी ढाँचा, शिक्षा, कृषि और पारदर्शी शासन — नगरपालिका के प्रमुख क्षेत्र।",
+ b1t:"सड़क और संपर्क मिशन",b1d:"हर वड़े को बाज़ार से जोड़ने वाले ग्रामीण सड़क नेटवर्क का उन्नयन। सुरक्षित मार्ग, मोटर योग्य पुल और चौमासीय पहुँच।",b1m:"कि.मी. सड़क सुधार — नवीनतम आँकड़ों से बदलें",
+ b2t:"हर घर को स्वच्छ पेयजल",b2d:"पहाड़ी बस्तियों में पेयजल योजनाओं और स्रोत संरक्षण का विस्तार — कोई परिवार घंटों पानी के लिए न चले।",b2m:"घर आवरण — योजनाएँ पूरी होने पर अपडेट करें",
+ b3t:"शिक्षा सबसे आगे",b3d:"छात्रवृत्ति, पुस्तकालय और ICT लैब से धनकुटा बहुमुखी कैंपस और सामुदायिक विद्यालयों को सहयोग।",
+ b4t:"किसान और स्थानीय अर्थव्यवस्था",b4d:"अलाइची, कीवी और डेयरी में सब्सिडी, प्रशिक्षण और बाज़ार संपर्क।",
+ b5t:"पारदर्शी शासन",b5d:"खुला बजट, वड़ा स्तरीय सुनुवाई, और सच में जवाब देने वाला शिकायत डेस्क।",
+ storyKicker:"मेरी यात्रा",storyTitle:"धनकुटा की कक्षाओं से मेयर की कुर्सी तक",storyDesc:"मेरा जन्म २२ दिसंबर १९८२ को यहीं हुआ। मेरी यात्रा का हर कदम इस शहर और इसके लोगों ने गढ़ा।",
+ tl1t:"प्रारंभिक वर्ष · जितपुर, धनकुटा",tl1h:"श्री जनता उच्च माध्यमिक विद्यालय",tl1d:"सबकी शुरुआत यहीं से — परिश्रम और समुदाय का महत्व सीखते हुए।",
+ tl2t:"छात्र राजनीति",tl2h:"धनकुटा बहुमुखी कैंपस",tl2d:"उच्च अध्ययन और छात्र अधिकारों के लिए संगठित होने का पहला अनुभव।",
+ tl3t:"2011 से",tl3h:"लोक सेवा का जीवन",tl3d:"धनकुटा भर वर्षों का जन-स्तर का काम — सुनना, मिलाना, विश्वास बनाना।",
+ tl4t:"आज",tl4h:"पूर्व मेयर, महालक्ष्मी नगरपालिका",tl4d:"महालक्ष्मी को कोशी प्रदेश का आदर्श नगरपालिका बनाने का नेतृत्व।",
+ pmKicker:"व्यक्तिगत क्षण",pmTitle:"ज़मीन पर, जनता के साथ",pmDesc:"किसी भी फोटो पर क्लिक करें — फुल-स्क्रीन व्यूअर में तीर या स्वाइप करें।",
+ pmNote:"📷 a1.jpg … a19.jpg इस HTML फ़ाइल के साथ रखें — .jpg और .jpeg दोनों चलते हैं, हर स्लॉट अपने आप भरता है।",
+ dwKicker:"नगर में हुए काम",dwTitle:"हमारी नगरपालिका के विकास कार्य",dwDesc:"प्रगति के ९३ क्षण — सड़क, पानी, विद्यालय और उत्सव। व्यूअर खोलें और स्वाइप करते जाएँ।",
+ dwNote:"📷 b1.jpg … b93.jpg इस HTML फ़ाइल के साथ रखें — .jpg और .jpeg दोनों स्वतः पहचाने जाते हैं, कोई फोटो नहीं छूटता।",
+ svcKicker:"जुड़ने के रास्ते",svcTitle:"हम साथ कैसे काम कर सकते हैं",svcDesc:"नागरिक, निवेशक, पत्रकार या विकास भागीदार — आपके लिए स्पष्ट द्वार है।",
+ s1t:"नागरिक सेवा और शिकायत",s1a:"वड़ा स्तर पर समस्या पंजीकरण",s1b:"शासन संबंधी पूछताछ",s1c:"[X] कार्य दिवस में उत्तर",s1btn:"समस्या भेजें",
+ s2t:"निवेश और साझेदारी",s2a:"पर्यटन और कृषि-व्यापार अवसर",s2b:"PPP परियोजना प्रस्ताव",s2c:"विकास भागीदार समन्वय",s2btn:"परियोजना प्रस्तावित करें",
+ s3t:"मीडिया और भाषण",s3a:"प्रेस पूछताछ",s3b:"साक्षात्कार और पॉडकास्ट",s3c:"कार्यक्रम निमंत्रण",s3btn:"अनुरोध भेजें",
+ qKicker:"जन-आवाज़",qTitle:"लोग क्या कहते हैं",
+ q1:'" नई सड़क या पानी योजना से दैनिक जीवन कैसे आसान हुआ।"',q1n:"",q1s:"वड़ा , महालक्ष्मी",
+ q2:'" छात्रवृत्ति और विद्यालय सहायता पर शिक्षक की राय।"',q2n:"",q2s:"प्रधानाचार्य, ",
+ q3:'" कृषि सब्सिडी और बाज़ार संपर्क पर किसान की राय।"',q3n:"",q3s:" धनकुटा",
+ ctaTitle:"आइए, महालक्ष्मी साथ बनाएँ।",ctaDesc:"कोई विचार, समस्या या निमंत्रण है? हर संदेश हम पढ़ते हैं। भेजिए — बात करें।",ctaCall:"कॉल करें",
+ lblName:"आपका नाम",phName:"जैसे: सीता शर्मा",lblContact:"ईमेल या फ़ोन",lblMsg:"संदेश",phMsg:"हम कैसे मदद कर सकते हैं?",
+ btnWa:"💬 WhatsApp पर भेजें",
+ errName:"कृपया अपना नाम लिखें।",errEmail:"कृपया सही ईमेल या 10 अंकों का फ़ोन नंबर दें।",errMsg:"कृपया छोटा संदेश लिखें।",
+ ciOffice:"पूर्व कार्यालय",ciOfficeV:"मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",ciPhone:"फ़ोन",ciFb1:"आधिकारिक पेज",
+ ciEdu:"शिक्षा",ciEduV:"धनकुटा बहुमुखी कैंपस · श्री जनता उच्च माध्यमिक विद्यालय, जितपुर",
+ footSub:"मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",
+ devTag:"प्रोफेशनल आईटी कंपनी",devNote:"© पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटा में गर्व के साथ निर्मित 🇳🇵",
+ copied:"कॉपी हुआ!",toastCopy:"📱 नंबर कॉपी हुआ: ",toastWa:"✅ WhatsApp खुल रहा है — आपका संदेश तैयार है।"},
+zh:{pre:"加载中",brandSub:"玛哈拉克希米市 · 丹库塔",
+ navWork:"工作",navStory:"我的故事",navMoments:"个人瞬间",navDev:"发展工作",navServices:"合作方式",navContact:"联系我们",
+ heroChip:"服务玛哈拉克希米 · 丹库塔人民",
+ heroTitle:'一个 Ward 一个 Ward,建设<span class="grad">丹库塔的未来</span>。',
+ heroTag:"您好!我是帕尔舒·尼泊尔 — 玛哈拉克希米市市长。我致力于透明治理、更好的道路与饮水、优质教育,以及让年轻人留在他们热爱的山区的机会。",
+ ctaWork:"了解我的工作",ctaTouch:"联系我",
+ factWards:"个 Ward",factResidents:"居民",factBorn:"生于丹库塔",factPublic:"开始公共生涯",
+ phBadge:"市长 · 玛哈拉克希米市",tag1:"地方发展",tag2:"绿色丹库塔",
+ spotKicker:"焦点",spotTitle:"我们的工作亮点",spotDesc:"自动播放的展示 — 箭头、圆点、滑动和键盘均可使用。",
+ workKicker:"优先事项与进展",workTitle:"我们为玛哈拉克希米在做什么",workDesc:"基础设施、教育、农业与透明治理 — 市的重点领域。",
+ b1t:"道路与联通使命",b1d:"升级连接每个 Ward 与集市的多村道路网络。更安全的道路、可通车的桥梁和全年通行。",b1m:"公里道路升级 — 请更新为最新数据",
+ b2t:"家家户户清洁饮水",b2d:"扩大山区饮水工程与水源保护,让没有家庭为取水长途跋涉。",b2m:"家庭覆盖率 — 工程完成时更新",
+ b3t:"教育优先",b3d:"以奖学金、图书馆和 ICT 实验室支持丹库塔多校园和社区学校。",
+ b4t:"农民与本地经济",b4d:"豆蔻、奇异果和乳业的补贴、培训与市场对接。",
+ b5t:"透明治理",b5d:"公开预算、Ward 级听证会,以及真正回应的投诉台。",
+ storyKicker:"我的历程",storyTitle:"从丹库塔的教室到市长之位",storyDesc:"我1982年12月22日出生在这里。我旅程的每一步都由这座城镇和这里的人们塑造。",
+ tl1t:"早年 · 吉特普尔,丹库塔",tl1h:"什里贾纳塔高级中学",tl1d:"一切从这里开始 — 在吉特普尔的教室里学习勤奋与社区的价值。",
+ tl2t:"学生政治",tl2h:"丹库塔多校园",tl2d:"深造并初次为学生的权利与校园发展而组织。",
+ tl3t:"2011年起",tl3h:"公共服务的生涯",tl3d:"在丹库塔多年基层工作 — 倾听、调解、以小成就建立大信任。",
+ tl4t:"今天",tl4h:"玛哈拉克希米市市长",tl4d:"带领团队把玛哈拉克希米建设成科西省的模范市。",
+ pmKicker:"个人瞬间",pmTitle:"在地面上,与人民同在",pmDesc:"点击任意照片打开全屏查看器 — 用箭头或滑动浏览。",
+ pmNote:"📷 请将 a1.jpg … a19.jpg 放在此 HTML 文件旁 — .jpg 和 .jpeg 都支持,每个位置自动填充。",
+ dwKicker:"市内完成的工作",dwTitle:"我们市的发展工作",dwDesc:"93个进步时刻 — 道路、饮水、学校与庆典。打开查看器继续滑动。",
+ dwNote:"📷 请将 b1.jpg … b93.jpg 放在此 HTML 文件旁 — .jpg 和 .jpeg 均自动识别,不会遗漏任何照片。",
+ svcKicker:"合作方式",svcTitle:"我们如何合作",svcDesc:"居民、投资者、记者或发展伙伴 — 都有清晰的入口。",
+ s1t:"市民服务与投诉",s1a:"Ward 级问题登记",s1b:"治理咨询",s1c:"个工作日内回复",s1btn:"提交问题",
+ s2t:"投资与伙伴关系",s2a:"旅游与农业商机",s2b:"PPP 项目提案",s2c:"发展伙伴协调",s2btn:"提交项目提案",
+ s3t:"媒体与演讲",s3a:"媒体垂询",s3b:"访谈与播客",s3c:"活动邀请",s3btn:"发送请求",
+ qKicker:"民声",qTitle:"大家怎么说",
+ q1:'" 居民谈新路或饮水工程如何改变日常生活。"',q1n:"[姓名]",q1s:"玛哈拉克希米",
+ q2:'" 教师谈奖学金与学校支持项目。"',q2n:"[姓名]",q2s:"[学校名称]",
+ q3:'"农民谈补贴与市场对接。"',q3n:"[姓名]",q3s:"丹库塔",
+ ctaTitle:"让我们一起建设玛哈拉克希米。",ctaDesc:"有想法、问题或邀请?我们阅读每一条信息。发送吧 — 我们聊聊。",ctaCall:"致电",
+ lblName:"您的姓名",phName:"例如:西塔·夏尔马",lblContact:"邮箱或电话",lblMsg:"留言",phMsg:"我们能如何帮助?",
+ btnWa:"💬 通过 WhatsApp 发送",
+ errName:"请输入您的姓名。",errEmail:"请输入有效的邮箱或10位电话号码。",errMsg:"请写一条简短留言。",
+ ciOffice:"办公室",ciOfficeV:"市长办公室,玛哈拉克希米市,丹库塔,科西省,尼泊尔",ciPhone:"电话",ciFb1:"官方主页",
+ ciEdu:"教育",ciEduV:"丹库塔多校园 · 什里贾纳塔高级中学,吉特普尔",
+ footSub:"市长 · 玛哈拉克希米市,丹库塔,科西省,尼泊尔",
+ devTag:"专业 IT 公司",devNote:"© 帕尔舒·尼泊尔。版权所有。 · 在丹库塔自豪建造 🇳🇵",
+ copied:"已复制!",toastCopy:"📱 已复制号码:",toastWa:"✅ 正在打开 WhatsApp — 您的消息已就绪。"},
+ja:{pre:"読み込み中",brandSub:"マハラクシュミ市 · ダンクタ",
+ navWork:"活動",navStory:"私の歩み",navMoments:"個人の瞬間",navDev:"開発事業",navServices:"つながり方",navContact:"お問い合わせ",
+ heroChip:"マハラクシュミ · ダンクタの人々に奉仕",
+ heroTitle:'ひとつのワードずつ、<span class="grad">ダンクタの未来</span>を築く。',
+ heroTag:"ナマステ!私はパルシュ・ネパール — マハラクシュミ市長。透明な行政、より良い道路と水、質の高い教育、そして若者が愛するこの土地に残る機会のために働いています。",
+ ctaWork:"活動を見る",ctaTouch:"お問い合わせ",
+ factWards:"ワード",factResidents:"住民",factBorn:"ダンクタ生まれ",factPublic:"公職生活の開始",
+ phBadge:"市長 · マハラクシュミ市",tag1:"地域開発",tag2:"緑のダンクタ",
+ spotKicker:"スポットライト",spotTitle:"私たちの仕事のハイライト",spotDesc:"自動再生ショー — 矢印・ドット・スワイプ・キーボードすべて動作します。",
+ workKicker:"優先事項と進捗",workTitle:"マハラクシュミのために取り組んでいること",workDesc:"インフラ、教育、農業、透明な行政 — 市の主要分野。",
+ b1t:"道路と接続ミッション",b1d:"すべてのワードを市場につなぐ農村道路網の整備。安全な道、通行可能な橋、通年アクセス。",b1m:"km の道路改良 — 最新の数値に更新を",
+ b2t:"すべての世帯に安全な水",b2d:"山間集落の飲料水事業と水源保護の拡大 — 水のために何時間も歩く家庭をなくします。",b2m:"世帯カバー率 — 事業完了に合わせ更新",
+ b3t:"教育を最優先に",b3d:"奨学金、図書館、ICT実験室でダンクタ多学部キャンパスとコミュニティ学校を支援。",
+ b4t:"農家と地域経済",b4d:"カルダモン、キウイ、酪農の補助金、研修、市場連携。",
+ b5t:"透明な行政",b5d:"予算公開、ワード単位の公聴会、そして本当に応える苦情窓口。",
+ storyKicker:"私の歩み",storyTitle:"ダンクタの教室から市長の座へ",storyDesc:"私は1982年12月22日にここで生まれました。私の歩みの一歩一歩は、この町と人々が作ったものです。",
+ tl1t:"幼少期 · ジトプル,ダンクタ",tl1h:"シュリー・ジャナタ高等学校",tl1d:"すべての始まり — ジトプルの教室で勤勉と共同体の価値を学びました。",
+ tl2t:"学生政治",tl2h:"ダンクタ多学部キャンパス",tl2d:"高等教育と、学生の権利のために組織する最初の経験。",
+ tl3t:"2011年以降",tl3h:"公の仕事の人生",tl3d:"ダンクタ各地での草の根の活動 — 聞き、調整し、小さな成果で大きな信頼を。",
+ tl4t:"現在",tl4h:"マハラクシュミ市長",tl4d:"マハラクシュミをコシ州のモデル市にするチームを率いています。",
+ pmKicker:"個人の瞬間",pmTitle:"現場で、人々とともに",pmDesc:"写真をクリックすると全画面ビューアが開きます — 矢印またはスワイプで閲覧。",
+ pmNote:"📷 a1.jpg … a19.jpg をこのHTMLと同じ場所に置いてください — .jpg と .jpeg の両方に対応し、全スロットが自動で埋まります。",
+ dwKicker:"市で行われた仕事",dwTitle:"私たちの市の開発事業",dwDesc:"進歩の93の瞬間 — 道路、水、学校、祝祭。ビューアを開いてスワイプを続けてください。",
+ dwNote:"📷 b1.jpg … b93.jpg をこのHTMLと同じ場所に置いてください — .jpg と .jpeg は自動認識され、写真の取りこぼしはありません。",
+ svcKicker:"つながり方",svcTitle:"一緒に働く方法",svcDesc:"住民、投資家、記者、開発パートナー — それぞれに明確な窓口があります。",
+ s1t:"市民サービスと苦情",s1a:"ワード単位の問題受付",s1b:"行政への質問",s1c:"[X] 営業日以内に回答",s1btn:"問題を送る",
+ s2t:"投資とパートナーシップ",s2a:"観光と農業ビジネスの機会",s2b:"PPP案件の提案",s2c:"開発パートナー調整",s2btn:"案件を提案する",
+ s3t:"メディア・講演",s3a:"報道関連",s3b:"インタビューとポッドキャスト",s3c:"イベントのご招待",s3btn:"リクエストを送る",
+ qKicker:"市民の声",qTitle:"みんなの声",
+ q1:'" 新しい道路や水事業で日常がどう変わったか。"',q1n:"[お名前]",q1s:"マハラクシュミ",
+ q2:'" 奨学金と学校支援について教師より。"',q2n:"[お名前]",q2s:"[学校名]",
+ q3:'"補助金と市場連携について農家より。"',q3n:"[お名前]",q3s:"ダンクタ",
+ ctaTitle:"一緒にマハラクシュミを築きましょう。",ctaDesc:"アイデア、問題、ご招待など、すべてのメッセージを読みます。どうぞお送りください。",ctaCall:"電話する",
+ lblName:"お名前",phName:"例:シタ・シャルマ",lblContact:"メールまたは電話",lblMsg:"メッセージ",phMsg:"どのようにお手伝いしましょうか?",
+ btnWa:"💬 WhatsAppで送る",
+ errName:"お名前を入力してください。",errEmail:"有効なメールまたは10桁の電話番号を入力してください。",errMsg:"短いメッセージを書いてください。",
+ ciOffice:"事務所",ciOfficeV:"市長室、マハラクシュミ市、ダンクタ、コシ州、ネパール",ciPhone:"電話",ciFb1:"公式ページ",
+ ciEdu:"学歴",ciEduV:"ダンクタ多学部キャンパス · シュリー・ジャナタ高等学校,ジトプル",
+ footSub:"市長 · マハラクシュミ市,ダンクタ,コシ州,ネパール",
+ devTag:"プロフェッショナルIT企業",devNote:"© パルシュ・ネパール。全著作権所有。 · ダンクタで誇りを持って構築 🇳🇵",
+ copied:"コピーしました!",toastCopy:"📱 番号をコピー:",toastWa:"✅ WhatsAppを開いています — メッセージの準備ができました。"},
+ko:{pre:"로딩 중",brandSub:"마할락슈미 시 · 단쿠타",
+ navWork:"활동",navStory:"나의 이야기",navMoments:"개인의 순간",navDev:"개발 사업",navServices:"함께하는 방법",navContact:"연락처",
+ heroChip:"마할락슈미 · 단쿠타 주민을 위해 봉사",
+ heroTitle:'한 워드씩, <span class="grad">단쿠타의 미래</span>를 만들어 갑니다.',
+ heroTag:"나마스테! 저는 파르슈 네팔 — 마할락슈미 시장입니다. 투명한 행정, 더 나은 도로와 식수, 양질의 교육, 그리고 젊은이들이 이 언덕에 남을 기회를 위해 일합니다.",
+ ctaWork:"활동 보기",ctaTouch:"연락하기",
+ factWards:"개 워드",factResidents:"주민",factBorn:"단쿠타 출생",factPublic:"공직 시작",
+ phBadge:"시장 · 마할락슈미 시",tag1:"지역 개발",tag2:"녹색 단쿠타",
+ spotKicker:"스포트라이트",spotTitle:"우리 활동의 하이라이트",spotDesc:"자동 재생 슬라이드쇼 — 화살표, 점, 스와이프, 키보드 모두 작동합니다.",
+ workKicker:"우선순위와 진행",workTitle:"마할락슈미를 위해 하고 있는 일",workDesc:"인프라, 교육, 농업, 투명한 행정 — 시의 핵심 분야.",
+ b1t:"도로와 연결 미션",b1d:"모든 워드를 시장과 연결하는 농촌 도로망 개선. 더 안전한 길, 차량 통행 가능한 다리, 사계절 접근.",b1m:"km 도로 개선 — 최신 수치로 업데이트하세요",
+ b2t:"모든 가정에 깨끗한 물",b2d:"산간 마을의 식수 사업과 수원지 보호 확대 — 물을 위해 몇 시간 걷는 가정이 없도록.",b2m:"가구 보급률 — 사업 완료 시 업데이트",
+ b3t:"교육 최우선",b3d:"장학금, 도서관, ICT 실습실로 단쿠타 종합 캠퍼스와 지역 학교를 지원.",
+ b4t:"농가와 지역 경제",b4d:"카다몸, 키위, 낙농 보조금, 교육, 시장 연계.",
+ b5t:"투명한 행정",b5d:"예산 공개, 워드 단위 공청회, 실제로 답하는 민원 창구.",
+ storyKicker:"나의 여정",storyTitle:"단쿠타의 교실에서 시장의 자리까지",storyDesc:"저는 1982년 12월 22일 여기서 태어났습니다. 제 여정의 모든 걸음은 이 마을과 사람들이 만들었습니다.",
+ tl1t:"유년기 · 지푸르, 단쿠타",tl1h:"슈리 자나타 고등학교",tl1d:"모든 것의 시작 — 지푸르의 교실에서 근면과 공동체의 가치를 배웠습니다.",
+ tl2t:"학생 정치",tl2h:"단쿠타 종합 캠퍼스",tl2d:"고등 교육과 학생 권리를 위해 조직한 첫 경험.",
+ tl3t:"2011년 이후",tl3h:"공직의 삶",tl3d:"단쿠타 전역에서 수년간의 풀뿌리 활동 — 듣고, 조율하고, 신뢰를 쌓았습니다.",
+ tl4t:"현재",tl4h:"마할락슈미 시장",tl4d:"마할락슈미를 코시주의 모범 시로 만드는 팀을 이끌고 있습니다.",
+ pmKicker:"개인의 순간",pmTitle:"현장에서, 사람들과 함께",pmDesc:"사진을 클릭하면 전체 화면 뷰어가 열립니다 — 화살표 또는 스와이프로 탐색.",
+ pmNote:"📷 a1.jpg … a19.jpg 를 이 HTML 파일과 같은 폴더에 두세요 — .jpg 와 .jpeg 모두 지원되며 모든 슬롯이 자동으로 채워집니다.",
+ dwKicker:"시에서 이룬 일",dwTitle:"우리 시의 개발 활동",dwDesc:"발전의 93가지 순간 — 도로, 물, 학교, 축제. 뷰어를 열고 계속 스와이프하세요.",
+ dwNote:"📷 b1.jpg … b93.jpg 를 이 HTML 파일과 같은 폴더에 두세요 — .jpg 와 .jpeg 모두 자동 인식되어 사진 하나도 빠지지 않습니다.",
+ svcKicker:"함께하는 방법",svcTitle:"어떻게 협력할 수 있을까요",svcDesc:"주민, 투자자, 기자, 개발 파트너 — 각자에게 명확한 문이 있습니다.",
+ s1t:"시민 서비스와 민원",s1a:"워드 단위 문제 접수",s1b:"행정 문의",s1c:"[X] 영업일 내 회신",s1btn:"문제 보내기",
+ s2t:"투자와 파트너십",s2a:"관광과 농업 비즈니스 기회",s2b:"PPP 사업 제안",s2c:"개발 파트너 협조",s2btn:"사업 제안하기",
+ s3t:"미디어와 강연",s3a:"보도 문의",s3b:"인터뷰와 팟캐스트",s3c:"행사 초대",s3btn:"요청 보내기",
+ qKicker:"민중의 목소리",qTitle:"사람들의 이야기",
+ q1:'"[예시 — 새 도로와 식수 사업이 일상을 어떻게 바꿨는지.]"',q1n:"[이름]",q1s:"워드 [X], 마할락슈미",
+ q2:'"[예시 — 장학금과 학교 지원에 대한 교사의 이야기.]"',q2n:"[이름]",q2s:"교장, [학교명]",
+ q3:'"[예시 — 보조금과 시장 연계에 대한 농가의 이야기.]"',q3n:"[이름]",q3s:"[직업], 단쿠타",
+ ctaTitle:"함께 마할락슈미를 만들어요.",ctaDesc:"아이디어, 문제, 초대가 있으신가요? 모든 메시지를 읽습니다. 보내주세요 — 이야기해요.",ctaCall:"전화하기",
+ lblName:"이름",phName:"예: 시타 샤르마",lblContact:"이메일 또는 전화",lblMsg:"메시지",phMsg:"어떻게 도와드릴까요?",
+ btnWa:"💬 WhatsApp으로 보내기",
+ errName:"이름을 입력하세요.",errEmail:"유효한 이메일 또는 10자리 전화번호를 입력하세요.",errMsg:"간단한 메시지를 작성하세요.",
+ ciOffice:"사무실",ciOfficeV:"시장실, 마할락슈미 시, 단쿠타, 코시주, 네팔",ciPhone:"전화",ciFb1:"공식 페이지",
+ ciEdu:"학력",ciEduV:"단쿠타 종합 캠퍼스 · 슈리 자나타 고등학교, 지푸르",
+ footSub:"시장 · 마할락슈미 시, 단쿠타, 코시주, 네팔",
+ devTag:"전문 IT 회사",devNote:"© 파르슈 네팔. 모든 권리 보유. · 단쿠타에서 자랑스럽게 제작 🇳🇵",
+ copied:"복사됨!",toastCopy:"📱 번호 복사됨: ",toastWa:"✅ WhatsApp을 여는 중 — 메시지가 준비되었습니다."}
+};
+let lang="ne";
+function applyLang(l){
+  lang=l;
+  document.documentElement.lang=l;
+  document.title=l==="ne"?"पर्शु नेपाल | मेयर, महालक्ष्मी नगरपालिका, धनकुटा":"Parshu Nepal | Mayor, Mahalaxmi Municipality, Dhankuta";
+  const d=T[l];
+  $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k]!=null)el.textContent=d[k];});
+  $$("[data-i18n-html]").forEach(el=>{const k=el.dataset.i18nHtml;if(d[k]!=null)el.innerHTML=d[k];});
+  $$("[data-i18n-ph]").forEach(el=>{const k=el.dataset.i18nPh;if(d[k]!=null)el.placeholder=d[k];});
+  $("#langBtn").textContent=LANG_LABEL[l];
+  try{localStorage.setItem("pn-lang",l)}catch(e){}
+}
+/* single toggle button: ने → EN → हि → 中 → あ → 한 → ने */
+$("#langBtn").addEventListener("click",()=>{
+  applyLang(LANGS[(LANGS.indexOf(lang)+1)%LANGS.length]);
+});
+let savedLang=null;try{savedLang=localStorage.getItem("pn-lang")}catch(e){}
+applyLang(savedLang&&T[savedLang]?savedLang:"ne");
+
+/* ============ CIRCULAR PRELOADER — tracks real image loading ============ */
+const preBar=$("#preBar"),prePct=$("#prePct"),pre=$("#preloader");
+const totalAssets=A_IMGS.length+B_IMGS.length;let loadedAssets=0,preDone=false;
+function bumpPre(){loadedAssets++;
+  const p=Math.min(100,Math.round(loadedAssets/totalAssets*100));
+  prePct.textContent=p+"%";preBar.style.strokeDashoffset=314-314*p/100;}
+A_IMGS.concat(B_IMGS).forEach(it=>{
+  const im=new Image();im.onload=bumpPre;im.onerror=bumpPre;
+  im.src=it.base+".jpg";
+  if(im.onerror){const im2=new Image();im2.onload=bumpPre;im2.onerror=bumpPre;im2.src=it.base+".jpeg";}
+});
+function finishPre(){if(preDone)return;preDone=true;
+  prePct.textContent="100%";preBar.style.strokeDashoffset=0;
+  setTimeout(()=>pre.classList.add("done"),350);}
+setTimeout(finishPre,7000); /* safety net */
+addEventListener("load",finishPre);
+
+/* ============ AUTO SPOTLIGHT SLIDER ============ */
+const slidesBox=$("#slides"),dotsBox=$("#sDots"),DUR=5000;
+let idx=0,timer;
+SPOT.forEach((it,i)=>{
+  const f=document.createElement("figure");f.className="slide";f.setAttribute("role","group");
+  f.setAttribute("aria-label","Slide "+(i+1)+" of "+SPOT.length);
+  const cap=document.createElement("div");cap.className="slide-cap";
+  cap.textContent="📸 "+(CAPS[i]||it.label);f.appendChild(cap);
+  f.appendChild(makeImg(it.base,CAPS[i]||it.label,true));
+  const fc=document.createElement("figcaption");fc.textContent=CAPS[i]||it.label;f.appendChild(fc);
+  slidesBox.appendChild(f);
+  const d=document.createElement("button");d.setAttribute("role","tab");
+  d.setAttribute("aria-label","Go to slide "+(i+1));
+  d.addEventListener("click",()=>{go(i);resetAuto();});
+  dotsBox.appendChild(d);
+});
+function go(i){idx=(i%SPOT.length+SPOT.length)%SPOT.length;
+  slidesBox.style.transform="translateX(-"+idx*100+"%)";
+  $$("#sDots button").forEach((d,j)=>{d.classList.toggle("on",j===idx);d.setAttribute("aria-selected",j===idx)});
+  $$(".slide",slidesBox).forEach((s,j)=>s.classList.toggle("on",j===idx));}
+function resetAuto(){clearInterval(timer);timer=setInterval(()=>go(idx+1),DUR);}
+$("#sPrev").addEventListener("click",()=>{go(idx-1);resetAuto();});
+$("#sNext").addEventListener("click",()=>{go(idx+1);resetAuto();});
+const sliderEl=$("#slider");
+sliderEl.addEventListener("mouseenter",()=>clearInterval(timer));
+sliderEl.addEventListener("mouseleave",resetAuto);
+sliderEl.addEventListener("focusin",()=>clearInterval(timer));
+sliderEl.addEventListener("focusout",resetAuto);
+document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(timer):resetAuto());
+let sx=0;
+sliderEl.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;clearInterval(timer);},{passive:true});
+sliderEl.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;
+  if(Math.abs(dx)>40)dx<0?go(idx+1):go(idx-1);resetAuto();},{passive:true});
+go(0);resetAuto();
+
+/* ============ GALLERIES (a + b) ============ */
+const A_NODES=[],B_NODES=[];
+function buildGallery(list,boxId,arr){
+  const box=$(boxId);
+  list.forEach((it,i)=>{
+    const f=document.createElement("figure");f.className="g-item reveal";f.tabIndex=0;
+    f.setAttribute("role","button");f.setAttribute("aria-label",it.label);
+    f.appendChild(makeImg(it.base,it.label,true));
+    const z=document.createElement("span");z.className="zoom";z.textContent="⤢";f.appendChild(z);
+    const fc=document.createElement("figcaption");fc.textContent=it.label;f.appendChild(fc);
+    const open=()=>openLightbox(arr,i);
+    f.addEventListener("click",open);
+    f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+    box.appendChild(f);arr.push(f);
+  });
+}
+buildGallery(A_IMGS.slice(1),"#aGallery",A_NODES); /* a1 = hero portrait */
+buildGallery(B_IMGS,"#bGallery",B_NODES);
+
+/* ============ LIGHTBOX ============ */
+let lbList=null,lbIdx=0;
+function openLightbox(arr,i){lbList=arr;lbIdx=i;renderLb();
+  $("#lightbox").classList.add("open");document.body.style.overflow="hidden";$("#lbClose").focus();}
+function renderLb(){
+  const fig=lbList[lbIdx],media=$("#lbMedia");
+  media.replaceChildren();
+  /* rebuild with both extension candidates */
+  const base=lbList===B_NODES?("b"+(lbIdx+1)):("a"+(lbIdx+2));
+  media.appendChild(makeImg(base,fig.getAttribute("aria-label"),false));
+  $("#lbCap").textContent=fig.querySelector("figcaption").textContent;
+  $("#lbCount").textContent=(lbIdx+1)+" / "+lbList.length;
+}
+function lbGo(d){if(!lbList)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;renderLb();}
+function closeLb(){$("#lightbox").classList.remove("open");document.body.style.overflow="";lbList=null;}
+$("#lbPrev").addEventListener("click",()=>lbGo(-1));
+$("#lbNext").addEventListener("click",()=>lbGo(1));
+$("#lbClose").addEventListener("click",closeLb);
+$("#lightbox").addEventListener("click",e=>{if(e.target===$("#lightbox"))closeLb();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb();
+  if($("#lightbox").classList.contains("open")){if(e.key==="ArrowRight")lbGo(1);if(e.key==="ArrowLeft")lbGo(-1);}});
+let lx=0;
+$("#lightbox").addEventListener("touchstart",e=>lx=e.touches[0].clientX,{passive:true});
+$("#lightbox").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-lx;
+  if(Math.abs(dx)>40)dx<0?lbGo(1):lbGo(-1);},{passive:true});
+
+/* ============ THEME ============ */
+const themeBtn=$("#themeBtn"),root=document.documentElement;
+const setTheme=t=>{root.setAttribute("data-theme",t);themeBtn.textContent=t==="dark"?"☀️":"🌙";
+  try{localStorage.setItem("pn-theme",t)}catch(e){}};
+let th=null;try{th=localStorage.getItem("pn-theme")}catch(e){}
+setTheme(th||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+themeBtn.addEventListener("click",()=>setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark"));
+
+/* ============ SCROLL PROGRESS + ACTIVE NAV ============ */
+const nav=$("#nav"),prog=$("#progress"),secs=$$("main section[id]"),links=$$("nav.links a");
+addEventListener("scroll",()=>{const h=document.documentElement,sc=h.scrollTop;
+  prog.style.width=(sc/(h.scrollHeight-h.clientHeight)*100)+"%";
+  nav.classList.toggle("scrolled",sc>10);
+  let cur="";secs.forEach(s=>{if(sc>=s.offsetTop-120)cur=s.id});
+  links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur));
+},{passive:true});
+
+/* ============ MOBILE MENU ============ */
+const menuBtn=$("#menuBtn"),mMenu=$("#mobileMenu");
+menuBtn.addEventListener("click",()=>{const o=mMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded",o);menuBtn.textContent=o?"✕":"☰";});
+$$("#mobileMenu a").forEach(a=>a.addEventListener("click",()=>{mMenu.classList.remove("open");menuBtn.textContent="☰";}));
+
+/* ============ CURSOR GLOW ============ */
+const glow=$("#glow");
+if(matchMedia("(pointer:fine)").matches){
+  addEventListener("mousemove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px"},{passive:true});
+}else glow.style.display="none";
+
+/* ============ STAGGERED REVEALS ============ */
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{
+  if(e.isIntersecting){setTimeout(()=>e.target.classList.add("in"),Math.min(i*60,300));io.unobserve(e.target)}
+}),{threshold:.08,rootMargin:"60px"});
+$$(".reveal").forEach(el=>io.observe(el));
+
+/* ============ TOAST ============ */
+const toast=$("#toast");let tTimer;
+function showToast(msg){toast.textContent=msg;toast.classList.add("show");
+  clearTimeout(tTimer);tTimer=setTimeout(()=>toast.classList.remove("show"),2600);}
+
+/* ============ RIPPLE ON EVERY CLICK ============ */
+document.addEventListener("pointerdown",e=>{
+  const b=e.target.closest(".btn,.slider-btn,.icon-btn,.q-nav button,.lb-btn,.lb-close,.dots button,.dev-chip");
+  if(!b)return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.4;
+  const rip=document.createElement("span");rip.className="ripple";
+  rip.style.width=rip.style.height=s+"px";
+  rip.style.left=(e.clientX-r.left-s/2)+"px";rip.style.top=(e.clientY-r.top-s/2)+"px";
+  b.appendChild(rip);setTimeout(()=>rip.remove(),650);
+});
+
+/* ============ 3D TILT FOLLOW ON DEV CREDIT CARD ============ */
+const devCard=$("#devCard");
+if(devCard&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  devCard.addEventListener("mousemove",e=>{
+    const r=devCard.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    devCard.style.transform="rotateX("+(-y*14)+"deg) rotateY("+(x*14)+"deg) translateZ(24px) scale(1.03)";
+  });
+  devCard.addEventListener("mouseleave",()=>{devCard.style.transform="";});
+}
+
+/* ============ COPY PHONE ============ */
+$("#copyPhone").addEventListener("click",async()=>{
+  const txt=$("#phoneText").textContent.trim();
+  try{await navigator.clipboard.writeText(txt);}catch(e){}
+  $("#copyBadge").classList.add("show");setTimeout(()=>$("#copyBadge").classList.remove("show"),1600);
+  showToast(T[lang].toastCopy+txt);
+});
+
+/* ============ VOICES SLIDER ============ */
+const qs=$$(".q-slide");let qi=0,qTimer;
+function showQ(i){qi=(i+qs.length)%qs.length;qs.forEach((q,j)=>q.classList.toggle("on",j===qi));}
+function resetQ(){clearInterval(qTimer);qTimer=setInterval(()=>showQ(qi+1),6500);}
+$("#qPrev").addEventListener("click",()=>{showQ(qi-1);resetQ();});
+$("#qNext").addEventListener("click",()=>{showQ(qi+1);resetQ();});
+resetQ();
+
+/* ============ CONTACT FORM → WHATSAPP (direct send) ============ */
+const WA_NUMBER="9779852050280"; /* mayor's WhatsApp — change if needed */
+$("#contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("#fName").value.trim(),contact=$("#fEmail").value.trim(),msg=$("#fMsg").value.trim();
+  const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact),phoneOk=/^9\d{9}$/.test(contact.replace(/[\s-]/g,""));
+  $("#eName").style.display=name?"none":"block";
+  $("#eEmail").style.display=(emailOk||phoneOk)?"none":"block";
+  $("#eMsg").style.display=msg?"none":"block";
+  if(!(name&&(emailOk||phoneOk)&&msg))return;
+  const btn=$("#submitBtn"),span=btn.querySelector("span");
+  btn.classList.add("loading");span.textContent="…";
+  const text="नमस्ते मेयर जी! 🙏\n\nनाम / Name: "+name+"\nसम्पर्क / Contact: "+contact+"\n\nसन्देश / Message:\n"+msg;
+  setTimeout(()=>{
+    btn.classList.remove("loading");
+    span.textContent=T[lang].btnWa;
+    window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener");
+    showToast(T[lang].toastWa);
+    e.target.reset();
+  },700);
+});
+})();
+</script>
+<script>(function(){var s=document.createElement("div");s.style.cssText="position:fixed;inset:0;z-index:99999;display:none;place-items:center;background:rgba(8,10,15,.97);color:#fff;text-align:center;font-family:sans-serif;padding:2rem";s.innerHTML='<div style="font-size:3rem">🔒</div><h2>सुरक्षित सामग्री / Protected Content</h2>';document.body.appendChild(s);var t;function f(m){s.style.display="grid";clearTimeout(t);t=setTimeout(function(){if(!d())s.style.display="none"},m)}function d(){return window.outerWidth-window.innerWidth>160||window.outerHeight-window.innerHeight>160}document.addEventListener("contextmenu",function(e){e.preventDefault();f(1200)});["copy","cut"].forEach(function(v){document.addEventListener(v,function(e){var x=e.target;if(x&&(x.tagName==="INPUT"||x.tagName==="TEXTAREA"))return;e.preventDefault();f(1200)})});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase(),i=e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA");if(k==="f12"||(e.ctrlKey||e.metaKey)&&["u","s","p"].indexOf(k)>-1||(e.ctrlKey||e.metaKey)&&e.shiftKey&&["i","j","c","k"].indexOf(k)>-1){e.preventDefault();f(1500)}if((e.ctrlKey||e.metaKey)&&!i&&["a","c","x"].indexOf(k)>-1){e.preventDefault();f(1000)}});setInterval(function(){if(d())s.style.display="grid"},900);["log","warn","error","info"].forEach(function(m){try{console[m]=function(){}}catch(e){}});setInterval(function(){try{console.clear()}catch(e){}},2000);try{if(window.top!==window.self)document.body.style.display="none"}catch(e){document.body.style.display="none"}})();</script>
+</body>
+</html>
