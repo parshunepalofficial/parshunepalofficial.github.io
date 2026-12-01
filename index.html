@@ -7,7 +7,7 @@
 <title>पर्शु नेपाल | मेयर, महालक्ष्मी नगरपालिका, धनकुटा</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Noto+Serif+Devanagari:wght@500;700&family=Preeti&display=swap" rel="stylesheet" />
 <style>
 /* ============ 2026 Tactile Neo-Editorial & Luminous Bento ============ */
 :root{
@@ -25,7 +25,7 @@
   --nav-bg:rgba(247,244,238,.82);
   --mesh-1:rgba(43,75,216,.18); --mesh-2:rgba(13,157,118,.16);
   --mesh-3:rgba(245,158,11,.16); --mesh-4:rgba(139,92,246,.14);
-  --serif:"Playfair Display","Noto Serif Devanagari",Georgia,serif;
+  --serif:"Playfair Display","Noto Serif Devanagari","Preeti",Georgia,serif;
 }
 html[data-theme="dark"]{
   --bg:#0c0f16; --surface:#151a24; --surface-2:#1b2130;
@@ -38,19 +38,16 @@ html[data-theme="dark"]{
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari","Mangal","Kalimati",sans-serif;
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari","Preeti",sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;
   transition:background .4s var(--ease),color .4s var(--ease)}
-html[lang="zh"] body{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-html[lang="ja"] body{font-family:Inter,"Hiragino Sans","Yu Gothic",system-ui,sans-serif}
-html[lang="ko"] body{font-family:Inter,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
 ::selection{background:var(--cobalt);color:#fff}
 img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;border-radius:6px}
 .container{width:min(1180px,100% - 2.5rem);margin-inline:auto}
 h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
 
-/* ---------- circular pro preloader ---------- */
+/* ---------- preloader ---------- */
 #preloader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
   background:linear-gradient(135deg,#0c0f16,#1a1f2e);
   transition:opacity .6s var(--ease),visibility .6s}
@@ -177,16 +174,6 @@ section{padding:4.5rem 0}
 .sec-head h2{font-size:clamp(1.75rem,4vw,2.55rem);margin-top:.4rem}
 .sec-head p{color:var(--ink-2);margin-top:.6rem}
 
-/* ---------- PREMIUM GRADIENT HEADINGS (light + dark) ---------- */
-.sec-head h2,.b-card h3,.svc h3,.tl-item h3,.quote footer{
-  background:linear-gradient(92deg,var(--ink) 0%,var(--cobalt) 55%,var(--teal) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-theme="dark"] .sec-head h2,html[data-theme="dark"] .b-card h3,
-html[data-theme="dark"] .svc h3,html[data-theme="dark"] .tl-item h3,html[data-theme="dark"] .quote footer{
-  background:linear-gradient(92deg,#eef2ff 0%,#7d9bff 50%,#3fd8c0 100%);
-  -webkit-background-clip:text;background-clip:text}
-[contenteditable="true"]{caret-color:var(--cobalt)}
-
 /* ---------- bento ---------- */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
 .b-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
@@ -220,7 +207,7 @@ html[data-theme="dark"] .svc h3,html[data-theme="dark"] .tl-item h3,html[data-th
 .tl-item h3{font-size:1.05rem;margin:.2rem 0}
 .tl-item p{color:var(--ink-2);font-size:.92rem;max-width:62ch}
 
-/* ---------- auto spotlight slider ---------- */
+/* ---------- slider ---------- */
 .slider{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);
   box-shadow:var(--shadow-lg);aspect-ratio:16/8;background:var(--surface-2);touch-action:pan-y}
 .slides{display:flex;height:100%;transition:transform .6s var(--ease)}
@@ -257,13 +244,6 @@ html[data-theme="dark"] .svc h3,html[data-theme="dark"] .tl-item h3,html[data-th
   color:#fff;font-size:.72rem;font-weight:700}
 .auto-badge .dot{width:7px;height:7px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
 
-/* admin controls inside the slider */
-.slide .adm-del{top:.6rem;left:.6rem;z-index:3}
-.slider-add{display:none;margin-top:1rem}
-body.admin-on .slider-add{display:inline-flex}
-.slide figcaption[contenteditable="true"],.slide-cap[contenteditable="true"]{
-  outline:2px dashed rgba(255,255,255,.85);background:rgba(0,0,0,.45);border-radius:8px}
-
 /* ---------- gallery grid ---------- */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
 .g-item{border-radius:var(--r-md);overflow:hidden;position:relative;aspect-ratio:4/3;cursor:pointer;
@@ -276,7 +256,7 @@ body.admin-on .slider-add{display:inline-flex}
 .g-item figcaption{position:absolute;inset:auto 0 0 0;padding:1.8rem .9rem .7rem;color:#fff;
   font-size:.82rem;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.72));
   opacity:0;transition:opacity .3s;z-index:1}
-.g-item:hover figcaption,.g-item:focus-visible figcaption,.g-item:has(.adm-del) figcaption{opacity:1}
+.g-item:hover figcaption,.g-item:focus-visible figcaption{opacity:1}
 .g-item .zoom{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border-radius:10px;
   background:rgba(12,15,22,.55);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;
   font-size:.85rem;opacity:0;transform:scale(.7);transition:all .3s var(--spring);z-index:1}
@@ -284,6 +264,14 @@ body.admin-on .slider-add{display:inline-flex}
 .fadein{opacity:0;transition:opacity .5s ease}
 .fadein.loaded{opacity:1}
 .g-note{margin-top:1.2rem;font-size:.85rem;color:var(--ink-3)}
+/* FB share chip on media cards */
+.fb-share{position:absolute;bottom:.6rem;right:.6rem;z-index:2;width:36px;height:36px;border-radius:10px;
+  border:none;cursor:pointer;display:grid;place-items:center;font-weight:900;font-size:.9rem;color:#fff;
+  background:linear-gradient(135deg,#1877f2,#0b5fce);box-shadow:0 4px 12px rgba(24,119,242,.45);
+  transition:transform .25s var(--spring),opacity .3s;text-decoration:none}
+.fb-share:hover{transform:scale(1.15)}
+.g-item .fb-share,.vid-card .fb-share{opacity:.85}
+.g-item:hover .fb-share,.vid-card:hover .fb-share{opacity:1}
 
 /* ---------- lightbox ---------- */
 .lightbox{position:fixed;inset:0;background:rgba(8,10,15,.92);backdrop-filter:blur(8px);
@@ -312,6 +300,11 @@ body.admin-on .slider-add{display:inline-flex}
   background:rgba(255,255,255,.14);color:#fff;font-size:1rem;transition:background .2s;z-index:2}
 .lb-close:hover{background:rgba(239,99,81,.7)}
 @keyframes pop{from{transform:scale(.92) translateY(12px);opacity:0}to{transform:none;opacity:1}}
+/* FB share in lightbox */
+.lb-share{position:absolute;top:.6rem;right:3.6rem;z-index:3;padding:.5rem 1rem;border-radius:999px;border:none;
+  cursor:pointer;color:#fff;font-weight:800;font-size:.82rem;
+  background:linear-gradient(135deg,#1877f2,#0b5fce);display:inline-flex;align-items:center;gap:.45rem}
+.lb-share:hover{filter:brightness(1.15)}
 
 /* ---------- services / voices / cta ---------- */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
@@ -360,7 +353,6 @@ footer.site{border-top:1px solid var(--line);padding:3rem 0 2rem;margin-top:2rem
 .foot-grid a{text-decoration:none;color:var(--ink-2);font-size:.9rem;font-weight:600;transition:color .2s,padding-left .25s var(--ease)}
 .foot-grid a:hover{color:var(--cobalt);padding-left:.4rem}
 .copyright{margin-top:2rem;font-size:.8rem;color:var(--ink-3)}
-/* --- 3D animated developer credit --- */
 .dev-credit{perspective:900px;margin-top:2.2rem;display:flex;justify-content:center}
 .dev-card{position:relative;width:min(560px,100%);border-radius:20px;padding:1.6rem 1.8rem;
   color:#fff;background:linear-gradient(135deg,#0c1230,#2b4bd8 55%,#0d9d76);
@@ -413,19 +405,17 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
 .contact-info .row span{font-size:.88rem;color:var(--ink-2)}
 .contact-info .ico{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--surface-2)}
 
-/* ---------- IT work video showcase (blog style) ---------- */
+/* ---------- videos ---------- */
 .vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;perspective:1000px}
-.vid-card{position:relative;border-radius:var(--r-lg);overflow:hidden;
-  border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface);
-  display:flex;flex-direction:column;
+.vid-card{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/10;
+  border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;background:var(--surface-2);
   transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s}
-.vid-card:hover{transform:translateY(-8px) rotateX(3deg) scale(1.02);box-shadow:var(--shadow-lg)}
-.vid-view{position:relative;aspect-ratio:16/10;overflow:hidden;cursor:pointer;background:var(--surface-2)}
-.vid-view video{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .4s,transform .6s var(--ease)}
-.vid-card:hover .vid-view video{opacity:1;transform:scale(1.06)}
-.vid-view::before{content:"";position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .4s;
+.vid-card:hover{transform:translateY(-8px) rotateX(4deg) scale(1.02);box-shadow:var(--shadow-lg)}
+.vid-card video{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .4s,transform .6s var(--ease)}
+.vid-card:hover video{opacity:1;transform:scale(1.06)}
+.vid-card::before{content:"";position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .4s;
   background:linear-gradient(120deg,rgba(43,75,216,.25),rgba(13,157,118,.2))}
-.vid-card:hover .vid-view::before{opacity:1}
+.vid-card:hover::before{opacity:1}
 .vid-play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
 .vid-play span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;
   color:#fff;background:rgba(12,15,22,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);
@@ -435,25 +425,9 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
   background:rgba(12,15,22,.6);backdrop-filter:blur(6px);color:#fff;font-size:.72rem;font-weight:700;
   display:flex;align-items:center;gap:.4rem}
 .vid-tag .rec{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pulse 1.6s infinite}
-.vid-cap{position:absolute;inset:auto 0 0 0;z-index:2;padding:2rem 1rem .9rem;color:#fff;font-weight:700;
+.vid-cap{position:absolute;inset:auto 0 0 0;z-index:2;padding:2rem 3.2rem .9rem 1rem;color:#fff;font-weight:700;
   font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 .vid-cap small{display:block;font-weight:500;font-size:.76rem;opacity:.85}
-/* blog-style text body under each video */
-.vid-body{padding:1.1rem 1.2rem 1.3rem}
-.vid-body h3{font-size:1.05rem;margin-bottom:.35rem;
-  background:linear-gradient(92deg,var(--ink) 0%,var(--cobalt) 55%,var(--teal) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-theme="dark"] .vid-body h3{background:linear-gradient(92deg,#eef2ff 0%,#7d9bff 50%,#3fd8c0 100%);
-  -webkit-background-clip:text;background-clip:text}
-.vid-body p{color:var(--ink-2);font-size:.88rem;line-height:1.55}
-/* Facebook one-click share — admin only (login pachi matra dekhincha) */
-.fb-share{display:none;position:absolute;top:.6rem;right:.6rem;z-index:4;width:34px;height:34px;
-  border-radius:10px;border:none;cursor:pointer;place-items:center;font-size:.95rem;font-weight:800;
-  background:linear-gradient(135deg,#1877f2,#0d5fd1);color:#fff;
-  box-shadow:0 4px 12px rgba(24,119,242,.45);transition:transform .2s var(--spring)}
-body.admin-on .fb-share{display:grid}
-.fb-share:hover{transform:scale(1.15)}
-.fb-share:active{transform:scale(.9)}
 .vid-note{margin-top:1.2rem;font-size:.85rem;color:var(--ink-3)}
 
 @media(max-width:1023px){.vid-grid{grid-template-columns:repeat(2,1fr)}}
@@ -497,7 +471,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 </head>
 <body>
 
-<!-- ============ CIRCULAR PRO PRELOADER ============ -->
 <div id="preloader" aria-hidden="true">
   <div class="pre-inner">
     <div class="pre-ring">
@@ -548,7 +521,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 </header>
 
 <main>
-<!-- ================= HERO ================= -->
 <section class="hero" id="home">
   <div class="mesh" aria-hidden="true"></div>
   <div class="container hero-grid">
@@ -578,7 +550,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   </div>
 </section>
 
-<!-- ================= AUTO SPOTLIGHT SLIDER (b1–b8) ================= -->
 <section id="spotlight">
   <div class="container">
     <div class="sec-head reveal">
@@ -593,11 +564,9 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
       <div class="dots" id="sDots" role="tablist" aria-label="Slide indicators"></div>
       <span class="auto-badge"><span class="dot"></span>Auto</span>
     </div>
-    <button class="btn btn-ghost slider-add" id="sliderAdd">＋ स्लाइडरमा फोटो थप्नुहोस्</button>
   </div>
 </section>
 
-<!-- ================= BENTO ================= -->
 <section id="work">
   <div class="container">
     <div class="sec-head reveal">
@@ -637,7 +606,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   </div>
 </section>
 
-<!-- ================= STORY ================= -->
 <section id="story">
   <div class="container">
     <div class="sec-head reveal">
@@ -654,19 +622,17 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   </div>
 </section>
 
-<!-- ================= PERSONAL MOMENTS (a2–a19) ================= -->
 <section id="moments">
   <div class="container">
     <div class="sec-head reveal">
       <span class="kicker" data-i18n="pmKicker">व्यक्तिगत क्षण</span>
       <h2 data-i18n="pmTitle">जमिनमा, जनतासँग</h2>
-      <p data-i18n="pmDesc">कुनै पनि फोटोमा क्लिक गर्नुहोस् — फुल-स्क्रिन भ्यूअरमा एरो कि वा स्वाइप गरेर हेर्न सकिन्छ।</p>
+      <p data-i18n="pmDesc">कुनै पनि फोटोमा क्लिक गर्नुहोस् — फुल-स्क्रिन भ्यूअरमा एरो कि वा स्वाइप गरेर हेर्न सकिन्छ। हरेक फोटो/भिडियोमा 📘 थिचेर Facebook मा शेयर गर्न सकिन्छ।</p>
     </div>
     <div class="gallery" id="aGallery"></div>
   </div>
 </section>
 
-<!-- ================= DEVELOPMENT WORK (b1–b93) ================= -->
 <section id="development">
   <div class="container">
     <div class="sec-head reveal">
@@ -678,7 +644,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   </div>
 </section>
 
-<!-- ================= IT WORK VIDEOS (सूचना प्रविधि) ================= -->
 <section id="itvideos">
   <div class="container">
     <div class="sec-head reveal">
@@ -691,7 +656,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   </div>
 </section>
 
-<!-- ================= SERVICES ================= -->
 <section id="services">
   <div class="container">
     <div class="sec-head reveal">
@@ -713,7 +677,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   </div>
 </section>
 
-<!-- ================= VOICES ================= -->
 <section id="voices">
   <div class="container">
     <div class="sec-head reveal" style="text-align:center;margin-inline:auto"><span class="kicker" data-i18n="qKicker">जनआवाज</span><h2 data-i18n="qTitle">मान्छेहरू के भन्छन्</h2></div>
@@ -735,7 +698,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   </div>
 </section>
 
-<!-- ================= CONTACT / CTA ================= -->
 <section id="contact">
   <div class="container">
     <div class="cta reveal">
@@ -774,12 +736,11 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 </section>
 </main>
 
-<!-- ================= PROFESSIONAL FOOTER ================= -->
 <footer class="site">
   <div class="container foot-grid">
     <div class="foot-brand">
       <strong>पर्शु नेपाल</strong>
-      <p style="color:var(--ink-3);font-size:.88rem;margin-top:.4rem" data-i18n="footSub">मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</p>
+      <p style="color:var(--ink-3);font-size:.88rem;margin-top:.4rem" data-i18n="footSub">पूर्व मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</p>
     </div>
     <nav aria-label="Footer">
       <a href="#work" data-i18n="navWork">कामहरू</a>
@@ -791,7 +752,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
     </nav>
   </div>
 
-  <!-- 3D animated developer credit -->
   <div class="dev-credit">
     <div class="dev-card" id="devCard">
       <div class="dev-head">
@@ -810,7 +770,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   <p class="dev-note" data-i18n="devNote">© <span id="year"></span> पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटामा गर्वका साथ निर्मित 🇳🇵</p>
 </footer>
 
-<!-- ================= LIGHTBOX ================= -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-frame">
     <button class="lb-close" id="lbClose" aria-label="Close viewer">✕</button>
@@ -819,12 +778,12 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
     <p class="lb-cap" id="lbCap"></p>
     <button class="lb-btn prev" id="lbPrev" aria-label="Previous photo">‹</button>
     <button class="lb-btn next" id="lbNext" aria-label="Next photo">›</button>
+    <button class="lb-share" id="lbShare" title="Share on Facebook">📘 Facebook मा शेयर</button>
   </div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- ============ DELETE CONFIRMATION MODAL ============ -->
 <div id="delConfirm" role="dialog" aria-modal="true" aria-label="Confirm delete">
   <div class="del-card">
     <div class="del-ico">🗑️</div>
@@ -837,7 +796,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   </div>
 </div>
 
-<!-- ============ ADMIN LOGIN + SITE MANAGEMENT SYSTEM (CMS) ============ -->
 <style>
 #loginBk{position:fixed;inset:0;z-index:1600;display:none;place-items:center;padding:1rem;
   background:rgba(8,10,15,.7);backdrop-filter:blur(10px)}
@@ -871,8 +829,8 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   background:rgba(239,68,68,.22);border:1px solid rgba(239,68,68,.45)}
 .del-card h3{font-size:1.25rem;margin-bottom:.4rem}
 .del-card p{font-size:.88rem;opacity:.85;margin-bottom:1.4rem}
-.del-actions{display:flex;gap:.7rem}
-.del-actions button{flex:1;padding:.85rem 1rem;min-height:44px;border-radius:12px;border:none;cursor:pointer;
+.del-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.del-actions button{flex:1;min-width:110px;padding:.85rem 1rem;min-height:44px;border-radius:12px;border:none;cursor:pointer;
   font-weight:800;font-size:.86rem;transition:transform .2s,filter .2s}
 .del-actions button:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .del-actions button:active{transform:scale(.95)}
@@ -902,7 +860,10 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   border:2px dashed var(--cobalt);color:var(--cobalt);font-weight:800;font-size:.9rem;background:transparent;
   transition:all .3s cubic-bezier(.34,1.56,.64,1)}
 .adm-add:hover{background:rgba(43,75,216,.08);transform:scale(1.02)}
-.g-item figcaption,.vid-cap{font-family:Inter,"Noto Sans Devanagari",sans-serif}
+.g-item figcaption,.vid-cap{font-family:Inter,"Noto Sans Devanagari","Preeti",sans-serif}
+#tokInput{width:100%;min-height:88px;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;resize:vertical}
+#tokInput:focus{outline:none;border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
 @media(max-width:639px){#adminBar button{padding:.5rem .7rem;font-size:.75rem}}
 </style>
 
@@ -925,42 +886,50 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 
 <div id="adminBar">
   <button id="abEdit">✏️ टेक्स्ट सम्पादन</button>
-  <button id="abPhoto">📷 फोटो थप्नुहोस्</button>
   <button id="abProfile">🖼️ Profile Picture</button>
+  <button id="abPhoto">📷 फोटो थप्नुहोस्</button>
   <button id="abVideo">🎬 भिडियो थप्नुहोस्</button>
+  <button id="abFb">📘 FB Page सेट</button>
   <button id="abToken">🔑 GitHub Token</button>
   <button id="abExport">⬇️ ब्याकअप</button>
   <button id="abImport">⬆️ रिस्टोर</button>
   <button id="abLogout" style="background:rgba(239,68,68,.35)">🚪 लगआउट</button>
-  <span class="hint">सबै परिवर्तन automatic सेभ हुन्छ · अरू डिभाइसमा पठाउन ⬇️ ब्याकअप डाउनलोड गरेर त्यहाँ ⬆️ रिस्टोर गर्नुहोस्</span>
+  <span class="hint">सबै परिवर्तन automatic GitHub sync हुन्छ — लगआउटपछि पनि विश्वभरका भिजिटरले तुरुन्तै नयाँ देख्छन् 🌍</span>
 </div>
 
 <script>
-/* ================= CMS ENGINE — login, inline editing, media management ================= */
+/* ================= CMS ENGINE — secure hashed login, inline editing, media, GitHub sync ================= */
 (function(){
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
-/* ---- credentials: SHA-256 hashed — source/inspect ma password dekhidaina ---- */
-var AUTH_HASH="b9ae4aceed91708a4add5fb68fa3d890cae03854712635ac376f117a8a8dc1c8";
-function shaHex(str){
-  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(function(b){
-    return [].map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("");
-  });
+
+/* ---- SECURE credentials: only SHA-256 hashes stored — inspect गरेर पनि password कसैले देख्न सक्दैन ---- */
+var ADMIN_HASH="eeef64fde474b25342f52e95037530a606f2ef5773635b40a577993558998a77";  /* sha256("admin") */
+var PASS_HASH ="84002f7230b9917fc854737621b875ca060b46abdaeaa6e2d42c2d1e031707ec";  /* sha256 of your password */
+async function sha256Hex(str){
+  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+  return Array.prototype.map.call(new Uint8Array(buf),function(x){return ("0"+x.toString(16)).slice(-2)}).join("");
 }
 var CMSKEY="pn-cms",SESSKEY="pn-admin";
 var GH={user:"parshunepalofficial",repo:"parshunepalofficial.github.io",branch:"main",contentPath:"content.json",mediaDir:"media"};
-/* Token source code maa hardcode gardaina (GitHub secret scanning le block garchha).
-   🔑 button bata token paste garnuhunchha — browser (localStorage) ma matra baschha. */
-var DEFAULT_TOKEN="";
+var SITE_URL="https://parshunepalofficial.github.io/";
 var TOKEN="";try{TOKEN=localStorage.getItem("pn-ghtoken")||""}catch(e){}
 var REMOTE_SHA=null,saveQ=Promise.resolve();
 function defaults(s){s=s||{};s.ovr=s.ovr||{};s.gDel=s.gDel||[];s.ex=s.ex||[];s.vDel=s.vDel||[];s.vExtra=s.vExtra||[];
-  s.sDel=s.sDel||[];s.sExtra=s.sExtra||[];s.sovr=s.sovr||{};s.portrait=s.portrait||null;return s}
+  s.caps=s.caps||{};s.fbPage=s.fbPage||"https://www.facebook.com/share/1A3EKb4W7d/";s.portrait=s.portrait||null;return s}
 var C=defaults();try{C=defaults(JSON.parse(localStorage.getItem(CMSKEY)))}catch(e){}
 function toast2(m,ok){var t=$("#toast");if(!t)return;t.textContent=m;t.classList.toggle("ok",!!ok);t.classList.add("show");
   clearTimeout(toast2._t);toast2._t=setTimeout(function(){t.classList.remove("show")},2600);}
 window.__pnToast=toast2;
 var editMode=false,isAdmin=false;
+
+/* ---- Facebook share (public buttons — कसैले पनि 📘 थिचेर आधिकारिक पेजमा शेयर गर्न सक्छ) ---- */
+window.__pnFbShare=function(quote){
+  var u=SITE_URL,q=quote?quote+" — ":"";
+  window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u)+
+    "&quote="+encodeURIComponent(q+document.title)," _blank".trim(),"noopener");
+};
+window.__pnFbPage=function(){return C.fbPage||"https://www.facebook.com/share/1A3EKb4W7d/";};
 
 /* ---- GitHub API ---- */
 function ghB64(str){return btoa(unescape(encodeURIComponent(str)))}
@@ -998,7 +967,8 @@ function ghPush(msg){
   var jobs=[];
   C.ex.forEach(function(x){jobs.push(commitMedia(x,"image").catch(function(e){toast2("⚠️ फोटो अपलोड फेल: "+e.message)}))});
   C.vExtra.forEach(function(v){jobs.push(commitMedia(v,"video").catch(function(e){toast2("⚠️ भिडियो अपलोड फेल: "+e.message)}))});
-  C.sExtra.forEach(function(x){jobs.push(commitMedia(x,"image").catch(function(e){toast2("⚠️ स्लाइड अपलोड फेल: "+e.message)}))});
+  if(C.portrait&&C.portrait.indexOf("data:")===0){jobs.push(commitFile("media/portrait.jpg",C.portrait.split(",")[1],"upload portrait").then(function(){
+    C.portrait="media/portrait.jpg";}).catch(function(){}));}
   return Promise.all(jobs).then(function(){
     return commitFile(GH.contentPath,ghB64(JSON.stringify(C)),msg).then(function(j){
       REMOTE_SHA=j.content.sha;
@@ -1014,13 +984,21 @@ function loadRemote(){
     return C;
   }).catch(function(){return C;});
 }
-/* ---- GitHub token setup ---- */
+
+/* ---- GitHub Token box: paste, copy, clear, replace — सबै काम गर्छ ---- */
 var tokBk=document.createElement("div");
 tokBk.style.cssText="position:fixed;inset:0;z-index:1700;display:none;place-items:center;padding:1rem;background:rgba(8,10,15,.72);backdrop-filter:blur(10px)";
-tokBk.innerHTML='<div class="del-card" style="text-align:left"><h3 style="margin-bottom:.6rem">🔑 GitHub Token</h3><p style="margin-bottom:1rem">repo मा लेख्न "Contents: Read and write" भएको Personal Access Token (classic) पेस्ट गर्नुहोस्। यो Token तपाईंको browser मा मात्र सेभ हुन्छ।</p><div class="lg-field"><input id="tokInput" type="password" placeholder="ghp_…" style="width:100%;padding:.9rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:inherit"/></div><div class="del-actions"><button id="tokSave" style="background:linear-gradient(135deg,#16a34a,#0d9d76);color:#fff">सेभ</button><button id="tokCopy" style="background:rgba(255,255,255,.14);color:#fff">📋 Copy</button><button id="tokCancel">रद्द</button></div></div>';
+tokBk.innerHTML='<div class="del-card" style="text-align:left"><h3 style="margin-bottom:.6rem">🔑 GitHub Token</h3>'+
+'<p style="margin-bottom:1rem">नयाँ Token paste गर्नुहोस्, वा तलका बटनबाट कपी/खाली गर्नुहोस्। Token तपाईंको browser मा मात्र सेभ हुन्छ।</p>'+
+'<textarea id="tokInput" placeholder="ghp_…" spellcheck="false"></textarea>'+
+'<div class="del-actions" style="margin-top:1rem">'+
+'<button id="tokCopy" style="background:linear-gradient(135deg,#2b4bd8,#4f46e5);color:#fff">📋 Copy</button>'+
+'<button id="tokClear" style="background:linear-gradient(135deg,#f59e0b,#ef6351);color:#fff">🗑️ खाली गर्नुहोस्</button>'+
+'<button id="tokSave" style="background:linear-gradient(135deg,#16a34a,#0d9d76);color:#fff">✅ सेभ</button>'+
+'<button id="tokCancel">रद्द</button></div></div>';
 document.body.appendChild(tokBk);
 
-/* ---- login modal ---- */
+/* ---- login modal (hashed, inspect-proof) ---- */
 var lbk=$("#loginBk");
 function openLogin(){lbk.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){$("#lgUser").focus()},100);}
 function closeLogin(){lbk.classList.remove("open");document.body.style.overflow="";}
@@ -1030,12 +1008,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lbk.classLi
 $("#loginForm").addEventListener("submit",function(e){
   e.preventDefault();
   var u=$("#lgUser").value.trim(),p=$("#lgPass").value;
-  shaHex(u+":"+p).then(function(h){
-    if(h===AUTH_HASH){
+  Promise.all([sha256Hex(u.toLowerCase()),sha256Hex(p)]).then(function(h){
+    if(h[0]===ADMIN_HASH&&h[1]===PASS_HASH){
       $("#lgErr").style.display="none";
       try{sessionStorage.setItem(SESSKEY,"1")}catch(x){}
       closeLogin();$("#loginForm").reset();enableAdmin();
-      toast2("✅ लगइन सफल!"+(TOKEN?" अब GitHub मा lifetime sync हुन्छ":" 🔑 बटनबाट GitHub Token जाँच्नुहोस्"),true);
+      toast2("✅ लगइन सफल!"+(TOKEN?" अब GitHub मा real-time sync हुन्छ":" 🔑 बटनबाट GitHub Token राख्नुहोस्"),true);
     }else{
       $("#lgErr").style.display="block";
       var card=$(".login-card");card.style.animation="none";void card.offsetWidth;card.style.animation="";
@@ -1050,7 +1028,7 @@ $("#loginForm").addEventListener("submit",function(e){
   }
 })();
 
-/* ---- delete confirmation modal ---- */
+/* ---- delete confirmation ---- */
 var delBk=$("#delConfirm"),delCb=null;
 function confirmDelete(cb){
   if(!isAdmin)return;
@@ -1078,18 +1056,18 @@ function applyOvr(){
 applyOvr();
 new MutationObserver(applyOvr).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-/* ---- edit mode: every text directly editable ---- */
+/* ---- edit mode (Nepali/Google Input Tools compatible — plain-text paste, unlimited) ---- */
 function setTextEdit(on){
   editMode=on;$("#abEdit").classList.toggle("active",on);
   $$("[data-i18n]").forEach(function(el){
-    if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;}
+    if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;el.lang=document.documentElement.lang||"ne";}
     else{el.removeAttribute("contenteditable");}
   });
-  $$(".g-item figcaption,.vid-cap,.vid-body h3,.slide figcaption,.slide-cap").forEach(function(el){
-    if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;}
+  $$(".g-item figcaption,.vid-cap").forEach(function(el){
+    if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;el.lang="ne";}
     else{el.removeAttribute("contenteditable");}
   });
-  toast2(on?"✏️ सम्पादन खुल्यो — कुनै पनि टेक्स्टमा क्लिक गरेर लेख्नुहोस् (copy-paste, unlimited characters)":"✏️ टेक्स्ट सम्पादन बन्द",on);
+  toast2(on?"✏️ सम्पादन खुल्यो — नेपाली किबोर्ड (Google Input Tools) बाट सिधै लेख्नुहोस्":"✏️ टेक्स्ट सम्पादन बन्द",on);
 }
 document.addEventListener("paste",function(e){
   var el=e.target;
@@ -1100,7 +1078,6 @@ document.addEventListener("paste",function(e){
   }
 },true);
 var saveT;
-function queueSave(msg){clearTimeout(saveT);saveT=setTimeout(function(){save(msg)},700);}
 document.addEventListener("input",function(e){
   if(!editMode)return;
   var el=e.target;
@@ -1108,45 +1085,34 @@ document.addEventListener("input",function(e){
   if(host){
     var l=document.documentElement.lang||"ne";C.ovr[l]=C.ovr[l]||{};
     C.ovr[l][host.dataset.i18n]=host.dataset.i18nHtml?host.innerHTML:host.textContent;
-    queueSave("✅ अपडेट सफल — टेक्स्ट सेभ भयो");
+    clearTimeout(saveT);saveT=setTimeout(function(){save("✅ अपडेट सफल — टेक्स्ट सेभ भयो")},600);
     return;
   }
-  /* slider caption editing */
-  var sl=el.closest?el.closest(".slide"):null;
-  if(sl&&sl.dataset.uid){
-    C.sovr[sl.dataset.uid]=el.textContent;
-    queueSave("✅ अपडेट सफल — स्लाइड क्याप्सन सेभ भयो");
-    return;
-  }
-  var card=el.closest?el.closest(".g-item,.vid-card"):null;
-  if(card&&card.dataset.uid){
+  var card=(el.tagName==="FIGCAPTION")?el.closest(".g-item,.vid-card"):null;
+  if(card){
+    var uid=card.dataset.uid||window.__pnUidOf(card);
     var txt=el.textContent;
-    C.ex.forEach(function(x){if(x.uid===card.dataset.uid)x.label=txt;});
-    C.vExtra.forEach(function(x){if(x.uid===card.dataset.uid)x.title=txt;});
-    queueSave("✅ अपडेट सफल — क्याप्सन सेभ भयो");
+    var found=false;
+    C.ex.forEach(function(x){if(x.uid===uid){x.label=txt;found=true;}});
+    C.vExtra.forEach(function(x){if(x.uid===uid){x.title=txt;found=true;}});
+    if(!found){C.caps[uid]=txt;} /* built-in photo/video caption — content.json मा सेभ हुन्छ */
+    clearTimeout(saveT);saveT=setTimeout(function(){save("✅ अपडेट सफल — क्याप्सन सेभ भयो")},600);
   }
 },true);
 
 /* ---- media management ---- */
 function uidFor(item){var img=item.querySelector("img,video");var s=img&&img.getAttribute("src");return s||"u"+Math.random();}
+window.__pnUidOf=uidFor;
 function pickFile(cb,accept){
   var inp=document.createElement("input");inp.type="file";inp.accept=accept||"image/*";
   inp.onchange=function(){var f=inp.files[0];if(!f)return;
     var r=new FileReader();r.onload=function(){cb(r.result,f.name.replace(/\.[^.]+$/,""))};r.readAsDataURL(f);};
   inp.click();
 }
-/* ---- Facebook one-click share (button admin-only, CSS le dekhauchha) ---- */
-function absUrl(src){try{return new URL(src,location.href).href}catch(e){return location.href}}
-function fbButton(getUrl){
-  var b=document.createElement("button");b.className="fb-share";b.textContent="f";b.title="Share in Facebook";
-  b.setAttribute("aria-label","Share in Facebook");
-  b.addEventListener("click",function(ev){
-    ev.stopPropagation();
-    var u=getUrl();
-    window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u)
-      +"&quote="+encodeURIComponent("पर्शु नेपाल — महालक्ष्मी नगरपालिका, धनकुटा"),"_blank","noopener");
-  });
-  return b;
+function addFbShare(node,label){
+  var s=document.createElement("button");s.className="fb-share";s.textContent="📘";s.title="Share on Facebook";
+  s.addEventListener("click",function(ev){ev.stopPropagation();window.__pnFbShare(label);});
+  node.appendChild(s);
 }
 function buildItem(src,label,uid){
   var f=document.createElement("figure");f.className="g-item reveal in";f.tabIndex=0;f.dataset.uid=uid;
@@ -1154,10 +1120,7 @@ function buildItem(src,label,uid){
   var im=document.createElement("img");im.src=src;im.alt=label;im.loading="lazy";f.appendChild(im);
   var z=document.createElement("span");z.className="zoom";z.textContent="⤢";f.appendChild(z);
   var fc=document.createElement("figcaption");fc.textContent=label;f.appendChild(fc);
-  fc.addEventListener("click",function(e){if(fc.isContentEditable)e.stopPropagation();});
-  f.appendChild(fbButton(function(){
-    return (src&&src.indexOf("data:")===0)?(location.href.split("#")[0]+"#"+uid):absUrl(src);
-  }));
+  addFbShare(f,label);
   f.addEventListener("click",function(){
     var l2=$("#lightbox");if(!l2)return;
     $("#lbMedia").replaceChildren();var big=document.createElement("img");big.src=src;big.alt=label;
@@ -1195,24 +1158,18 @@ function appendVideo(v){
   var vg=$("#vidGrid");if(!vg)return;
   if(document.querySelector('[data-uid="'+v.uid+'"]'))return;
   var card=document.createElement("figure");card.className="vid-card reveal in";card.dataset.uid=v.uid;
-  var view=document.createElement("div");view.className="vid-view";card.appendChild(view);
   var vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;
-  vid.src=v.vid;vid.preload="metadata";view.appendChild(vid);
-  var tag=document.createElement("span");tag.className="vid-tag";tag.innerHTML='<span class="rec"></span>🎬 भिडियो';view.appendChild(tag);
-  var play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";view.appendChild(play);
-  var body=document.createElement("div");body.className="vid-body";card.appendChild(body);
-  var h3=document.createElement("h3");h3.textContent=v.title;h3.setAttribute("contenteditable",isAdmin?"true":"false");if(isAdmin)h3.spellcheck=false;body.appendChild(h3);
-  h3.addEventListener("click",function(e){if(h3.isContentEditable)e.stopPropagation();});
-  var p=document.createElement("p");p.textContent=v.sub||"सूचना प्रविधि";body.appendChild(p);
-  view.appendChild(fbButton(function(){
-    return (v.vid&&v.vid.indexOf("data:")===0)?(location.href.split("#")[0]+"#"+v.uid):absUrl(v.vid);
-  }));
+  vid.src=v.vid;vid.preload="metadata";card.appendChild(vid);
+  var tag=document.createElement("span");tag.className="vid-tag";tag.innerHTML='<span class="rec"></span>🎬 भिडियो';card.appendChild(tag);
+  var play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";card.appendChild(play);
+  var cap=document.createElement("figcaption");cap.className="vid-cap";cap.innerHTML=v.title+"<small>"+(v.sub||"")+"</small>";card.appendChild(cap);
+  addFbShare(card,v.title);
   card.addEventListener("mouseenter",function(){vid.play().catch(function(){})});
   card.addEventListener("mouseleave",function(){vid.pause();vid.currentTime=0});
   card.addEventListener("click",function(){vid.muted=false;vid.controls=true;vid.requestFullscreen&&vid.requestFullscreen();vid.play().catch(function(){})});
   var add=vg.querySelector(".adm-add");
   if(add)vg.insertBefore(card,add);else vg.appendChild(card);
-  if(isAdmin){addDelBtn(card,C.vDel);if(editMode)h3.setAttribute("contenteditable","true");}
+  if(isAdmin){addDelBtn(card,C.vDel);if(editMode)cap.setAttribute("contenteditable","true");}
 }
 function decorateAdmin(){
   if(!isAdmin)return;
@@ -1233,25 +1190,15 @@ function decorateAdmin(){
     addv.addEventListener("click",function(){pickFile(function(dataURL,name){
       var v={uid:"v"+Date.now(),vid:dataURL,title:name||"नयाँ भिडियो",sub:"सूचना प्रविधि"};
       C.vExtra.push(v);appendVideo(v);save("✅ भिडियो सफलतापूर्वक थपियो — automatic सेभ भयो");
-    },"video/*");});
+    });},"video/*");
     vg.appendChild(addv);
   }
   var pi=$(".portrait");
   if(pi&&!pi.dataset.adm){
-    pi.dataset.adm="1";pi.style.cursor="pointer";pi.title="क्लिक गरेर Profile picture बदल्नुहोस्";
+    pi.dataset.adm="1";pi.style.cursor="pointer";pi.title="क्लिक गरेर फोटो बदल्नुहोस्";
     pi.addEventListener("click",function(){pickFile(function(dataURL){
-      C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;save("✅ Profile picture बदलियो — सेभ भयो");
+      C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;save("✅ प्रोफाइल फोटो बदलियो — सेभ भयो");
     });});
-    var pd=document.createElement("button");pd.className="adm-del";pd.textContent="✕";
-    pd.setAttribute("aria-label","Delete profile picture");
-    pd.addEventListener("click",function(ev){
-      ev.stopPropagation();
-      confirmDelete(function(){
-        C.portrait=null;var im=$(".portrait img");if(im)im.src="a1.jpg";
-        pd.remove();pi.dataset.adm="";save("🗑️ Profile picture हटाइयो — default फोटो फेरियो");
-      });
-    });
-    pi.appendChild(pd);
   }
 }
 function applyStored(){
@@ -1259,16 +1206,26 @@ function applyStored(){
   $$(".vid-card").forEach(function(it){if(C.vDel.indexOf(uidFor(it))>-1)it.remove();});
   C.ex.forEach(function(ex){if(C.gDel.indexOf(ex.uid)===-1)appendExtra(ex,ex.g);});
   C.vExtra.forEach(function(v){if(C.vDel.indexOf(v.uid)===-1)appendVideo(v);});
+  /* built-in captions restore (video captions सहित) */
+  $$(".g-item,.vid-card").forEach(function(it){
+    var uid=it.dataset.uid||uidFor(it);
+    var cap=it.querySelector("figcaption");
+    if(cap&&C.caps[uid]!=null&&!cap.dataset.capped){cap.dataset.capped="1";cap.textContent=C.caps[uid];}
+  });
   if(isAdmin)decorateAdmin();
 }
-loadRemote().then(function(){applyStored();
-  if(window.__pnCmsHooks)window.__pnCmsHooks.forEach(function(f){try{f()}catch(e){}});
-});
+loadRemote().then(function(){applyStored();});
 setTimeout(applyStored,400);
 addEventListener("load",applyStored);
 
 /* ---- admin bar actions ---- */
 $("#abEdit").addEventListener("click",function(){setTextEdit(!editMode);});
+$("#abProfile").addEventListener("click",function(){
+  pickFile(function(dataURL,name){
+    C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;
+    save("✅ Profile Picture अपडेट भयो — विश्वभर sync हुँदैछ");
+  });
+});
 $("#abPhoto").addEventListener("click",function(){
   pickFile(function(dataURL,name){
     var ex={uid:"x"+Date.now(),g:"b",img:dataURL,label:name||"नयाँ फोटो"};
@@ -1278,12 +1235,11 @@ $("#abVideo").addEventListener("click",function(){
   pickFile(function(dataURL,name){
     var v={uid:"v"+Date.now(),vid:dataURL,title:name||"नयाँ भिडियो",sub:"सूचना प्रविधि"};
     C.vExtra.push(v);appendVideo(v);save("✅ भिडियो सफलतापूर्वक थपियो — automatic सेभ भयो");
-  },"video/*");});
-$("#abProfile").addEventListener("click",function(){
-  pickFile(function(dataURL){
-    C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;
-    save("✅ Profile picture बदलियो — automatic सेभ भयो");
-  });});
+  });},"video/*");
+$("#abFb").addEventListener("click",function(){
+  var u=prompt("आधिकारिक Facebook Page को URL राख्नुहोस्:",C.fbPage);
+  if(u&&u.trim()){C.fbPage=u.trim();save("✅ FB Page अपडेट भयो — सबै शेयर बटन अब यहीँ जान्छ");}
+});
 $("#abExport").addEventListener("click",function(){
   var blob=new Blob([JSON.stringify(C,null,1)],{type:"application/json"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
@@ -1306,22 +1262,22 @@ $("#abLogout").addEventListener("click",function(){
   try{sessionStorage.removeItem(SESSKEY)}catch(e){}
   if(editMode)setTextEdit(false);
   isAdmin=false;$("#adminBar").classList.remove("on");
-  document.body.classList.remove("admin-on");
   $$(".adm-del,.adm-add").forEach(function(x){x.remove()});
-  $$(".slide .adm-del").forEach(function(x){x.remove()});
   var pi=$(".portrait");if(pi){pi.style.cursor="";pi.removeAttribute("title");}
   var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔐";
-  toast2("🚪 लगआउट भयो");
+  toast2("🚪 लगआउट भयो — तपाईंका सबै परिवर्तन GitHub मा सेभ भइसकेका छन्",true);
 });
-/* ---- token handlers ---- */
+/* ---- token box: copy / clear / save-replace ---- */
 $("#abToken").addEventListener("click",function(){tokBk.style.display="grid";$("#tokInput").value=TOKEN;});
 $("#tokCancel").addEventListener("click",function(){tokBk.style.display="none";});
-$("#tokCopy").addEventListener("click",function(){
-  var v=$("#tokInput").value.trim()||TOKEN;
-  try{navigator.clipboard.writeText(v);}catch(e){}
-  toast2("📋 Token copy भयो",true);
-});
 tokBk.addEventListener("click",function(e){if(e.target===tokBk)tokBk.style.display="none";});
+$("#tokCopy").addEventListener("click",function(){
+  var t=$("#tokInput").value.trim();if(!t){toast2("Token बकस खाली छ");return;}
+  var done=function(){toast2("📋 Token कपी भयो",true);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done);}
+  else{$("#tokInput").select();document.execCommand("copy");done();}
+});
+$("#tokClear").addEventListener("click",function(){$("#tokInput").value="";$("#tokInput").focus();toast2("खाली भयो — नयाँ token paste गर्नुहोस्");});
 $("#tokSave").addEventListener("click",function(){
   TOKEN=$("#tokInput").value.trim();
   try{localStorage.setItem("pn-ghtoken",TOKEN)}catch(e){}
@@ -1330,47 +1286,27 @@ $("#tokSave").addEventListener("click",function(){
 });
 function enableAdmin(){
   isAdmin=true;$("#adminBar").classList.add("on");
-  document.body.classList.add("admin-on");
   var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔓";
   decorateAdmin();setTextEdit(true);
-  if(window.__pnCmsHooks)window.__pnCmsHooks.forEach(function(f){try{f()}catch(e){}});
 }
 try{if(sessionStorage.getItem(SESSKEY)==="1")enableAdmin();}catch(e){}
 setTimeout(applyOvr,50);
-
-/* ---- PUBLIC API for slider / gallery scripts ---- */
-window.__pnCms={
-  getC:function(){return C},
-  isAdmin:function(){return isAdmin},
-  isEditMode:function(){return editMode},
-  confirmDelete:confirmDelete,
-  save:save,
-  pickFile:pickFile,
-  getSovr:function(uid){return (C.sovr&&C.sovr[uid])!=null?C.sovr[uid]:null},
-  addSlideExtra:function(ex){C.sExtra.push(ex)},
-  deleteSlide:function(uid){C.sDel.push(uid);C.sExtra=C.sExtra.filter(function(x){return x.uid!==uid})},
-  uidFor:uidFor
-};
-window.__pnCmsHooks=window.__pnCmsHooks||[];
 })();
 </script>
 
 <script>(function(){var s=document.createElement("div");s.style.cssText="position:fixed;inset:0;z-index:99999;display:none;place-items:center;background:rgba(8,10,15,.97);color:#fff;text-align:center;font-family:sans-serif;padding:2rem";s.innerHTML='<div style="font-size:3rem">🔒</div><h2>सुरक्षित सामग्री / Protected Content</h2>';document.body.appendChild(s);var t;function f(m){s.style.display="grid";clearTimeout(t);t=setTimeout(function(){if(!d())s.style.display="none"},m)}function d(){return window.outerWidth-window.innerWidth>160||window.outerHeight-window.innerHeight>160}function editing(x){return x&&(x.tagName==="INPUT"||x.tagName==="TEXTAREA"||x.isContentEditable)}document.addEventListener("contextmenu",function(e){if(editing(e.target))return;e.preventDefault();f(1200)});["copy","cut"].forEach(function(v){document.addEventListener(v,function(e){if(editing(e.target))return;e.preventDefault();f(1200)})});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if(editing(e.target)&&["u","s","p"].indexOf(k)===-1)return;if(k==="f12"||(e.ctrlKey||e.metaKey)&&["u","s","p"].indexOf(k)>-1||(e.ctrlKey||e.metaKey)&&e.shiftKey&&["i","j","c","k"].indexOf(k)>-1){e.preventDefault();f(1500)}if((e.ctrlKey||e.metaKey)&&["a","c","x"].indexOf(k)>-1&&!editing(e.target)){e.preventDefault();f(1000)}});if(window.top===window.self){setInterval(function(){if(d())s.style.display="grid"},900);}
-["log","warn","error","info"].forEach(function(m){try{console[m]=function(){}}catch(e){}});setInterval(function(){try{console.clear()}catch(e){}},2000)})();</script>
+})();</script>
 
 <script>
 (function(){
 "use strict";
 const $=(s,c)=>(c||document).querySelector(s), $$=(s,c)=>[...(c||document).querySelectorAll(s)];
 $("#year").textContent=new Date().getFullYear();
-const CMS=window.__pnCms||null;
 
-/* ================================================================
-   IMAGE SETS — .jpg first, then .jpeg / .jfif / .png
-================================================================ */
 function imgCandidates(base){return [base+".jpg",base+".jpeg",base+".jfif",base+".png"];}
 const A_IMGS = Array.from({length:19},(_,i)=>({base:"a"+(i+1),label:"व्यक्तिगत क्षण "+(i+1)+" / 19"}));
 const B_IMGS = Array.from({length:93},(_,i)=>({base:"b"+(i+1),label:"नगरका विकासका काम · फोटो "+(i+1)+" / 93"}));
+const SPOT = B_IMGS.slice(0,8);
 const CAPS = ["सडक उद्घाटन — वडा जोड्ने अभियान","खानेपानी आयोजनाको साइट अवलोकन","छात्रवृत्ति वितरण दिवस",
   "कृषक तालिम र बजार विस्तार","वडा अवलोकन भ्रमण","सार्वजनिक सुनुवाइ","पूर्वाधार प्रगति समीक्षा","सांस्कृतिक मेला, धनकुटा"];
 
@@ -1392,9 +1328,7 @@ function makeImg(base,alt,lazy){
   return im;
 }
 
-/* ================================================================
-   i18n — 6 languages, default नेपाली
-================================================================ */
+/* ---- i18n (default नेपाली; admin ले नेपाली सेट गरे पछि पनि नेपाली नै देखिन्छ) ---- */
 const LANGS=["ne","en","hi","zh","ja","ko"];
 const LANG_LABEL={ne:"ने",en:"EN",hi:"हि",zh:"中",ja:"あ",ko:"한"};
 const T={
@@ -1419,6 +1353,9 @@ ne:{pre:"लोड हुँदैछ",brandSub:"महालक्ष्मी 
  tl3t:"सन् २०११ देखि",tl3h:"सार्वजनिक सेवाको जीवन",tl3d:"धनकुटाभर वर्षौँको तल्लो तहको राजनीतिक काम — सुन्दै, मिलाउँदै, साना उपलब्धिले ठूलो विश्वास बनाउँदै।",
  tl4t:"आज",tl4h:"मेयर, महालक्ष्मी नगरपालिका",tl4d:"महालक्ष्मीलाई कोशी प्रदेशको नमुना नगरपालिका बनाउने टिमको नेतृत्व — सफा, जोडिएको र आत्मविश्वासी।",
  pmKicker:"व्यक्तिगत क्षण",pmTitle:"जमिनमा, जनतासँग",pmDesc:"कुनै पनि फोटोमा क्लिक गर्नुहोस् — फुल-स्क्रिन भ्यूअरमा एरो कि वा स्वाइप गरेर हेर्न सकिन्छ।",
+ pmNote:"📷 a1.jpg … a19.jpg यो HTML फाइलसँगै राख्नुहोस् — .jpg र .jpeg दुवै चल्छ, हरेक स्लट आफैँ भरिन्छ।",
+ dwKicker:"नगरमा गरिएका काम",dwTitle:"हाम्रो नगरपालिकाको विकासका कामहरू",dwDesc:"प्रगतिका ९३ क्षणहरू — सडक, खानेपानी, विद्यालय र महोत्सव। भ्यूअर खोलेर स्वाइप गर्दै जानुहोस्।",
+ dwNote:"📷 b1.jpg … b93.jpg यो HTML फाइलसँगै राख्नुहोस् — .jpg र .jpeg दुवै फर्म्याट स्वतः चिनिन्छ, कुनै पनि फोटो छुट्दैन।",
  svcKicker:"जोडिने बाटाहरू",svcTitle:"हामी कसरी सँगै काम गर्न सक्छौँ",svcDesc:"नागरिक, लगानीकर्ता, पत्रकार वा विकास साझेदार — तपाईंका लागि स्पष्ट ढोका छ।",
  s1t:"नागरिक सेवा र गुनासो",s1a:"वडास्तरमा समस्या दर्ता",s1b:"शासन सम्बन्धी जिज्ञासा",s1c:"[X] कार्यदिनभित्र जवाफ",s1btn:"समस्या पठाउनुहोस्",
  s2t:"लगानी र साझेदारी",s2a:"पर्यटन र कृषि-व्यापार अवसर",s2b:"PPP आयोजना प्रस्ताव",s2c:"विकास साझेदार समन्वय",s2btn:"आयोजना प्रस्ताव गर्नुहोस्",
@@ -1433,7 +1370,7 @@ ne:{pre:"लोड हुँदैछ",brandSub:"महालक्ष्मी 
  errName:"कृपया आफ्नो नाम लेख्नुहोस्।",errEmail:"कृपया सही इमेल वा १० अंकको फोन नम्बर दिनुहोस्।",errMsg:"कृपया छोटो सन्देश लेख्नुहोस्।",
  ciOffice:"कार्यालय",ciOfficeV:"मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",ciPhone:"फोन",ciFb1:"आधिकारिक पेज",
  ciEdu:"शिक्षा",ciEduV:"धनकुटा बहुमुखी क्याम्पस · श्री जनता माध्यमिक विद्यालय, जितपुर",
- footSub:"मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",
+ footSub:"पूर्व मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",
  devTag:"प्रोफेसनल आईटी कम्पनी",devNote:"© पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटामा गर्वका साथ निर्मित 🇳🇵",
  copied:"कपी भयो!",toastCopy:"📱 नम्बर कपी भयो: ",toastWa:"✅ WhatsApp खुल्दैछ — सन्देश तयार छ।"},
 en:{pre:"Loading",brandSub:"Mahalaxmi Municipality · Dhankuta",
@@ -1457,6 +1394,9 @@ en:{pre:"Loading",brandSub:"Mahalaxmi Municipality · Dhankuta",
  tl3t:"2011 onwards",tl3h:"A life in public service",tl3d:"Years of grassroots work across Dhankuta — listening, mediating, building trust.",
  tl4t:"Today",tl4h:"Mayor, Mahalaxmi Municipality",tl4d:"Leading a team making Mahalaxmi a model municipality of Koshi Province.",
  pmKicker:"Personal Moments",pmTitle:"On the ground, with the people",pmDesc:"Click any photo to open the full-screen viewer — arrows or swipe to browse.",
+ pmNote:"📷 Keep a1.jpg … a19.jpg next to this HTML file — .jpg and .jpeg both work, every slot fills automatically.",
+ dwKicker:"Work in our municipality",dwTitle:"Development work in Mahalaxmi",dwDesc:"93 moments of progress — roads, water, schools and festivals. Open the viewer and keep swiping.",
+ dwNote:"📷 Keep b1.jpg … b93.jpg next to this HTML file — .jpg and .jpeg are both recognized automatically, no photo is left out.",
  svcKicker:"Ways to Connect",svcTitle:"How we can work together",svcDesc:"Resident, investor, journalist or development partner — there's a clear door for you.",
  s1t:"Citizen Services & Grievances",s1a:"Ward-level issue registration",s1b:"Governance queries",s1c:"Response within [X] working days",s1btn:"Raise an issue",
  s2t:"Investment & Partnerships",s2a:"Tourism & agri-business opportunities",s2b:"PPP project proposals",s2c:"Development partner coordination",s2btn:"Propose a project",
@@ -1473,166 +1413,14 @@ en:{pre:"Loading",brandSub:"Mahalaxmi Municipality · Dhankuta",
  ciEdu:"Education",ciEduV:"Dhankuta Multiple Campus · Shree Janata Higher Secondary School, Jitpur",
  footSub:"Mayor · Mahalaxmi Municipality, Dhankuta, Koshi Province, Nepal",
  devTag:"Professional IT Company",devNote:"© Parshu Nepal. All rights reserved. · Built with pride in Dhankuta 🇳🇵",
- copied:"Copied!",toastCopy:"📱 Number copied: ",toastWa:"✅ Opening WhatsApp — your message is ready."},
-hi:{pre:"लोड हो रहा है",brandSub:"महालक्ष्मी नगरपालिका · धनकुटा",
- navWork:"काम",navStory:"मेरी कहानी",navMoments:"व्यक्तिगत क्षण",navDev:"विकास कार्य",navServices:"जुड़ने के रास्ते",navContact:"संपर्क",
- heroChip:"महालक्ष्मी · धनकुटा की जनता की सेवा में",
- heroTitle:'धनकुटा का <span class="grad">भविष्य</span> गढ़ते हुए, एक-एक वड़ा।',
- heroTag:"नमस्ते! मैं पर्शु नेपाल — महालक्ष्मी नगरपालिका के मेयर। पारदर्शी शासन, बेहतर सड़कें और पेयजल, गुणवत्तापूर्ण शिक्षा और युवाओं के लिए अवसरों के लिए मैं काम करता हूँ।",
- ctaWork:"मेरा काम देखें",ctaTouch:"संपर्क करें",
- factWards:"वड़े",factResidents:"नागरिक",factBorn:"धनकुटा में जन्म",factPublic:"लोक सेवा प्रारंभ",
- phBadge:"मेयर · महालक्ष्मी नगरपालिका",tag1:"स्थानीय विकास",tag2:"हरित धनकुटा",
- spotKicker:"झलकियाँ",spotTitle:"हमारे काम की मुख्य उपलब्धियाँ",spotDesc:"स्वतः चलने वाला स्लाइडशो — तीर, बिंदु, स्वाइप और कीबोर्ड सब चलते हैं।",
- workKicker:"प्राथमिकता और प्रगति",workTitle:"महालक्ष्मी के लिए हम क्या कर रहे हैं",workDesc:"बुनियादी ढाँचा, शिक्षा, कृषि और पारदर्शी शासन — नगरपालिका के प्रमुख क्षेत्र।",
- b1t:"सड़क और संपर्क मिशन",b1d:"हर वड़े को बाज़ार से जोड़ने वाले ग्रामीण सड़क नेटवर्क का उन्नयन। सुरक्षित मार्ग, मोटर योग्य पुल और चौमासीय पहुँच।",b1m:"कि.मी. सड़क सुधार — नवीनतम आँकड़ों से बदलें",
- b2t:"हर घर को स्वच्छ पेयजल",b2d:"पहाड़ी बस्तियों में पेयजल योजनाओं और स्रोत संरक्षण का विस्तार — कोई परिवार घंटों पानी के लिए न चले।",b2m:"घर आवरण — योजनाएँ पूरी होने पर अपडेट करें",
- b3t:"शिक्षा सबसे आगे",b3d:"छात्रवृत्ति, पुस्तकालय और ICT लैब से धनकुटा बहुमुखी कैंपस और सामुदायिक विद्यालयों को सहयोग।",
- b4t:"किसान और स्थानीय अर्थव्यवस्था",b4d:"अलाइची, कीवी और डेयरी में सब्सिडी, प्रशिक्षण और बाज़ार संपर्क।",
- b5t:"पारदर्शी शासन",b5d:"खुला बजट, वड़ा स्तरीय सुनुवाई, और सच में जवाब देने वाला शिकायत डेस्क।",
- storyKicker:"मेरी यात्रा",storyTitle:"धनकुटा की कक्षाओं से मेयर की कुर्सी तक",storyDesc:"मेरा जन्म २२ दिसंबर १९८२ को यहीं हुआ। मेरी यात्रा का हर कदम इस शहर और इसके लोगों ने गढ़ा।",
- tl1t:"प्रारंभिक वर्ष · जितपुर, धनकुटा",tl1h:"श्री जनता उच्च माध्यमिक विद्यालय",tl1d:"सबकी शुरुआत यहीं से — परिश्रम और समुदाय का महत्व सीखते हुए।",
- tl2t:"छात्र राजनीति",tl2h:"धनकुटा बहुमुखी कैंपस",tl2d:"उच्च अध्ययन और छात्र अधिकारों के लिए संगठित होने का पहला अनुभव।",
- tl3t:"2011 से",tl3h:"लोक सेवा का जीवन",tl3d:"धनकुटा भर वर्षों का जन-स्तर का काम — सुनना, मिलाना, विश्वास बनाना।",
- tl4t:"आज",tl4h:"मेयर, महालक्ष्मी नगरपालिका",tl4d:"महालक्ष्मी को कोशी प्रदेश का आदर्श नगरपालिका बनाने का नेतृत्व।",
- pmKicker:"व्यक्तिगत क्षण",pmTitle:"ज़मीन पर, जनता के साथ",pmDesc:"किसी भी फोटो पर क्लिक करें — फुल-स्क्रीन व्यूअर में तीर या स्वाइप करें।",
- svcKicker:"जुड़ने के रास्ते",svcTitle:"हम साथ कैसे काम कर सकते हैं",svcDesc:"नागरिक, निवेशक, पत्रकार या विकास भागीदार — आपके लिए स्पष्ट द्वार है।",
- s1t:"नागरिक सेवा और शिकायत",s1a:"वड़ा स्तर पर समस्या पंजीकरण",s1b:"शासन संबंधी पूछताछ",s1c:"[X] कार्य दिवस में उत्तर",s1btn:"समस्या भेजें",
- s2t:"निवेश और साझेदारी",s2a:"पर्यटन और कृषि-व्यापार अवसर",s2b:"PPP परियोजना प्रस्ताव",s2c:"विकास भागीदार समन्वय",s2btn:"परियोजना प्रस्तावित करें",
- s3t:"मीडिया और भाषण",s3a:"प्रेस पूछताछ",s3b:"साक्षात्कार और पॉडकास्ट",s3c:"कार्यक्रम निमंत्रण",s3btn:"अनुरोध भेजें",
- qKicker:"जन-आवाज़",qTitle:"लोग क्या कहते हैं",
- q1:'"[नमूना — नई सड़क या पानी योजना से दैनिक जीवन कैसे आसान हुआ।]"',q1n:"[नाम]",q1s:"वड़ा [X], महालक्ष्मी",
- q2:'"[नमूना — छात्रवृत्ति और विद्यालय सहायता पर शिक्षक की राय।]"',q2n:"[नाम]",q2s:"प्रधानाचार्य, [विद्यालय]",
- q3:'"[नमूना — कृषि सब्सिडी और बाज़ार संपर्क पर किसान की राय।]"',q3n:"[नाम]",q3s:"[पेशा], धनकुटा",
- ctaTitle:"आइए, महालक्ष्मी साथ बनाएँ।",ctaDesc:"कोई विचार, समस्या या निमंत्रण है? हर संदेश हम पढ़ते हैं। भेजिए — बात करें।",ctaCall:"कॉल करें",
- lblName:"आपका नाम",phName:"जैसे: सीता शर्मा",lblContact:"ईमेल या फ़ोन",lblMsg:"संदेश",phMsg:"हम कैसे मदद कर सकते हैं?",
- btnWa:"💬 WhatsApp पर भेजें",
- errName:"कृपया अपना नाम लिखें।",errEmail:"कृपया सही ईमेल या 10 अंकों का फ़ोन नंबर दें।",errMsg:"कृपया छोटा संदेश लिखें।",
- ciOffice:"कार्यालय",ciOfficeV:"मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",ciPhone:"फ़ोन",ciFb1:"आधिकारिक पेज",
- ciEdu:"शिक्षा",ciEduV:"धनकुटा बहुमुखी कैंपस · श्री जनता उच्च माध्यमिक विद्यालय, जितपुर",
- footSub:"मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",
- devTag:"प्रोफेशनल आईटी कंपनी",devNote:"© पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटा में गर्व के साथ निर्मित 🇳🇵",
- copied:"कॉपी हुआ!",toastCopy:"📱 नंबर कॉपी हुआ: ",toastWa:"✅ WhatsApp खुल रहा है — आपका संदेश तैयार है।"},
-zh:{pre:"加载中",brandSub:"玛哈拉克希米市 · 丹库塔",
- navWork:"工作",navStory:"我的故事",navMoments:"个人瞬间",navDev:"发展工作",navServices:"合作方式",navContact:"联系我们",
- heroChip:"服务玛哈拉克希米 · 丹库塔人民",
- heroTitle:'一个 Ward 一个 Ward,建设<span class="grad">丹库塔的未来</span>。',
- heroTag:"您好!我是帕尔舒·尼泊尔 — 玛哈拉克希米市市长。我致力于透明治理、更好的道路与饮水、优质教育,以及让年轻人留在他们热爱的山区的机会。",
- ctaWork:"了解我的工作",ctaTouch:"联系我",
- factWards:"个 Ward",factResidents:"居民",factBorn:"生于丹库塔",factPublic:"开始公共生涯",
- phBadge:"市长 · 玛哈拉克希米市",tag1:"地方发展",tag2:"绿色丹库塔",
- spotKicker:"焦点",spotTitle:"我们的工作亮点",spotDesc:"自动播放的展示 — 箭头、圆点、滑动和键盘均可使用。",
- workKicker:"优先事项与进展",workTitle:"我们为玛哈拉克希米在做什么",workDesc:"基础设施、教育、农业与透明治理 — 市的重点领域。",
- b1t:"道路与联通使命",b1d:"升级连接每个 Ward 与集市的多村道路网络。更安全的道路、可通车的桥梁和全年通行。",b1m:"公里道路升级 — 请更新为最新数据",
- b2t:"家家户户清洁饮水",b2d:"扩大山区饮水工程与水源保护,让没有家庭为取水长途跋涉。",b2m:"家庭覆盖率 — 工程完成时更新",
- b3t:"教育优先",b3d:"以奖学金、图书馆和 ICT 实验室支持丹库塔多校园和社区学校。",
- b4t:"农民与本地经济",b4d:"豆蔻、奇异果和乳业的补贴、培训与市场对接。",
- b5t:"透明治理",b5d:"公开预算、Ward 级听证会,以及真正回应的投诉台。",
- storyKicker:"我的历程",storyTitle:"从丹库塔的教室到市长之位",storyDesc:"我1982年12月22日出生在这里。我旅程的每一步都由这座城镇和这里的人们塑造。",
- tl1t:"早年 · 吉特普尔,丹库塔",tl1h:"什里贾纳塔高级中学",tl1d:"一切从这里开始 — 在吉特普尔的教室里学习勤奋与社区的价值。",
- tl2t:"学生政治",tl2h:"丹库塔多校园",tl2d:"深造并初次为学生的权利与校园发展而组织。",
- tl3t:"2011年起",tl3h:"公共服务的生涯",tl3d:"在丹库塔多年基层工作 — 倾听、调解、以小成就建立大信任。",
- tl4t:"今天",tl4h:"玛哈拉克希米市市长",tl4d:"带领团队把玛哈拉克希米建设成科西省的模范市。",
- pmKicker:"个人瞬间",pmTitle:"在地面上,与人民同在",pmDesc:"点击任意照片打开全屏查看器 — 用箭头或滑动浏览。",
- svcKicker:"合作方式",svcTitle:"我们如何合作",svcDesc:"居民、投资者、记者或发展伙伴 — 都有清晰的入口。",
- s1t:"市民服务与投诉",s1a:"Ward 级问题登记",s1b:"治理咨询",s1c:"[X] 个工作日内回复",s1btn:"提交问题",
- s2t:"投资与伙伴关系",s2a:"旅游与农业商机",s2b:"PPP 项目提案",s2c:"发展伙伴协调",s2btn:"提交项目提案",
- s3t:"媒体与演讲",s3a:"媒体垂询",s3b:"访谈与播客",s3c:"活动邀请",s3btn:"发送请求",
- qKicker:"民声",qTitle:"大家怎么说",
- q1:'"[示例 — 居民谈新路或饮水工程如何改变日常生活。]"',q1n:"[姓名]",q1s:"Ward [X],玛哈拉克希米",
- q2:'"[示例 — 教师谈奖学金与学校支持项目。]"',q2n:"[姓名]",q2s:"校长,[学校名称]",
- q3:'"[示例 — 农民谈补贴与市场对接。]"',q3n:"[姓名]",q3s:"[职业],丹库塔",
- ctaTitle:"让我们一起建设玛哈拉克希米。",ctaDesc:"有想法、问题或邀请?我们阅读每一条信息。发送吧 — 我们聊聊。",ctaCall:"致电",
- lblName:"您的姓名",phName:"例如:西塔·夏尔马",lblContact:"邮箱或电话",lblMsg:"留言",phMsg:"我们能如何帮助?",
- btnWa:"💬 通过 WhatsApp 发送",
- errName:"请输入您的姓名。",errEmail:"请输入有效的邮箱或10位电话号码。",errMsg:"请写一条简短留言。",
- ciOffice:"办公室",ciOfficeV:"市长办公室,玛哈拉克希米市,丹库塔,科西省,尼泊尔",ciPhone:"电话",ciFb1:"官方主页",
- ciEdu:"教育",ciEduV:"丹库塔多校园 · 什里贾纳塔高级中学,吉特普尔",
- footSub:"市长 · 玛哈拉克希米市,丹库塔,科西省,尼泊尔",
- devTag:"专业 IT 公司",devNote:"© 帕尔舒·尼泊尔。版权所有。 · 在丹库塔自豪建造 🇳🇵",
- copied:"已复制!",toastCopy:"📱 已复制号码:",toastWa:"✅ 正在打开 WhatsApp — 您的消息已就绪。"},
-ja:{pre:"読み込み中",brandSub:"マハラクシュミ市 · ダンクタ",
- navWork:"活動",navStory:"私の歩み",navMoments:"個人の瞬間",navDev:"開発事業",navServices:"つながり方",navContact:"お問い合わせ",
- heroChip:"マハラクシュミ · ダンクタの人々に奉仕",
- heroTitle:'ひとつのワードずつ、<span class="grad">ダンクタの未来</span>を築く。',
- heroTag:"ナマステ!私はパルシュ・ネパール — マハラクシュミ市長。透明な行政、より良い道路と水、質の高い教育、そして若者が愛するこの土地に残る機会のために働いています。",
- ctaWork:"活動を見る",ctaTouch:"お問い合わせ",
- factWards:"ワード",factResidents:"住民",factBorn:"ダンクタ生まれ",factPublic:"公職生活の開始",
- phBadge:"市長 · マハラクシュミ市",tag1:"地域開発",tag2:"緑のダンクタ",
- spotKicker:"スポットライト",spotTitle:"私たちの仕事のハイライト",spotDesc:"自動再生ショー — 矢印・ドット・スワイプ・キーボードすべて動作します。",
- workKicker:"優先事項と進捗",workTitle:"マハラクシュミのために取り組んでいること",workDesc:"インフラ、教育、農業、透明な行政 — 市の主要分野。",
- b1t:"道路と接続ミッション",b1d:"すべてのワードを市場につなぐ農村道路網の整備。安全な道、通行可能な橋、通年アクセス。",b1m:"km の道路改良 — 最新の数値に更新を",
- b2t:"すべての世帯に安全な水",b2d:"山間集落の飲料水事業と水源保護の拡大 — 水のために何時間も歩く家庭をなくします。",b2m:"世帯カバー率 — 事業完了に合わせ更新",
- b3t:"教育を最優先に",b3d:"奨学金、図書館、ICT実験室でダンクタ多学部キャンパスとコミュニティ学校を支援。",
- b4t:"農家と地域経済",b4d:"カルダモン、キウイ、酪農の補助金、研修、市場連携。",
- b5t:"透明な行政",b5d:"予算公開、ワード単位の公聴会、そして本当に応える苦情窓口。",
- storyKicker:"私の歩み",storyTitle:"ダンクタの教室から市長の座へ",storyDesc:"私は1982年12月22日にここで生まれました。私の歩みの一歩一歩は、この町と人々が作ったものです。",
- tl1t:"幼少期 · ジトプル,ダンクタ",tl1h:"シュリー・ジャナタ高等学校",tl1d:"すべての始まり — ジトプルの教室で勤勉と共同体の価値を学びました。",
- tl2t:"学生政治",tl2h:"ダンクタ多学部キャンパス",tl2d:"高等教育と、学生の権利のために組織する最初の経験。",
- tl3t:"2011年以降",tl3h:"公の仕事の人生",tl3d:"ダンクタ各地での草の根の活動 — 聞き、調整し、小さな成果で大きな信頼を。",
- tl4t:"現在",tl4h:"マハラクシュミ市長",tl4d:"マハラクシュミをコシ州のモデル市にするチームを率いています。",
- pmKicker:"個人の瞬間",pmTitle:"現場で、人々とともに",pmDesc:"写真をクリックすると全画面ビューアが開きます — 矢印またはスワイプで閲覧。",
- svcKicker:"つながり方",svcTitle:"一緒に働く方法",svcDesc:"住民、投資家、記者、開発パートナー — それぞれに明確な窓口があります。",
- s1t:"市民サービスと苦情",s1a:"ワード単位の問題受付",s1b:"行政への質問",s1c:"[X] 営業日以内に回答",s1btn:"問題を送る",
- s2t:"投資とパートナーシップ",s2a:"観光と農業ビジネスの機会",s2b:"PPP案件の提案",s2c:"開発パートナー調整",s2btn:"案件を提案する",
- s3t:"メディア・講演",s3a:"報道関連",s3b:"インタビューとポッドキャスト",s3c:"イベントのご招待",s3btn:"リクエストを送る",
- qKicker:"市民の声",qTitle:"みんなの声",
- q1:'"[サンプル — 新しい道路や水事業で日常がどう変わったか。]"',q1n:"[お名前]",q1s:"ワード [X],マハラクシュミ",
- q2:'"[サンプル — 奨学金と学校支援について教師より。]"',q2n:"[お名前]",q2s:"校長,[学校名]",
- q3:'"[サンプル — 補助金と市場連携について農家より。]"',q3n:"[お名前]",q3s:"[職業],ダンクタ",
- ctaTitle:"一緒にマハラクシュミを築きましょう。",ctaDesc:"アイデア、問題、ご招待など、すべてのメッセージを読みます。どうぞお送りください。",ctaCall:"電話する",
- lblName:"お名前",phName:"例:シタ・シャルマ",lblContact:"メールまたは電話",lblMsg:"メッセージ",phMsg:"どのようにお手伝いしましょうか?",
- btnWa:"💬 WhatsAppで送る",
- errName:"お名前を入力してください。",errEmail:"有効なメールまたは10桁の電話番号を入力してください。",errMsg:"短いメッセージを書いてください。",
- ciOffice:"事務所",ciOfficeV:"市長室、マハラクシュミ市、ダンクタ、コシ州、ネパール",ciPhone:"電話",ciFb1:"公式ページ",
- ciEdu:"学歴",ciEduV:"ダンクタ多学部キャンパス · シュリー・ジャナタ高等学校,ジトプル",
- footSub:"市長 · マハラクシュミ市,ダンクタ,コシ州,ネパール",
- devTag:"プロフェッショナルIT企業",devNote:"© パルシュ・ネパール。全著作権所有。 · ダンクタで誇りを持って構築 🇳🇵",
- copied:"コピーしました!",toastCopy:"📱 番号をコピー:",toastWa:"✅ WhatsAppを開いています — メッセージの準備ができました。"},
-ko:{pre:"로딩 중",brandSub:"마할락슈미 시 · 단쿠타",
- navWork:"활동",navStory:"나의 이야기",navMoments:"개인의 순간",navDev:"개발 사업",navServices:"함께하는 방법",navContact:"연락처",
- heroChip:"마할락슈미 · 단쿠타 주민을 위해 봉사",
- heroTitle:'한 워드씩, <span class="grad">단쿠타의 미래</span>를 만들어 갑니다.',
- heroTag:"나마스테! 저는 파르슈 네팔 — 마할락슈미 시장입니다. 투명한 행정, 더 나은 도로와 식수, 양질의 교육, 그리고 젊은이들이 이 언덕에 남을 기회를 위해 일합니다.",
- ctaWork:"활동 보기",ctaTouch:"연락하기",
- factWards:"개 워드",factResidents:"주민",factBorn:"단쿠타 출생",factPublic:"공직 시작",
- phBadge:"시장 · 마할락슈미 시",tag1:"지역 개발",tag2:"녹색 단쿠타",
- spotKicker:"스포트라이트",spotTitle:"우리 활동의 하이라이트",spotDesc:"자동 재생 슬라이드쇼 — 화살표, 점, 스와이프, 키보드 모두 작동합니다.",
- workKicker:"우선순위와 진행",workTitle:"마할락슈미를 위해 하고 있는 일",workDesc:"인프라, 교육, 농업, 투명한 행정 — 시의 핵심 분야.",
- b1t:"도로와 연결 미션",b1d:"모든 워드를 시장과 연결하는 농촌 도로망 개선. 더 안전한 길, 차량 통행 가능한 다리, 사계절 접근.",b1m:"km 도로 개선 — 최신 수치로 업데이트하세요",
- b2t:"모든 가정에 깨끗한 물",b2d:"산간 마을의 식수 사업과 수원지 보호 확대 — 물을 위해 몇 시간 걷는 가정이 없도록.",b2m:"가구 보급률 — 사업 완료 시 업데이트",
- b3t:"교육 최우선",b3d:"장학금, 도서관, ICT 실습실로 단쿠타 종합 캠퍼스와 지역 학교를 지원.",
- b4t:"농가와 지역 경제",b4d:"카다몸, 키위, 낙농 보조금, 교육, 시장 연계.",
- b5t:"투명한 행정",b5d:"예산 공개, 워드 단위 공청회, 실제로 답하는 민원 창구.",
- storyKicker:"나의 여정",storyTitle:"단쿠타의 교실에서 시장의 자리까지",storyDesc:"저는 1982년 12월 22일 여기서 태어났습니다. 제 여정의 모든 걸음은 이 마을과 사람들이 만들었습니다.",
- tl1t:"유년기 · 지푸르, 단쿠타",tl1h:"슈리 자나타 고등학교",tl1d:"모든 것의 시작 — 지푸르의 교실에서 근면과 공동체의 가치를 배웠습니다.",
- tl2t:"학생 정치",tl2h:"단쿠타 종합 캠퍼스",tl2d:"고등 교육과 학생 권리를 위해 조직한 첫 경험.",
- tl3t:"2011년 이후",tl3h:"공직의 삶",tl3d:"단쿠타 전역에서 수년간의 풀뿌리 활동 — 듣고, 조율하고, 신뢰를 쌓았습니다.",
- tl4t:"현재",tl4h:"마할락슈미 시장",tl4d:"마할락슈미를 코시주의 모범 시로 만드는 팀을 이끌고 있습니다.",
- pmKicker:"개인의 순간",pmTitle:"현장에서, 사람들과 함께",pmDesc:"사진을 클릭하면 전체 화면 뷰어가 열립니다 — 화살표 또는 스와이프로 탐색.",
- svcKicker:"함께하는 방법",svcTitle:"어떻게 협력할 수 있을까요",svcDesc:"주민, 투자자, 기자, 개발 파트너 — 각자에게 명확한 문이 있습니다.",
- s1t:"시민 서비스와 민원",s1a:"워드 단위 문제 접수",s1b:"행정 문의",s1c:"[X] 영업일 내 회신",s1btn:"문제 보내기",
- s2t:"투자와 파트너십",s2a:"관광과 농업 비즈니스 기회",s2b:"PPP 사업 제안",s2c:"개발 파트너 협조",s2btn:"사업 제안하기",
- s3t:"미디어와 강연",s3a:"보도 문의",s3b:"인터뷰와 팟캐스트",s3c:"행사 초대",s3btn:"요청 보내기",
- qKicker:"민중의 목소리",qTitle:"사람들의 이야기",
- q1:'"[예시 — 새 도로와 식수 사업이 일상을 어떻게 바꿨는지.]"',q1n:"[이름]",q1s:"워드 [X], 마할락슈미",
- q2:'"[예시 — 장학금과 학교 지원에 대한 교사의 이야기.]"',q2n:"[이름]",q2s:"교장, [학교명]",
- q3:'"[예시 — 보조금과 시장 연계에 대한 농가의 이야기.]"',q3n:"[이름]",q3s:"[직업], 단쿠타",
- ctaTitle:"함께 마할락슈미를 만들어요.",ctaDesc:"아이디어, 문제, 초대가 있으신가요? 모든 메시지를 읽습니다. 보내주세요 — 이야기해요.",ctaCall:"전화하기",
- lblName:"이름",phName:"예: 시타 샤르마",lblContact:"이메일 또는 전화",lblMsg:"메시지",phMsg:"어떻게 도와드릴까요?",
- btnWa:"💬 WhatsApp으로 보내기",
- errName:"이름을 입력하세요.",errEmail:"유효한 이메일 또는 10자리 전화번호를 입력하세요.",errMsg:"간단한 메시지를 작성하세요.",
- ciOffice:"사무실",ciOfficeV:"시장실, 마할락슈미 시, 단쿠타, 코시주, 네팔",ciPhone:"전화",ciFb1:"공식 페이지",
- ciEdu:"학력",ciEduV:"단쿠타 종합 캠퍼스 · 슈리 자나타 고등학교, 지푸르",
- footSub:"시장 · 마할락슈미 시, 단쿠타, 코시주, 네팔",
- devTag:"전문 IT 회사",devNote:"© 파르슈 네팔. 모든 권리 보유. · 단쿠타에서 자랑스럽게 제작 🇳🇵",
- copied:"복사됨!",toastCopy:"📱 번호 복사됨: ",toastWa:"✅ WhatsApp을 여는 중 — 메시지가 준비되었습니다."}
+ copied:"Copied!",toastCopy:"📱 Number copied: ",toastWa:"✅ Opening WhatsApp — your message is ready."}
 };
 let lang="ne";
 function applyLang(l){
   lang=l;
   document.documentElement.lang=l;
   document.title=l==="ne"?"पर्शु नेपाल | मेयर, महालक्ष्मी नगरपालिका, धनकुटा":"Parshu Nepal | Mayor, Mahalaxmi Municipality, Dhankuta";
-  const d=T[l];
+  const d=T[l]||T.ne;
   $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k]!=null)el.textContent=d[k];});
   $$("[data-i18n-html]").forEach(el=>{const k=el.dataset.i18nHtml;if(d[k]!=null)el.innerHTML=d[k];});
   $$("[data-i18n-ph]").forEach(el=>{const k=el.dataset.i18nPh;if(d[k]!=null)el.placeholder=d[k];});
@@ -1645,7 +1433,7 @@ $("#langBtn").addEventListener("click",()=>{
 let savedLang=null;try{savedLang=localStorage.getItem("pn-lang")}catch(e){}
 applyLang(savedLang&&T[savedLang]?savedLang:"ne");
 
-/* ============ CIRCULAR PRELOADER ============ */
+/* ============ PRELOADER ============ */
 const preBar=$("#preBar"),prePct=$("#prePct"),pre=$("#preloader");
 const totalAssets=A_IMGS.length+B_IMGS.length;let loadedAssets=0,preDone=false;
 function bumpPre(){loadedAssets++;
@@ -1661,77 +1449,22 @@ function finishPre(){if(preDone)return;preDone=true;
 setTimeout(finishPre,2500);
 addEventListener("load",finishPre);
 
-/* ================================================================
-   AUTO SPOTLIGHT SLIDER — admin delete / insert / caption edit
-================================================================ */
+/* ============ AUTO SPOTLIGHT SLIDER ============ */
 const slidesBox=$("#slides"),dotsBox=$("#sDots"),DUR=5000;
-const sliderEl=$("#slider");
-let SPOT=[],idx=0,timer;
-
-function baseList(){
-  const arr=B_IMGS.slice(0,8).map((it,i)=>({uid:it.uid||it.base,base:it.base,label:CAPS[i]||it.label}));
-  if(!CMS)return arr;
-  const C=CMS.getC();
-  const kept=arr.filter(it=>(C.sDel||[]).indexOf(it.uid)===-1);
-  const extra=(C.sExtra||[]).map(x=>({uid:x.uid,base:null,img:x.img,label:x.label||"नयाँ स्लाइड"}));
-  return kept.concat(extra);
-}
-function slideImg(it,lazy){
-  if(it.img){const im=document.createElement("img");im.src=it.img;im.alt=it.label;if(lazy)im.loading="lazy";
-    im.className="fadein";im.onload=()=>im.classList.add("loaded");return im;}
-  return makeImg(it.base,it.label,lazy);
-}
-function buildSlider(){
-  clearInterval(timer);
-  slidesBox.replaceChildren();dotsBox.replaceChildren();
-  SPOT=baseList();
-  SPOT.forEach((it,i)=>{
-    const capText=(CMS&&CMS.getSovr(it.uid))!=null?CMS.getSovr(it.uid):it.label;
-    const f=document.createElement("figure");f.className="slide";f.setAttribute("role","group");
-    f.dataset.uid=it.uid;
-    f.setAttribute("aria-label","Slide "+(i+1)+" of "+SPOT.length);
-    const cap=document.createElement("div");cap.className="slide-cap";
-    cap.textContent="📸 "+capText;f.appendChild(cap);
-    f.appendChild(slideImg(it,true));
-    const fc=document.createElement("figcaption");fc.textContent=capText;f.appendChild(fc);
-    const fb=document.createElement("button");fb.className="fb-share";fb.textContent="f";
-    fb.title="Share in Facebook";fb.setAttribute("aria-label","Share in Facebook");
-    fb.addEventListener("click",e=>{e.stopPropagation();
-      const u=it.img?(it.img.indexOf("data:")===0?location.href.split("#")[0]+"#"+it.uid:new URL(it.img,location.href).href)
-                    :(new URL(it.base+".jpg",location.href).href);
-      window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u)
-        +"&quote="+encodeURIComponent(capText+" — पर्शु नेपाल, महालक्ष्मी नगरपालिका, धनकुटा"),"_blank","noopener");});
-    f.appendChild(fb);
-    slidesBox.appendChild(f);
-    const d=document.createElement("button");d.setAttribute("role","tab");
-    d.setAttribute("aria-label","Go to slide "+(i+1));
-    d.addEventListener("click",()=>{go(i);resetAuto();});
-    dotsBox.appendChild(d);
-  });
-  go(0);resetAuto();decorateSlides();
-}
-function decorateSlides(){
-  if(!CMS||!CMS.isAdmin())return;
-  $$(".slide",slidesBox).forEach(sl=>{
-    if(!sl.querySelector(".adm-del")){
-      const d=document.createElement("button");d.className="adm-del";d.textContent="✕";
-      d.setAttribute("aria-label","Delete slide");
-      d.addEventListener("click",ev=>{
-        ev.stopPropagation();
-        CMS.confirmDelete(()=>{
-          CMS.deleteSlide(sl.dataset.uid);
-          buildSlider();
-          CMS.save("🗑️ स्लाइड हटाइयो — अपडेट सफल");
-        });
-      });
-      sl.appendChild(d);
-    }
-    if(CMS.isEditMode()){
-      sl.querySelector("figcaption").setAttribute("contenteditable","true");
-      sl.querySelector(".slide-cap").setAttribute("contenteditable","true");
-    }
-  });
-}
+let idx=0,timer;
+SPOT.forEach((it,i)=>{
+  const f=document.createElement("figure");f.className="slide";f.setAttribute("role","group");
+  f.setAttribute("aria-label","Slide "+(i+1)+" of "+SPOT.length);
+  const cap=document.createElement("div");cap.className="slide-cap";
+  cap.textContent="📸 "+(CAPS[i]||it.label);f.appendChild(cap);
+  f.appendChild(makeImg(it.base,CAPS[i]||it.label,true));
+  const fc=document.createElement("figcaption");fc.textContent=CAPS[i]||it.label;f.appendChild(fc);
+  slidesBox.appendChild(f);
+  const d=document.createElement("button");d.setAttribute("role","tab");
+  d.setAttribute("aria-label","Go to slide "+(i+1));
+  d.addEventListener("click",()=>{go(i);resetAuto();});
+  dotsBox.appendChild(d);
+});
 function go(i){idx=(i%SPOT.length+SPOT.length)%SPOT.length;
   slidesBox.style.transform="translateX(-"+idx*100+"%)";
   $$("#sDots button").forEach((d,j)=>{d.classList.toggle("on",j===idx);d.setAttribute("aria-selected",j===idx)});
@@ -1739,6 +1472,7 @@ function go(i){idx=(i%SPOT.length+SPOT.length)%SPOT.length;
 function resetAuto(){clearInterval(timer);timer=setInterval(()=>go(idx+1),DUR);}
 $("#sPrev").addEventListener("click",()=>{go(idx-1);resetAuto();});
 $("#sNext").addEventListener("click",()=>{go(idx+1);resetAuto();});
+const sliderEl=$("#slider");
 sliderEl.addEventListener("mouseenter",()=>clearInterval(timer));
 sliderEl.addEventListener("mouseleave",resetAuto);
 sliderEl.addEventListener("focusin",()=>clearInterval(timer));
@@ -1748,22 +1482,15 @@ let sx=0;
 sliderEl.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;clearInterval(timer);},{passive:true});
 sliderEl.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;
   if(Math.abs(dx)>40)dx<0?go(idx+1):go(idx-1);resetAuto();},{passive:true});
+go(0);resetAuto();
 
-/* admin: add slide photo */
-$("#sliderAdd").addEventListener("click",()=>{
-  if(!CMS)return;
-  CMS.pickFile(function(dataURL,name){
-    const ex={uid:"s"+Date.now(),img:dataURL,label:name||"नयाँ स्लाइड"};
-    CMS.addSlideExtra(ex);buildSlider();
-    CMS.save("✅ स्लाइडरमा फोटो थपियो — automatic सेभ भयो");
-  });
-});
-buildSlider();
-/* rebuild/decorate when admin logs in or remote content loads */
-window.__pnCmsHooks.push(()=>{buildSlider();});
-
-/* ============ GALLERIES (a + b) ============ */
+/* ============ GALLERIES (public FB share buttons included) ============ */
 const A_NODES=[],B_NODES=[];
+function addShareBtn(fig,label){
+  const s=document.createElement("button");s.className="fb-share";s.textContent="📘";s.title="Share on Facebook";
+  s.addEventListener("click",ev=>{ev.stopPropagation();window.__pnFbShare(label);});
+  fig.appendChild(s);
+}
 function buildGallery(list,boxId,arr){
   const box=$(boxId);
   list.forEach((it,i)=>{
@@ -1772,13 +1499,7 @@ function buildGallery(list,boxId,arr){
     f.appendChild(makeImg(it.base,it.label,true));
     const z=document.createElement("span");z.className="zoom";z.textContent="⤢";f.appendChild(z);
     const fc=document.createElement("figcaption");fc.textContent=it.label;f.appendChild(fc);
-    const fb=document.createElement("button");fb.className="fb-share";fb.textContent="f";
-    fb.title="Share in Facebook";fb.setAttribute("aria-label","Share in Facebook");
-    fb.addEventListener("click",e=>{e.stopPropagation();
-      const u=new URL(it.base+".jpg",location.href).href;
-      window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u)
-        +"&quote="+encodeURIComponent(it.label+" — पर्शु नेपाल, महालक्ष्मी नगरपालिका, धनकुटा"),"_blank","noopener");});
-    f.appendChild(fb);
+    addShareBtn(f,it.label);
     const open=()=>openLightbox(arr,i);
     f.addEventListener("click",open);
     f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
@@ -1788,42 +1509,28 @@ function buildGallery(list,boxId,arr){
 buildGallery(A_IMGS.slice(1),"#aGallery",A_NODES);
 buildGallery(B_IMGS,"#bGallery",B_NODES);
 
-/* ============ IT WORK VIDEO SHOWCASE ============ */
+/* ============ VIDEO SHOWCASE ============ */
 const VIDS=[
- {base:"it1",tag:"🖥️ डिजिटल सेवा",title:"नगर डिजिटल सेवा प्रणाली",sub:"सूचना प्रविधिको प्रयोग — अनलाइन सेवा",
-  desc:"नगरपालिकाका सेवाहरू अनलाइनमै पुर्‍याउने डिजिटल प्रणाली — नागरिकले घरबाटै आवेदन, रसिद र सूचना प्राप्त गर्न पाउँछन्। पारदर्शिता र छिटो सेवाका लागि सूचना प्रविधिको प्रयोग।"},
- {base:"it2",tag:"📱 मोबाइल एप",title:"नागरिक एप र वेब प्रणाली",sub:"CODEPLAY IT SOLUTION",
-  desc:"नागरिकका लागि मोबाइल एप र वेब प्रणाली — गुनासो दर्ता, घोषणा, घटनाक्रम र नगर सेवाका सूचना एकै ठाउँबाट। विकास साझेदार: CODEPLAY IT SOLUTION।"},
- {base:"it3",tag:"💻 प्राविधिक तालिम",title:"आईटी तालिम र कार्यक्रम",sub:"युवाहरूका लागि डिजिटल सीप",
-  desc:"स्थानीय युवाहरूलाई डिजिटल सीप दिने आईटी तालिम र कार्यक्रमहरू — कम्प्युटर साक्षरतादेखि वेब विकाससम्म, स्थानीय रोजगारीका अवसर बढाउने उद्देश्यका साथ।"}
+ {base:"it1",tag:"🖥️ डिजिटल सेवा",title:"नगर डिजिटल सेवा प्रणाली",sub:"सूचना प्रविधिको प्रयोग — अनलाइन सेवा"},
+ {base:"it2",tag:"📱 मोबाइल एप",title:"नागरिक एप र वेब प्रणाली",sub:"CODEPLAY IT SOLUTION"},
+ {base:"it3",tag:"💻 प्राविधिक तालिम",title:"आईटी तालिम र कार्यक्रम",sub:"युवाहरूका लागि डिजिटल सीप"}
 ];
 function makeVideoCard(v){
   const card=document.createElement("figure");card.className="vid-card reveal";
   card.setAttribute("role","button");card.tabIndex=0;card.setAttribute("aria-label",v.title);
-  const view=document.createElement("div");view.className="vid-view";card.appendChild(view);
   const vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;
   vid.preload="metadata";vid.setAttribute("aria-hidden","true");
   let vi=0;const vs=[v.base+".mp4",v.base+".webm"];
   vid.onerror=()=>{vi++;if(vi<vs.length)vid.src=vs[vi];
     else{vid.replaceWith(makeMissing("भिडियो फेला परेन — <b>"+v.base+".mp4</b> राख्नुहोस्"));}};
-  vid.src=vs[0];view.appendChild(vid);
+  vid.src=vs[0];card.appendChild(vid);
   const tag=document.createElement("span");tag.className="vid-tag";
-  tag.innerHTML='<span class="rec"></span>'+v.tag;view.appendChild(tag);
+  tag.innerHTML='<span class="rec"></span>'+v.tag;card.appendChild(tag);
   const play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";
-  view.appendChild(play);
-  /* blog-style text body: gradient heading + paragraph */
-  const body=document.createElement("div");body.className="vid-body";card.appendChild(body);
-  const h3=document.createElement("h3");h3.setAttribute("data-i18n-ignore","1");
-  h3.textContent=v.title;body.appendChild(h3);
-  const p=document.createElement("p");p.textContent=v.desc||v.sub;body.appendChild(p);
-  /* FB one-click share (admin-only visible) */
-  const fb=document.createElement("button");fb.className="fb-share";fb.textContent="f";
-  fb.title="Share in Facebook";fb.setAttribute("aria-label","Share in Facebook");
-  fb.addEventListener("click",e=>{e.stopPropagation();
-    const u=new URL(v.base+".mp4",location.href).href;
-    window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u)
-      +"&quote="+encodeURIComponent(v.title+" — पर्शु नेपाल, महालक्ष्मी नगरपालिका"),"_blank","noopener");});
-  view.appendChild(fb);
+  card.appendChild(play);
+  const cap=document.createElement("figcaption");cap.className="vid-cap";
+  cap.innerHTML=v.title+"<small>"+v.sub+"</small>";card.appendChild(cap);
+  addShareBtn(card,v.title);
   card.addEventListener("mouseenter",()=>{vid.play().catch(()=>{});});
   card.addEventListener("mouseleave",()=>{vid.pause();vid.currentTime=0;});
   const open=()=>{
@@ -1843,7 +1550,7 @@ function makeVideoCard(v){
 const vg=$("#vidGrid");
 VIDS.forEach(v=>vg.appendChild(makeVideoCard(v)));
 
-/* ============ LIGHTBOX ============ */
+/* ============ LIGHTBOX (with FB share) ============ */
 let lbList=null,lbIdx=0;
 function openLightbox(arr,i){lbList=arr;lbIdx=i;renderLb();
   $("#lightbox").classList.add("open");document.body.style.overflow="hidden";$("#lbClose").focus();}
@@ -1863,6 +1570,8 @@ function closeLb(){$("#lightbox").classList.remove("open");document.body.style.o
 $("#lbPrev").addEventListener("click",()=>lbGo(-1));
 $("#lbNext").addEventListener("click",()=>lbGo(1));
 $("#lbClose").addEventListener("click",closeLb);
+$("#lbShare").addEventListener("click",()=>{
+  const cap=$("#lbCap").textContent;window.__pnFbShare(cap);});
 $("#lightbox").addEventListener("click",e=>{if(e.target===$("#lightbox"))closeLb();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb();
   if($("#lightbox").classList.contains("open")){if(e.key==="ArrowRight")lbGo(1);if(e.key==="ArrowLeft")lbGo(-1);}});
@@ -1911,7 +1620,7 @@ const toast=$("#toast");let tTimer;
 function showToast(msg){toast.textContent=msg;toast.classList.add("show");
   clearTimeout(tTimer);tTimer=setTimeout(()=>toast.classList.remove("show"),2600);}
 
-/* ============ RIPPLE ON EVERY CLICK ============ */
+/* ============ RIPPLE ============ */
 document.addEventListener("pointerdown",e=>{
   const b=e.target.closest(".btn,.slider-btn,.icon-btn,.q-nav button,.lb-btn,.lb-close,.dots button,.dev-chip");
   if(!b)return;
@@ -1922,7 +1631,7 @@ document.addEventListener("pointerdown",e=>{
   b.appendChild(rip);setTimeout(()=>rip.remove(),650);
 });
 
-/* ============ 3D TILT FOLLOW ON DEV CREDIT CARD ============ */
+/* ============ 3D TILT ============ */
 const devCard=$("#devCard");
 if(devCard&&matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
   devCard.addEventListener("mousemove",e=>{
@@ -1938,7 +1647,7 @@ $("#copyPhone").addEventListener("click",async()=>{
   const txt=$("#phoneText").textContent.trim();
   try{await navigator.clipboard.writeText(txt);}catch(e){}
   $("#copyBadge").classList.add("show");setTimeout(()=>$("#copyBadge").classList.remove("show"),1600);
-  showToast(T[lang].toastCopy+txt);
+  showToast((T[lang]||T.ne).toastCopy+txt);
 });
 
 /* ============ VOICES SLIDER ============ */
@@ -1964,9 +1673,9 @@ $("#contactForm").addEventListener("submit",e=>{
   const text="नमस्ते मेयर जी! 🙏\n\nनाम / Name: "+name+"\nसम्पर्क / Contact: "+contact+"\n\nसन्देश / Message:\n"+msg;
   setTimeout(()=>{
     btn.classList.remove("loading");
-    span.textContent=T[lang].btnWa;
+    span.textContent=(T[lang]||T.ne).btnWa;
     window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener");
-    showToast(T[lang].toastWa);
+    showToast((T[lang]||T.ne).toastWa);
     e.target.reset();
   },700);
 });
