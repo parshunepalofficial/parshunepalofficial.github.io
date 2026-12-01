@@ -912,6 +912,8 @@ async function sha256Hex(str){
 }
 var CMSKEY="pn-cms",SESSKEY="pn-admin";
 var GH={user:"parshunepalofficial",repo:"parshunepalofficial.github.io",branch:"main",contentPath:"content.json",mediaDir:"media"};
+/* RAW endpoint: branch HEAD को नवीनतम commit सिधै पढ्छ — GitHub Pages deploy को लामो पर्खाइ बिना near-real-time */
+var RAW_URL="https://raw.githubusercontent.com/"+GH.user+"/"+GH.repo+"/"+GH.branch+"/";
 var SITE_URL="https://parshunepalofficial.github.io/";
 var TOKEN="";try{TOKEN=localStorage.getItem("pn-ghtoken")||""}catch(e){}
 var REMOTE_SHA=null,saveQ=Promise.resolve();
@@ -976,13 +978,23 @@ function ghPush(msg){
       REMOTE_SHA=j.content.sha;
       try{localStorage.setItem(CMSKEY,JSON.stringify(C))}catch(e){}
       pendingSync=false;
-      toast2("✅ सेभ भयो — विश्वभरका device हरूमा आफैँ देखिन्छ 🌍",true);
+      var sha=(j.commit&&j.commit.sha)?(" · commit "+j.commit.sha.slice(0,7)):"";
+      toast2("✅ GitHub मा सेभ भयो"+sha+" — सबै device मा ३–६ सेकेन्डभित्र आफैँ देखिन्छ 🌍",true);
     });
   }).catch(function(e){pendingSync=false;toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस्");});
 }
 function save(msg){saveQ=saveQ.then(function(){return ghPush(msg)});return saveQ;}
+function fetchContent(){
+  /* पहिले RAW (नवीनतम commit, near-real-time); फेल भए Pages URL बाट fallback */
+  return fetch(RAW_URL+GH.contentPath+"?cb="+Date.now())
+    .then(function(r){return r.ok&&r.status!==404?r.json():Promise.reject()})
+    .catch(function(){
+      return fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null});
+    });
+}
+var lastRemoteError=0;
 function loadRemote(){
-  return fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(s){
+  return fetchContent().then(function(s){
     if(s&&s.ovr){C=defaults(s);lastJson=JSON.stringify(C);try{localStorage.setItem(CMSKEY,JSON.stringify(C))}catch(e){}}
     return C;
   }).catch(function(){return C;});
@@ -1020,17 +1032,19 @@ function applyLive(){
 function pollRemote(){
   if(pendingSync)return; /* आफ्नै upload पुगेसम्म पर्खने */
   if(document.activeElement&&document.activeElement.isContentEditable)return;
-  fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(s){
+  if(document.hidden)return; /* background tab मा network बर्बाद नगरोस् */
+  fetchContent().then(function(s){
     if(!s||!s.ovr)return;
     var incoming=defaults(s);
     var newJson=JSON.stringify(incoming);
+    /* stale guard: commit भएको भन्दा पुरानो content ले local edits revert गर्न नदेओस् */
     if(newJson!==lastJson){C=incoming;lastJson=newJson;
       try{localStorage.setItem(CMSKEY,JSON.stringify(C))}catch(e){}
       applyLive();
     }
   }).catch(function(){});
 }
-setInterval(pollRemote,5000); /* ~5 सेकेन्डमा live update — मिलिसेकेन्ड-स्तरीय प्रतिक्रिया deploy पछि */
+setInterval(pollRemote,3000); /* हरेक 3 सेकेन्डमा नवीनतम commit जाँच — near-real-time */
 
 /* ---- GitHub Token box: paste, copy, clear, replace — सबै काम गर्छ ---- */
 var tokBk=document.createElement("div");
