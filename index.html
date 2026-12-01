@@ -885,6 +885,7 @@ img{-webkit-user-drag:none}
   <button id="abEdit">✏️ टेक्स्ट सम्पादन</button>
   <button id="abProfile">🖼️ Profile Picture</button>
   <button id="abPhoto">📷 फोटो थप्नुहोस्</button>
+  <button id="abSpot">🎞️ Slider फोटो</button>
   <button id="abVideo">🎬 भिडियो थप्नुहोस्</button>
   <button id="abFb">📘 FB Page सेट</button>
   <button id="abToken">🔑 GitHub Token</button>
@@ -926,7 +927,8 @@ var SITE_URL="https://parshunepalofficial.github.io/";
 var TOKEN="";try{TOKEN=localStorage.getItem("pn-ghtoken")||""}catch(e){}
 var REMOTE_SHA=null,saveQ=Promise.resolve();
 function defaults(s){s=s||{};s.ovr=s.ovr||{};s.gDel=s.gDel||[];s.ex=s.ex||[];s.vDel=s.vDel||[];s.vExtra=s.vExtra||[];
-  s.caps=s.caps||{};s.fbPage=s.fbPage||"https://www.facebook.com/share/1A3EKb4W7d/";s.portrait=s.portrait||null;return s}
+  s.caps=s.caps||{};s.fbPage=s.fbPage||"https://www.facebook.com/share/1A3EKb4W7d/";s.portrait=s.portrait||null;
+  s.spot=s.spot||[];return s}
 var C=defaults();try{C=defaults(JSON.parse(localStorage.getItem(CMSKEY)))}catch(e){}
 var lastJson=JSON.stringify(C);
 function toast2(m,ok){var t=$("#toast");if(!t)return;t.textContent=m;t.classList.toggle("ok",!!ok);t.classList.add("show");
@@ -934,11 +936,22 @@ function toast2(m,ok){var t=$("#toast");if(!t)return;t.textContent=m;t.classList
 window.__pnToast=toast2;
 var editMode=false,isAdmin=false;
 
-/* ---- Facebook share ---- */
-window.__pnFbShare=function(quote){
-  var u=SITE_URL,q=quote?quote+" — ":"";
+/* ---- Facebook share (FIX: jun image share garne khojeko tyo image
+   nai FB ma dekhinchha — image ko direct URL share garinchha,
+   site URL matra hoina) ---- */
+window.__pnFbShare=function(quote,imgSrc){
+  var q=quote?quote+" — ":"";
+  var u=SITE_URL;
+  if(imgSrc&&imgSrc.indexOf("data:")!==0){
+    u=imgSrc.indexOf("http")===0?imgSrc:SITE_URL+imgSrc;
+  }
   window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u)+
     "&quote="+encodeURIComponent(q+document.title),"_blank","noopener");
+};
+/* kunai pani img element ko current src (candidate fallback pacheko) lincha */
+window.__pnImgSrcOf=function(fig){
+  var im=fig.querySelector("img");
+  return im?im.getAttribute("src"):null;
 };
 window.__pnFbPage=function(){return C.fbPage||"https://www.facebook.com/share/1A3EKb4W7d/";};
 
@@ -1020,6 +1033,7 @@ function applyLive(){
      this is what previously cut text mid-sentence */
   if(editMode||isTyping())return;
   applyOvr();
+  applySpotImages();
   $$(".g-item,.vid-card").forEach(function(it){
     var u=it.dataset.uid||"";
     if(u.charAt(0)==="x"||u.charAt(0)==="v")it.remove();
@@ -1206,9 +1220,10 @@ function pickFile(cb,accept){
     var r=new FileReader();r.onload=function(){cb(r.result,f.name.replace(/\.[^.]+$/,""))};r.readAsDataURL(f);};
   inp.click();
 }
-function addFbShare(node,label){
+function addFbShare(node,label,imgGetter){
   var s=document.createElement("button");s.className="fb-share";s.textContent="📘";s.title="Share on Facebook";
-  s.addEventListener("click",function(ev){ev.stopPropagation();window.__pnFbShare(label);});
+  s.addEventListener("click",function(ev){ev.stopPropagation();
+    window.__pnFbShare(label,imgGetter?imgGetter():null);});
   node.appendChild(s);
 }
 function buildItem(src,label,uid){
@@ -1217,7 +1232,7 @@ function buildItem(src,label,uid){
   var im=document.createElement("img");im.src=src;im.alt=label;im.loading="lazy";f.appendChild(im);
   var z=document.createElement("span");z.className="zoom";z.textContent="⤢";f.appendChild(z);
   var fc=document.createElement("figcaption");fc.textContent=label;f.appendChild(fc);
-  addFbShare(f,label);
+  addFbShare(f,label,function(){return window.__pnImgSrcOf(f);});
   f.addEventListener("click",function(){
     var l2=$("#lightbox");if(!l2)return;
     $("#lbMedia").replaceChildren();var big=document.createElement("img");big.src=src;big.alt=label;
@@ -1225,6 +1240,7 @@ function buildItem(src,label,uid){
     var cap=$("#lbCap");cap.textContent=label;cap.style.animation="none";void cap.offsetWidth;cap.style.animation="";
     $("#lbCount").textContent="";
     l2.classList.add("open");document.body.style.overflow="hidden";
+    $("#lbMedia").dataset.imgSrc=src; /* FIX: lightbox share le yehi image pathogchha */
   });
   return f;
 }
@@ -1262,7 +1278,7 @@ function appendVideo(v){
   var tag=document.createElement("span");tag.className="vid-tag";tag.innerHTML='<span class="rec"></span>🎬 भिडियो';card.appendChild(tag);
   var play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";card.appendChild(play);
   var cap=document.createElement("figcaption");cap.className="vid-cap";cap.innerHTML=v.title+"<small>"+(v.sub||"")+"</small>";card.appendChild(cap);
-  addFbShare(card,v.title);
+  addFbShare(card,v.title,function(){return (v.vid&&v.vid.indexOf("data:")!==0)?v.vid:null;});
   card.addEventListener("mouseenter",function(){vid.play().catch(function(){})});
   card.addEventListener("mouseleave",function(){vid.pause();vid.currentTime=0});
   card.addEventListener("click",function(){vid.muted=false;vid.controls=true;vid.requestFullscreen&&vid.requestFullscreen();vid.play().catch(function(){})});
@@ -1300,7 +1316,20 @@ function decorateAdmin(){
     });});
   }
 }
+/* ---- slider photo override (admin le j man lagyo photo slider ma) ---- */
+function applySpotImages(){
+  if(!C.spot||!C.spot.length)return;
+  $$("#slides .slide").forEach(function(sl,i){
+    var src=C.spot[i];
+    if(!src)return;
+    var im=sl.querySelector("img");
+    if(im&&im.getAttribute("src")!==src){
+      im.onerror=null;im.classList.add("loaded");im.src=src;
+    }
+  });
+}
 function applyStored(){
+  applySpotImages();
   $$(".g-item").forEach(function(it){if(C.gDel.indexOf(uidFor(it))>-1)it.remove();});
   $$(".vid-card").forEach(function(it){if(C.vDel.indexOf(uidFor(it))>-1)it.remove();});
   C.ex.forEach(function(ex){if(C.gDel.indexOf(ex.uid)===-1)appendExtra(ex,ex.g);});
@@ -1334,6 +1363,31 @@ $("#abVideo").addEventListener("click",function(){
     var v={uid:"v"+Date.now(),vid:dataURL,title:name||"नयाँ भिडियो",sub:"सूचना प्रविधि"};
     C.vExtra.push(v);lastJson=JSON.stringify(C);appendVideo(v);save("✅ भिडियो थपियो — automatic सेभ भयो");
   },"video/*");
+});
+$("#abSpot").addEventListener("click",function(){
+  var n=parseInt(prompt("कुन स्लाइडको फोटो बदल्ने? (1–8)","1"),10);
+  if(!n||n<1||n>8){toast2("⚠️ 1 देखि 8 भित्रको नम्बर लेख्नुहोस्");return;}
+  pickFile(function(dataURL,name){
+    var done=function(){
+      C.spot[n-1]="media/spot"+n+".jpg";
+      lastJson=JSON.stringify(C);
+      try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
+      applySpotImages();
+      save("✅ Slider फोटो "+n+" अपडेट भयो — विश्वभर sync हुँदैछ");
+    };
+    if(TOKEN){
+      pendingSync=true;
+      toast2("☁️ Slider फोटो GitHub मा अपलोड हुँदैछ…");
+      commitFile("media/spot"+n+".jpg",dataURL.split(",")[1],"upload slider "+n).then(done)
+        .catch(function(e){pendingSync=false;toast2("⚠️ Upload फेल: "+e.message);});
+    }else{
+      C.spot[n-1]=dataURL; /* token chhaina — pahile lokal preview */
+      lastJson=JSON.stringify(C);
+      try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
+      applySpotImages();
+      toast2("⚠️ Token छैन — लोकल मात्र सेभ भयो, 🔑 बाट Token राख्नुहोस्");
+    }
+  });
 });
 $("#abFb").addEventListener("click",function(){
   var u=prompt("आधिकारिक Facebook Page को URL राख्नुहोस्:",C.fbPage);
@@ -1591,7 +1645,9 @@ go(0);resetAuto();
 const A_NODES=[],B_NODES=[];
 function addShareBtn(fig,label){
   const s=document.createElement("button");s.className="fb-share";s.textContent="📘";s.title="Share on Facebook";
-  s.addEventListener("click",ev=>{ev.stopPropagation();window.__pnFbShare(label);});
+  s.addEventListener("click",ev=>{ev.stopPropagation();
+    /* FIX: yo photo nai Facebook ma dekhinchha (direct image URL share) */
+    window.__pnFbShare(label,window.__pnImgSrcOf?window.__pnImgSrcOf(fig):null);});
   fig.appendChild(s);
 }
 function buildGallery(list,boxId,arr){
@@ -1642,6 +1698,7 @@ function makeVideoCard(v){
     const big=document.createElement("video");big.src=vid.src;big.controls=true;
     big.autoplay=true;big.style.cssText="width:100%;max-height:76vh;border-radius:16px";
     $("#lbMedia").appendChild(big);
+    delete $("#lbMedia").dataset.imgSrc; /* video share garda purano image pathogne bug hataiyo */
     $("#lbCap").textContent=v.title+" — "+v.sub;
     $("#lbCount").textContent=v.tag;
     lb.classList.add("open");document.body.style.overflow="hidden";
@@ -1674,7 +1731,9 @@ $("#lbPrev").addEventListener("click",()=>lbGo(-1));
 $("#lbNext").addEventListener("click",()=>lbGo(1));
 $("#lbClose").addEventListener("click",closeLb);
 $("#lbShare").addEventListener("click",()=>{
-  const cap=$("#lbCap").textContent;window.__pnFbShare(cap);});
+  const cap=$("#lbCap").textContent;
+  const img=$("#lbMedia").dataset.imgSrc||null; /* FIX: dekhiko image nai FB ma janchha */
+  window.__pnFbShare(cap,img);});
 $("#lightbox").addEventListener("click",e=>{if(e.target===$("#lightbox"))closeLb();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb();
   if($("#lightbox").classList.contains("open")){if(e.key==="ArrowRight")lbGo(1);if(e.key==="ArrowLeft")lbGo(-1);}});
