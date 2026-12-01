@@ -904,7 +904,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
 
 /* ---- SECURE credentials: only SHA-256 hashes stored — inspect गरेर पनि password कसैले देख्न सक्दैन ---- */
-var ADMIN_HASH="eeef64fde474b25342f52e95037530a606f2ef5773635b40a577993558998a77";  /* sha256("admin") */
+var ADMIN_HASH="8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";  /* sha256("admin") */
 var PASS_HASH ="84002f7230b9917fc854737621b875ca060b46abdaeaa6e2d42c2d1e031707ec";  /* sha256 of your password */
 async function sha256Hex(str){
   var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
