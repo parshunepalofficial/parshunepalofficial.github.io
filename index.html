@@ -1045,6 +1045,8 @@ function pollRemote(){
   }).catch(function(){});
 }
 setInterval(pollRemote,3000); /* हरेक 3 सेकेन्डमा नवीनतम commit जाँच — near-real-time */
+document.addEventListener("visibilitychange",function(){if(!document.hidden)pollRemote();}); /* tab फर्किएको बित्तिकै जाँच */
+addEventListener("focus",pollRemote);
 
 /* ---- GitHub Token box: paste, copy, clear, replace — सबै काम गर्छ ---- */
 var tokBk=document.createElement("div");
@@ -1327,6 +1329,7 @@ $("#abLogout").addEventListener("click",function(){
   var pi=$(".portrait");if(pi){pi.style.cursor="";pi.removeAttribute("title");}
   var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔐";
   toast2("🚪 लगआउट भयो — तपाईंका सबै परिवर्तन GitHub मा सेभ भइसकेका छन्",true);
+  setTimeout(pollRemote,800); /* logout पछि पनि तुरुन्तै नवीनतम content तान्छ */
 });
 /* ---- token box: copy / clear / save-replace ---- */
 $("#abToken").addEventListener("click",function(){tokBk.style.display="grid";$("#tokInput").value=TOKEN;});
