@@ -4,7 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Parshu Nepal — Mayor, Mahalaxmi Municipality, Dhankuta. Official personal website: vision, work, gallery and contact." />
-<title>पर्शु नेपाल |  मेयर, महालक्ष्मी नगरपालिका, धनकुटा</title>
+<title>पर्शु नेपाल | मेयर, महालक्ष्मी नगरपालिका, धनकुटा</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Noto+Serif+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
 <style>
 /* ============ 2026 Tactile Neo-Editorial & Luminous Bento ============ */
 :root{
@@ -22,6 +25,7 @@
   --nav-bg:rgba(247,244,238,.82);
   --mesh-1:rgba(43,75,216,.18); --mesh-2:rgba(13,157,118,.16);
   --mesh-3:rgba(245,158,11,.16); --mesh-4:rgba(139,92,246,.14);
+  --serif:"Playfair Display","Noto Serif Devanagari",Georgia,serif;
 }
 html[data-theme="dark"]{
   --bg:#0c0f16; --surface:#151a24; --surface-2:#1b2130;
@@ -180,7 +184,7 @@ section{padding:4.5rem 0}
   transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .b-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;
   background:linear-gradient(120deg,var(--cobalt),var(--teal),var(--amber));
-  -webkit-mask-composite:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .3s;pointer-events:none}
 .b-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
 .b-card:hover::before{opacity:1}
@@ -275,7 +279,13 @@ section{padding:4.5rem 0}
   background:linear-gradient(135deg,#1a1f2e,#2b4bd8 60%,#0d9d76)}
 .lb-count{position:absolute;top:.6rem;left:1rem;color:#fff;font-weight:700;font-size:.85rem;z-index:2;
   font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:.3rem .8rem;border-radius:999px}
-.lb-cap{color:#fff;text-align:center;margin-top:.8rem;font-size:.92rem;font-weight:600}
+/* premium animated caption (English + नेपाली serif) */
+.lb-cap{font-family:var(--serif);color:#fff;text-align:center;margin-top:1rem;font-size:1.15rem;
+  font-weight:600;letter-spacing:.01em;line-height:1.55;white-space:pre-wrap;max-width:76ch;
+  margin-inline:auto;animation:capPop .55s var(--spring)}
+.lb-cap::before{content:"“";display:block;font-size:2.2rem;line-height:.6;color:var(--amber);
+  font-family:var(--serif);margin-bottom:.4rem;opacity:.9}
+@keyframes capPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
   border:none;cursor:pointer;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;
   font-size:1.3rem;display:grid;place-items:center;transition:background .2s,transform .2s;overflow:hidden}
@@ -369,6 +379,7 @@ a.dev-chip:hover{background:rgba(255,255,255,.32);transform:translateY(-3px) sca
   background:var(--ink);color:var(--bg);padding:.8rem 1.4rem;border-radius:12px;font-weight:700;font-size:.88rem;
   opacity:0;pointer-events:none;transition:all .35s var(--ease);box-shadow:var(--shadow-lg);max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.ok{background:#0d9d76;color:#fff}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
@@ -385,6 +396,35 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
 .contact-info .row b{display:block;font-size:.92rem}
 .contact-info .row span{font-size:.88rem;color:var(--ink-2)}
 .contact-info .ico{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--surface-2)}
+
+/* ---------- IT work video showcase ---------- */
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;perspective:1000px}
+.vid-card{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/10;
+  border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;background:var(--surface-2);
+  transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s}
+.vid-card:hover{transform:translateY(-8px) rotateX(4deg) scale(1.02);box-shadow:var(--shadow-lg)}
+.vid-card video{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .4s,transform .6s var(--ease)}
+.vid-card:hover video{opacity:1;transform:scale(1.06)}
+.vid-card::before{content:"";position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .4s;
+  background:linear-gradient(120deg,rgba(43,75,216,.25),rgba(13,157,118,.2))}
+.vid-card:hover::before{opacity:1}
+.vid-play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
+.vid-play span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;
+  color:#fff;background:rgba(12,15,22,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);
+  transition:transform .35s var(--spring),background .3s}
+.vid-card:hover .vid-play span{transform:scale(1.18);background:linear-gradient(135deg,var(--cobalt),var(--indigo))}
+.vid-tag{position:absolute;top:.8rem;left:.8rem;z-index:2;padding:.35rem .8rem;border-radius:999px;
+  background:rgba(12,15,22,.6);backdrop-filter:blur(6px);color:#fff;font-size:.72rem;font-weight:700;
+  display:flex;align-items:center;gap:.4rem}
+.vid-tag .rec{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pulse 1.6s infinite}
+.vid-cap{position:absolute;inset:auto 0 0 0;z-index:2;padding:2rem 1rem .9rem;color:#fff;font-weight:700;
+  font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.vid-cap small{display:block;font-weight:500;font-size:.76rem;opacity:.85}
+.vid-note{margin-top:1.2rem;font-size:.85rem;color:var(--ink-3)}
+
+@media(max-width:1023px){.vid-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:639px){.vid-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.vid-card:hover{transform:none}}
 
 /* ---------- responsive ---------- */
 @media(max-width:1023px){
@@ -408,6 +448,12 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
   .slider-btn{width:40px;height:40px}
   .dev-card{padding:1.3rem 1.2rem}
 }
+/* ---------- content protection ---------- */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
+@media print{body *{display:none!important}body::after{content:"Printing is disabled";display:block!important;text-align:center;font-size:2rem;padding:4rem}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -475,7 +521,7 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
     <div class="reveal">
       <span class="chip"><span class="dot"></span><span data-i18n="heroChip">महालक्ष्मी · धनकुटाका जनताको सेवामा</span></span>
       <h1 data-i18n-html="heroTitle">धनकुटाको <span class="grad">भविष्य निर्माण</span> गर्दै, एक–एक वडा गरेर।</h1>
-      <p class="tagline" data-i18n="heroTag">नमस्ते! म पर्शु नेपाल — महालक्ष्मी नगरपालिकाका पूर्व मेयर। पारदर्शी शासन, सुधारिएको सडक र खानेपानी, गुणस्तरीय शिक्षा, र हाम्रा युवालाई आफ्नो डाँडापाखामै रोज्ने अवसरका लागि म काम गर्छु।</p>
+      <p class="tagline" data-i18n="heroTag">नमस्ते! म पर्शु नेपाल — महालक्ष्मी नगरपालिकाका मेयर। पारदर्शी शासन, सुधारिएको सडक र खानेपानी, गुणस्तरीय शिक्षा, र हाम्रा युवालाई आफ्नो डाँडापाखामै रोज्ने अवसरका लागि म काम गर्छु।</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#work" data-i18n="ctaWork">मेरो काम हेर्नुहोस्</a>
         <a class="btn btn-ghost" href="#contact" data-i18n="ctaTouch">सम्पर्क गर्नुहोस्</a>
@@ -504,7 +550,7 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
     <div class="sec-head reveal">
       <span class="kicker" data-i18n="spotKicker">झलक</span>
       <h2 data-i18n="spotTitle">हाम्रा कामका मुख्य उपलब्धिहरू</h2>
-      
+      <p data-i18n="spotDesc">स्वतः चल्ने स्लाइडसो — एरो, डट, स्वाइप र किबोर्ड सबै चल्छ।</p>
     </div>
     <div class="slider reveal" id="slider" aria-roledescription="carousel" aria-label="Highlights carousel">
       <button class="slider-btn prev" id="sPrev" aria-label="Previous slide">‹</button>
@@ -582,7 +628,6 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
       <p data-i18n="pmDesc">कुनै पनि फोटोमा क्लिक गर्नुहोस् — फुल-स्क्रिन भ्यूअरमा एरो कि वा स्वाइप गरेर हेर्न सकिन्छ।</p>
     </div>
     <div class="gallery" id="aGallery"></div>
-    
   </div>
 </section>
 
@@ -595,7 +640,19 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
       <p data-i18n="dwDesc">प्रगतिका ९३ क्षणहरू — सडक, खानेपानी, विद्यालय र महोत्सव। भ्यूअर खोलेर स्वाइप गर्दै जानुहोस्।</p>
     </div>
     <div class="gallery" id="bGallery"></div>
-    
+  </div>
+</section>
+
+<!-- ================= IT WORK VIDEOS (सूचना प्रविधि) ================= -->
+<section id="itvideos">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="itKicker">सूचना प्रविधिका काम</span>
+      <h2 data-i18n="itTitle">डिजिटल कामका झलकहरू — भिडियोमा</h2>
+      <p data-i18n="itDesc">होभर गर्नुहोस् — भिडियो आफैँ चल्न थाल्छ। क्लिक गर्दा फुल-स्क्रिनमा आवाजसहित हेर्न सकिन्छ।</p>
+    </div>
+    <div class="vid-grid" id="vidGrid"></div>
+    <p class="vid-note" data-i18n="itNote">📷 भिडियो फाइलहरू (it1.mp4, it2.mp4, it3.mp4) यो HTML फाइलसँगै राख्नुहोस् — .mp4 र .webm दुवै चल्छ।</p>
   </div>
 </section>
 
@@ -627,13 +684,13 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
     <div class="sec-head reveal" style="text-align:center;margin-inline:auto"><span class="kicker" data-i18n="qKicker">जनआवाज</span><h2 data-i18n="qTitle">मान्छेहरू के भन्छन्</h2></div>
     <div class="reveal" id="quotes" aria-live="polite">
       <blockquote class="q-slide on"><div class="quote"><div class="stars" aria-hidden="true">★★★★★</div>
-        <p data-i18n="q1">"[ नयाँ सडक वा खानेपानीले दैनिकी कसरी सजिलो भयो भन्ने वडावासीको अनुभव।]"</p>
+        <p data-i18n="q1">"[नमूना भनाइ — नयाँ सडक वा खानेपानीले दैनिकी कसरी सजिलो भयो भन्ने वडावासीको अनुभव।]"</p>
         <footer><span data-i18n="q1n">[नाम]</span><span data-i18n="q1s">वडा [X], महालक्ष्मी</span></footer></div></blockquote>
       <blockquote class="q-slide"><div class="quote"><div class="stars" aria-hidden="true">★★★★★</div>
-        <p data-i18n="q2">"[ छात्रवृत्ति र विद्यालय सहयोगबारे शिक्षक वा प्रधानाध्यापकको भनाइ।]"</p>
+        <p data-i18n="q2">"[नमूना भनाइ — छात्रवृत्ति र विद्यालय सहयोगबारे शिक्षक वा प्रधानाध्यापकको भनाइ।]"</p>
         <footer><span data-i18n="q2n">[नाम]</span><span data-i18n="q2s">प्रधानाध्यापक, [विद्यालयको नाम]</span></footer></div></blockquote>
       <blockquote class="q-slide"><div class="quote"><div class="stars" aria-hidden="true">★★★★★</div>
-        <p data-i18n="q3">"[कृषि अनुदान र बजार विस्तारबारे कृषक वा उद्यमीको भनाइ।]"</p>
+        <p data-i18n="q3">"[नमूना भनाइ — कृषि अनुदान र बजार विस्तारबारे कृषक वा उद्यमीको भनाइ।]"</p>
         <footer><span data-i18n="q3n">[नाम]</span><span data-i18n="q3s">[पेसा], धनकुटा</span></footer></div></blockquote>
     </div>
     <div class="q-nav">
@@ -662,8 +719,8 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
         <div class="field"><label for="fName" data-i18n="lblName">तपाईंको नाम</label>
           <input id="fName" name="name" type="text" data-i18n-ph="phName" placeholder="जस्तै: सीता शर्मा" required />
           <p class="err" id="eName" data-i18n="errName">कृपया आफ्नो नाम लेख्नुहोस्।</p></div>
-        <div class="field"><label for="fEmail" data-i18n="lblContact"> फोन</label>
-          <input id="fEmail" name="contact" type="text" value=" 985-2050280"  />
+        <div class="field"><label for="fEmail" data-i18n="lblContact">फोन</label>
+          <input id="fEmail" name="contact" type="text" value="985-2050280" />
           <p class="err" id="eEmail" data-i18n="errEmail">कृपया सही १० अंकको फोन नम्बर दिनुहोस्।</p></div>
         <div class="field"><label for="fMsg" data-i18n="lblMsg">सन्देश</label>
           <textarea id="fMsg" name="message" data-i18n-ph="phMsg" placeholder="कसरी सहयोग गर्न सक्छौँ?" required></textarea>
@@ -671,7 +728,7 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
         <button class="btn btn-wa" type="submit" id="submitBtn"><span data-i18n="btnWa">💬 WhatsApp मा पठाउनुहोस्</span></button>
       </form>
       <aside class="contact-info reveal">
-        <div class="row"><div class="ico">🏛️</div><div><b data-i18n="ciOffice">कार्यालय</b><span data-i18n="ciOfficeV">मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</span></div></div>
+        <div class="row"><div class="ico">📍</div><div><b data-i18n="ciOffice">कार्यालय</b><span data-i18n="ciOfficeV">मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</span></div></div>
         <div class="row"><div class="ico">📞</div><div><b data-i18n="ciPhone">फोन</b><span>+977 985-2050280</span></div></div>
         <div class="row"><div class="ico">💬</div><div><b>WhatsApp</b><span>+977 985-2050280</span></div></div>
         <div class="row"><div class="ico">📘</div><div><b>Facebook</b><span><a href="https://www.facebook.com/share/1A3EKb4W7d/" target="_blank" rel="noopener" data-i18n="ciFb1">आधिकारिक पेज</a> · <a href="https://www.facebook.com/share/1CU1bUjCKa/" target="_blank" rel="noopener">Page 2</a></span></div></div>
@@ -732,6 +789,461 @@ form input:focus,form textarea:focus{outline:none;border-color:var(--cobalt);box
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<!-- ============ DELETE CONFIRMATION MODAL ============ -->
+<div id="delConfirm" role="dialog" aria-modal="true" aria-label="Confirm delete">
+  <div class="del-card">
+    <div class="del-ico">🗑️</div>
+    <h3>Do you want to delete?</h3>
+    <p>के तपाईं यो हटाउन चाहनुहुन्छ? / यो क्रिया फिर्ता हुँदैन।</p>
+    <div class="del-actions">
+      <button id="delYes">हो, हटाउनुहोस् / Yes, Delete</button>
+      <button id="delNo">रद्द / Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN LOGIN + SITE MANAGEMENT SYSTEM (CMS) ============ -->
+<style>
+#loginBk{position:fixed;inset:0;z-index:1600;display:none;place-items:center;padding:1rem;
+  background:rgba(8,10,15,.7);backdrop-filter:blur(10px)}
+#loginBk.open{display:grid}
+.login-card{position:relative;width:min(420px,100%);border-radius:24px;padding:2.4rem 2.2rem;color:#fff;overflow:hidden;
+  background:linear-gradient(140deg,#0c1230,#2b4bd8 60%,#4f46e5);box-shadow:0 30px 80px rgba(10,15,50,.6);
+  animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+.login-card::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;top:-50%;right:-20%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%);pointer-events:none}
+.login-card h2{font-size:1.5rem;margin-bottom:.3rem}
+.login-card p.sub{font-size:.85rem;opacity:.85;margin-bottom:1.6rem}
+.login-logo{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin:0 auto 1.2rem;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);font-size:1.6rem}
+.lg-field{margin-bottom:1rem;text-align:left}
+.lg-field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:.35rem;opacity:.9}
+.lg-field input{width:100%;padding:.9rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);color:#fff;font:inherit;min-height:44px}
+.lg-field input::placeholder{color:rgba(255,255,255,.55)}
+.lg-field input:focus{outline:none;border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.lg-err{color:#fca5a5;font-size:.8rem;margin:.2rem 0 .6rem;display:none}
+.lg-close{position:absolute;top:.9rem;right:.9rem;width:40px;height:40px;border-radius:12px;border:none;cursor:pointer;
+  background:rgba(255,255,255,.15);color:#fff;font-size:1rem}
+.lg-close:hover{background:rgba(239,99,81,.7)}
+/* delete confirm modal */
+#delConfirm{position:fixed;inset:0;z-index:1700;display:none;place-items:center;padding:1rem;
+  background:rgba(8,10,15,.72);backdrop-filter:blur(10px)}
+#delConfirm.open{display:grid}
+.del-card{width:min(400px,100%);border-radius:22px;padding:2rem 1.8rem;text-align:center;color:#fff;
+  background:linear-gradient(140deg,#1a1f2e,#3a1420 60%,#4f46e5);box-shadow:0 30px 80px rgba(10,15,50,.6);
+  animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+.del-ico{width:64px;height:64px;margin:0 auto 1rem;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;
+  background:rgba(239,68,68,.22);border:1px solid rgba(239,68,68,.45)}
+.del-card h3{font-size:1.25rem;margin-bottom:.4rem}
+.del-card p{font-size:.88rem;opacity:.85;margin-bottom:1.4rem}
+.del-actions{display:flex;gap:.7rem}
+.del-actions button{flex:1;padding:.85rem 1rem;min-height:44px;border-radius:12px;border:none;cursor:pointer;
+  font-weight:800;font-size:.86rem;transition:transform .2s,filter .2s}
+.del-actions button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.del-actions button:active{transform:scale(.95)}
+#delYes{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}
+#delNo{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)!important}
+#adminBar{position:fixed;bottom:0;left:0;right:0;z-index:1550;display:none;flex-wrap:wrap;gap:.5rem;
+  align-items:center;justify-content:center;padding:.6rem 1rem;
+  background:rgba(10,13,20,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.12);
+  box-shadow:0 -8px 30px rgba(0,0,0,.4)}
+#adminBar.on{display:flex}
+#adminBar button{padding:.6rem 1.1rem;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:.85rem;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .2s,background .2s}
+#adminBar button:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+#adminBar button:active{transform:scale(.94)}
+#adminBar button.active{background:linear-gradient(135deg,#f59e0b,#ef6351);border-color:transparent}
+#adminBar .hint{font-size:.75rem;color:rgba(255,255,255,.7);width:100%;text-align:center;margin-top:.2rem}
+[contenteditable="true"]{outline:2px dashed rgba(43,75,216,.55);outline-offset:3px;border-radius:6px;cursor:text;
+  transition:outline-color .2s,background .2s;max-height:60vh;overflow:auto}
+[contenteditable="true"]:hover{background:rgba(43,75,216,.08)}
+[contenteditable="true"]:focus{outline:3px solid #34d399;background:rgba(52,211,153,.08)}
+.adm-del{position:absolute;top:.5rem;left:.5rem;z-index:3;width:32px;height:32px;border-radius:10px;border:none;
+  cursor:pointer;background:rgba(239,68,68,.9);color:#fff;font-size:.85rem;display:grid;place-items:center;
+  transition:transform .2s}
+.adm-del:hover{transform:scale(1.15)}
+.adm-add{display:grid;place-items:center;aspect-ratio:4/3;border-radius:16px;cursor:pointer;
+  border:2px dashed var(--cobalt);color:var(--cobalt);font-weight:800;font-size:.9rem;background:transparent;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.adm-add:hover{background:rgba(43,75,216,.08);transform:scale(1.02)}
+/* premium caption editor hint */
+.g-item figcaption,.vid-cap{font-family:Inter,"Noto Sans Devanagari",sans-serif}
+@media(max-width:639px){#adminBar button{padding:.5rem .7rem;font-size:.75rem}}
+</style>
+
+<div id="loginBk" role="dialog" aria-modal="true" aria-label="Admin login">
+  <div class="login-card">
+    <button class="lg-close" id="lgClose" aria-label="Close">✕</button>
+    <div class="login-logo" aria-hidden="true">🔐</div>
+    <h2>एडमिन लगइन</h2>
+    <p class="sub">साइट व्यवस्थापनका लागि लगइन गर्नुहोस् · Admin Login</p>
+    <form id="loginForm" novalidate>
+      <div class="lg-field"><label for="lgUser">प्रयोगकर्ता नाम / Username</label>
+        <input id="lgUser" type="text" placeholder="admin" autocomplete="username" /></div>
+      <div class="lg-field"><label for="lgPass">पासवर्ड / Password</label>
+        <input id="lgPass" type="password" placeholder="••••••••" autocomplete="current-password" /></div>
+      <p class="lg-err" id="lgErr">गलत प्रयोगकर्ता नाम वा पासवर्ड / Wrong username or password</p>
+      <button class="btn btn-wa" type="submit" id="lgSubmit" style="width:100%"><span>🔓 लगइन गर्नुहोस्</span></button>
+    </form>
+  </div>
+</div>
+
+<div id="adminBar">
+  <button id="abEdit">✏️ टेक्स्ट सम्पादन</button>
+  <button id="abPhoto">📷 फोटो थप्नुहोस्</button>
+  <button id="abVideo">🎬 भिडियो थप्नुहोस्</button>
+  <button id="abToken">🔑 GitHub Token</button>
+  <button id="abExport">⬇️ ब्याकअप</button>
+  <button id="abImport">⬆️ रिस्टोर</button>
+  <button id="abLogout" style="background:rgba(239,68,68,.35)">🚪 लगआउट</button>
+  <span class="hint">सबै परिवर्तन automatic सेभ हुन्छ · अरू डिभाइसमा पठाउन ⬇️ ब्याकअप डाउनलोड गरेर त्यहाँ ⬆️ रिस्टोर गर्नुहोस्</span>
+</div>
+
+<script>
+/* ================= CMS ENGINE — login, inline editing, media management ================= */
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+/* ---- credentials + GitHub sync (lifetime · सबै device · millions of visitors) ---- */
+var ADMIN_USER="admin",ADMIN_PASS="parshu@6194";
+var CMSKEY="pn-cms",SESSKEY="pn-admin";
+var GH={user:"parshunepalofficial",repo:"parshunepalofficial.github.io",branch:"main",contentPath:"content.json",mediaDir:"media"};
+var TOKEN="";try{TOKEN=localStorage.getItem("pn-ghtoken")||""}catch(e){}
+var REMOTE_SHA=null,saveQ=Promise.resolve();
+function defaults(s){s=s||{};s.ovr=s.ovr||{};s.gDel=s.gDel||[];s.ex=s.ex||[];s.vDel=s.vDel||[];s.vExtra=s.vExtra||[];s.portrait=s.portrait||null;return s}
+var C=defaults();try{C=defaults(JSON.parse(localStorage.getItem(CMSKEY)))}catch(e){}
+function toast2(m,ok){var t=$("#toast");if(!t)return;t.textContent=m;t.classList.toggle("ok",!!ok);t.classList.add("show");
+  clearTimeout(toast2._t);toast2._t=setTimeout(function(){t.classList.remove("show")},2600);}
+window.__pnToast=toast2; /* success toasts from main script too */
+var editMode=false,isAdmin=false;
+
+/* ---- GitHub API: परिवर्तन सिधै repo मा commit हुन्छ → GitHub Pages ले विश्वभर serve गर्छ ---- */
+function ghB64(str){return btoa(unescape(encodeURIComponent(str)))}
+function ghAPI(path,opts){opts=opts||{};
+  opts.headers=Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+TOKEN},opts.headers||{});
+  return fetch("https://api.github.com/repos/"+GH.user+"/"+GH.repo+"/contents/"+path,opts);}
+function ghSha(path){
+  return ghAPI(path+"?ref="+GH.branch,{headers:{"Accept":"application/vnd.github.object+json"}}).then(function(r){
+    if(!r.ok)return null;return r.json().then(function(j){return j.sha||null;});
+  }).catch(function(){return null;});
+}
+function commitFile(path,b64Content,msg){
+  return ghSha(path).then(function(sha){
+    var body={message:msg||"site update",content:b64Content,branch:GH.branch};
+    if(sha)body.sha=sha;
+    return ghAPI(path,{method:"PUT",body:JSON.stringify(body)}).then(function(r){
+      if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});
+      return r.json();
+    });
+  });
+}
+function commitMedia(item,kind){
+  var d=kind==="video"?item.vid:item.data||item.img;
+  if(!d||d.indexOf("data:")!==0)return Promise.resolve();
+  var m=d.match(/^data:([^;]+);base64,(.*)$/);if(!m)return Promise.resolve();
+  var ext=(m[1].split("/")[1]||"bin").replace("jpeg","jpg");
+  var path=GH.mediaDir+"/"+item.uid+"."+ext;
+  return commitFile(path,m[2],"upload "+path).then(function(){
+    if(kind==="video"){item.vid=path;}else{item.img=path;}
+  });
+}
+function ghPush(msg){
+  if(!TOKEN){toast2("⚠️ GitHub Token छैन — 🔑 बटनबाट Token राख्नुहोस् (पहिले लोकल मात्र सेभ)");return Promise.resolve();}
+  toast2("☁️ GitHub मा अपलोड हुँदैछ… (ठूलो भिडियोमा समय लाग्छ)");
+  var jobs=[];
+  C.ex.forEach(function(x){jobs.push(commitMedia(x,"image").catch(function(e){toast2("⚠️ फोटो अपलोड फेल: "+e.message)}))});
+  C.vExtra.forEach(function(v){jobs.push(commitMedia(v,"video").catch(function(e){toast2("⚠️ भिडियो अपलोड फेल: "+e.message)}))});
+  return Promise.all(jobs).then(function(){
+    return commitFile(GH.contentPath,ghB64(JSON.stringify(C)),msg).then(function(j){
+      REMOTE_SHA=j.content.sha;
+      try{localStorage.setItem(CMSKEY,JSON.stringify(C))}catch(e){}
+      toast2("✅ सेभ भयो — अब विश्वभरका भिजिटरले नयाँ देख्छन् 🌍",true);
+    });
+  }).catch(function(e){toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस्");});
+}
+function save(msg){saveQ=saveQ.then(function(){return ghPush(msg)});return saveQ;}
+/* public visitors: content.json लाइभ पढ्छन् — तपाईंको management सबैलाई देखिन्छ */
+function loadRemote(){
+  return fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(s){
+    if(s&&s.ovr){C=defaults(s);try{localStorage.setItem(CMSKEY,JSON.stringify(C))}catch(e){}}
+    return C;
+  }).catch(function(){return C;});
+}
+/* ---- GitHub token setup (admin को browser मा मात्र बस्छ) ---- */
+var tokBk=document.createElement("div");
+tokBk.style.cssText="position:fixed;inset:0;z-index:1700;display:none;place-items:center;padding:1rem;background:rgba(8,10,15,.72);backdrop-filter:blur(10px)";
+tokBk.innerHTML='<div class="del-card" style="text-align:left"><h3 style="margin-bottom:.6rem">🔑 GitHub Token</h3><p style="margin-bottom:1rem">repo मा लेख्न "Contents: Read and write" भएको Personal Access Token (classic) पेस्ट गर्नुहोस्। यो Token तपाईंको browser मा मात्र सेभ हुन्छ।</p><div class="lg-field"><input id="tokInput" type="password" placeholder="ghp_…" style="width:100%;padding:.9rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:inherit"/></div><div class="del-actions"><button id="tokSave" style="background:linear-gradient(135deg,#16a34a,#0d9d76);color:#fff">सेभ</button><button id="tokCancel">रद्द</button></div></div>';
+document.body.appendChild(tokBk);
+
+/* ---- login modal ---- */
+var lbk=$("#loginBk");
+function openLogin(){lbk.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){$("#lgUser").focus()},100);}
+function closeLogin(){lbk.classList.remove("open");document.body.style.overflow="";}
+$("#lgClose").addEventListener("click",closeLogin);
+lbk.addEventListener("click",function(e){if(e.target===lbk)closeLogin();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lbk.classList.contains("open"))closeLogin();});
+$("#loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var u=$("#lgUser").value.trim(),p=$("#lgPass").value;
+  if(u===ADMIN_USER&&p===ADMIN_PASS){
+    $("#lgErr").style.display="none";
+    try{sessionStorage.setItem(SESSKEY,"1")}catch(x){}
+    closeLogin();$("#loginForm").reset();enableAdmin();
+    toast2("✅ लगइन सफल!"+(TOKEN?" अब GitHub मा lifetime sync हुन्छ":" 🔑 बटनबाट GitHub Token राख्नुहोस् (एक पटक मात्र)"),true);
+  }else{
+    $("#lgErr").style.display="block";
+    var card=$(".login-card");card.style.animation="none";void card.offsetWidth;card.style.animation="";
+  }
+});
+/* login button — injected into nav automatically */
+(function(){
+  var acts=$(".nav-actions");if(acts&&!$("#loginBtn")){
+    var b=document.createElement("button");b.className="icon-btn";b.id="loginBtn";
+    b.setAttribute("aria-label","Admin login");b.textContent="🔐";b.title="Admin Login";
+    b.addEventListener("click",function(){isAdmin?null:openLogin();});acts.insertBefore(b,acts.firstChild);
+  }
+})();
+
+/* ---- delete confirmation modal (delete only after login, only after confirm) ---- */
+var delBk=$("#delConfirm"),delCb=null;
+function confirmDelete(cb){
+  if(!isAdmin)return; /* login नगरी कुनै delete हुँदैन */
+  delCb=cb;delBk.classList.add("open");
+}
+$("#delYes").addEventListener("click",function(){
+  delBk.classList.remove("open");
+  if(delCb){delCb();delCb=null;}
+});
+$("#delNo").addEventListener("click",function(){delBk.classList.remove("open");delCb=null;});
+delBk.addEventListener("click",function(e){if(e.target===delBk){delBk.classList.remove("open");delCb=null;}});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&delBk.classList.contains("open")){delBk.classList.remove("open");delCb=null;}});
+
+/* ---- text overrides: saved edits apply over the language dictionary ---- */
+function applyOvr(){
+  var l=document.documentElement.lang||"ne";
+  var o=(C.ovr&&C.ovr[l])||{};
+  $$("[data-i18n]").forEach(function(el){
+    var k=el.dataset.i18n;
+    if(o[k]!=null){if(el.dataset.i18nHtml)el.innerHTML=o[k];else el.textContent=o[k];}
+  });
+  if(C.portrait){var pi=$(".portrait img");if(pi)pi.src=C.portrait;}
+}
+applyOvr();
+new MutationObserver(applyOvr).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+
+/* ---- edit mode: every text directly editable — unlimited characters, paste/copy from keyboard ---- */
+function setTextEdit(on){
+  editMode=on;$("#abEdit").classList.toggle("active",on);
+  $$("[data-i18n]").forEach(function(el){
+    if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;}
+    else{el.removeAttribute("contenteditable");}
+  });
+  $$(".g-item figcaption,.vid-cap").forEach(function(el){
+    if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;}
+    else{el.removeAttribute("contenteditable");}
+  });
+  toast2(on?"✏️ सम्पादन खुल्यो — कुनै पनि टेक्स्टमा क्लिक गरेर लेख्नुहोस् (copy-paste, unlimited characters)":"✏️ टेक्स्ट सम्पादन बन्द",on);
+}
+/* unlimited text: paste is always allowed while editing (keeps formatting as plain text) */
+document.addEventListener("paste",function(e){
+  var el=e.target;
+  if(editMode&&el&&el.isContentEditable){
+    e.preventDefault();
+    var t=(e.clipboardData||window.clipboardData).getData("text/plain");
+    document.execCommand("insertText",false,t);
+  }
+},true);
+var saveT;
+document.addEventListener("input",function(e){
+  if(!editMode)return;
+  var el=e.target;
+  var host=el.closest?el.closest("[data-i18n]"):null;
+  if(host){
+    var l=document.documentElement.lang||"ne";C.ovr[l]=C.ovr[l]||{};
+    C.ovr[l][host.dataset.i18n]=host.dataset.i18nHtml?host.innerHTML:host.textContent;
+    clearTimeout(saveT);saveT=setTimeout(function(){save("✅ अपडेट सफल — टेक्स्ट सेभ भयो")},600);
+    return;
+  }
+  var card=el.tagName==="FIGCAPTION"?el.closest(".g-item,.vid-card"):null;
+  if(card&&card.dataset.uid){
+    var txt=el.textContent;
+    C.ex.forEach(function(x){if(x.uid===card.dataset.uid)x.label=txt;});
+    C.vExtra.forEach(function(x){if(x.uid===card.dataset.uid)x.title=txt;});
+    clearTimeout(saveT);saveT=setTimeout(function(){save("✅ अपडेट सफल — क्याप्सन सेभ भयो")},600);
+  }
+},true);
+
+/* ---- media management: delete (✕, with confirmation) + insert (＋) photos & videos ---- */
+function uidFor(item){var img=item.querySelector("img,video");var s=img&&img.getAttribute("src");return s||"u"+Math.random();}
+function pickFile(cb,accept){
+  var inp=document.createElement("input");inp.type="file";inp.accept=accept||"image/*";
+  inp.onchange=function(){var f=inp.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){cb(r.result,f.name.replace(/\.[^.]+$/,""))};r.readAsDataURL(f);};
+  inp.click();
+}
+function buildItem(src,label,uid){
+  var f=document.createElement("figure");f.className="g-item reveal in";f.tabIndex=0;f.dataset.uid=uid;
+  f.setAttribute("role","button");f.setAttribute("aria-label",label);
+  var im=document.createElement("img");im.src=src;im.alt=label;im.loading="lazy";f.appendChild(im);
+  var z=document.createElement("span");z.className="zoom";z.textContent="⤢";f.appendChild(z);
+  var fc=document.createElement("figcaption");fc.textContent=label;f.appendChild(fc);
+  f.addEventListener("click",function(){
+    var l2=$("#lightbox");if(!l2)return;
+    $("#lbMedia").replaceChildren();var big=document.createElement("img");big.src=src;big.alt=label;
+    $("#lbMedia").appendChild(big);
+    var cap=$("#lbCap");cap.textContent=label;cap.style.animation="none";void cap.offsetWidth;cap.style.animation="";
+    $("#lbCount").textContent="";
+    l2.classList.add("open");document.body.style.overflow="hidden";
+  });
+  return f;
+}
+function addDelBtn(node,list){
+  var d=document.createElement("button");d.className="adm-del";d.textContent="✕";
+  d.setAttribute("aria-label","Delete");
+  d.addEventListener("click",function(ev){
+    ev.stopPropagation();
+    confirmDelete(function(){ /* "Do you want to delete?" → हो थिचेपछि मात्र हट्छ */
+      var uid=node.dataset.uid||uidFor(node);
+      list.push(uid);node.remove();
+      /* uploaded item भए content.json बाट पनि हटाउँछ (sync हुन्छ) */
+      var i=C.ex.map(function(x){return x.uid}).indexOf(uid);if(i>-1)C.ex.splice(i,1);
+      var j=C.vExtra.map(function(x){return x.uid}).indexOf(uid);if(j>-1)C.vExtra.splice(j,1);
+      save("🗑️ हटाइयो — अपडेट सफल, विश्वभर sync भयो");
+    });
+  });
+  node.appendChild(d);
+}
+function appendExtra(ex,gname){
+  var box=gname==="a"?$("#aGallery"):$("#bGallery");if(!box)return;
+  if(document.querySelector('[data-uid="'+ex.uid+'"]'))return; /* duplicate guard */
+  var node=buildItem(ex.img,ex.label,ex.uid);
+  var add=box.querySelector(".adm-add");
+  if(add)box.insertBefore(node,add);else box.appendChild(node);
+  if(isAdmin){addDelBtn(node,C.gDel);if(editMode)node.querySelector("figcaption").setAttribute("contenteditable","true");}
+}
+function appendVideo(v){
+  var vg=$("#vidGrid");if(!vg)return;
+  if(document.querySelector('[data-uid="'+v.uid+'"]'))return; /* duplicate guard */
+  var card=document.createElement("figure");card.className="vid-card reveal in";card.dataset.uid=v.uid;
+  var vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;
+  vid.src=v.vid;vid.preload="metadata";card.appendChild(vid);
+  var tag=document.createElement("span");tag.className="vid-tag";tag.innerHTML='<span class="rec"></span>🎬 भिडियो';card.appendChild(tag);
+  var play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";card.appendChild(play);
+  var cap=document.createElement("figcaption");cap.className="vid-cap";cap.innerHTML=v.title+"<small>"+(v.sub||"")+"</small>";card.appendChild(cap);
+  card.addEventListener("mouseenter",function(){vid.play().catch(function(){})});
+  card.addEventListener("mouseleave",function(){vid.pause();vid.currentTime=0});
+  card.addEventListener("click",function(){vid.muted=false;vid.controls=true;vid.requestFullscreen&&vid.requestFullscreen();vid.play().catch(function(){})});
+  var add=vg.querySelector(".adm-add");
+  if(add)vg.insertBefore(card,add);else vg.appendChild(card);
+  if(isAdmin){addDelBtn(card,C.vDel);if(editMode)cap.setAttribute("contenteditable","true");}
+}
+function decorateAdmin(){
+  if(!isAdmin)return;
+  $$(".g-item,.vid-card").forEach(function(it){if(!it.querySelector(".adm-del"))addDelBtn(it,it.classList.contains("vid-card")?C.vDel:C.gDel);});
+  ["#aGallery","#bGallery"].forEach(function(sel,gi){
+    var g=$(sel);if(!g||g.querySelector(".adm-add"))return;
+    var add=document.createElement("button");add.className="adm-add";add.textContent="＋ फोटो थप्नुहोस्";
+    add.addEventListener("click",function(){pickFile(function(dataURL,name){
+      var uid="x"+Date.now();
+      var ex={uid:uid,g:gi===0?"a":"b",img:dataURL,label:name||"नयाँ फोटो"};
+      C.ex.push(ex);appendExtra(ex,ex.g);save("✅ फोटो सफलतापूर्वक थपियो — automatic सेभ भयो");
+    });});
+    g.appendChild(add);
+  });
+  var vg=$("#vidGrid");
+  if(vg&&!vg.querySelector(".adm-add")){
+    var addv=document.createElement("button");addv.className="adm-add";addv.textContent="＋ भिडियो थप्नुहोस्";
+    addv.addEventListener("click",function(){pickFile(function(dataURL,name){
+      var v={uid:"v"+Date.now(),vid:dataURL,title:name||"नयाँ भिडियो",sub:"सूचना प्रविधि"};
+      C.vExtra.push(v);appendVideo(v);save("✅ भिडियो सफलतापूर्वक थपियो — automatic सेभ भयो");
+    });},"video/*");
+    vg.appendChild(addv);
+  }
+  var pi=$(".portrait");
+  if(pi&&!pi.dataset.adm){
+    pi.dataset.adm="1";pi.style.cursor="pointer";pi.title="क्लिक गरेर फोटो बदल्नुहोस्";
+    pi.addEventListener("click",function(){pickFile(function(dataURL){
+      C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;save("✅ पोर्ट्रेट सफलतापूर्वक बदलियो — सेभ भयो");
+    });});
+  }
+}
+/* on load: remote content.json तान्छ (लगइन नगरेका भिजिटरलाई पनि), अनि galleries बनाउँछ */
+function applyStored(){
+  $$(".g-item").forEach(function(it){if(C.gDel.indexOf(uidFor(it))>-1)it.remove();});
+  $$(".vid-card").forEach(function(it){if(C.vDel.indexOf(uidFor(it))>-1)it.remove();});
+  C.ex.forEach(function(ex){if(C.gDel.indexOf(ex.uid)===-1)appendExtra(ex,ex.g);});
+  C.vExtra.forEach(function(v){if(C.vDel.indexOf(v.uid)===-1)appendVideo(v);});
+  if(isAdmin)decorateAdmin();
+}
+loadRemote().then(function(){applyStored();});
+setTimeout(applyStored,400);
+addEventListener("load",applyStored);
+
+/* ---- admin bar actions ---- */
+$("#abEdit").addEventListener("click",function(){setTextEdit(!editMode);});
+$("#abPhoto").addEventListener("click",function(){
+  pickFile(function(dataURL,name){
+    var ex={uid:"x"+Date.now(),g:"b",img:dataURL,label:name||"नयाँ फोटो"};
+    C.ex.push(ex);appendExtra(ex,"b");save("✅ फोटो सफलतापूर्वक थपियो — automatic सेभ भयो");
+  });});
+$("#abVideo").addEventListener("click",function(){
+  pickFile(function(dataURL,name){
+    var v={uid:"v"+Date.now(),vid:dataURL,title:name||"नयाँ भिडियो",sub:"सूचना प्रविधि"};
+    C.vExtra.push(v);appendVideo(v);save("✅ भिडियो सफलतापूर्वक थपियो — automatic सेभ भयो");
+  });},"video/*");
+$("#abExport").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify(C,null,1)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="parshu-site-backup-"+new Date().toISOString().slice(0,10)+".json";
+  a.click();toast2("⬇️ ब्याकअप सफलतापूर्वक डाउनलोड भयो",true);
+});
+$("#abImport").addEventListener("click",function(){
+  var inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";
+  inp.onchange=function(){var f=inp.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){
+      try{C=defaults(JSON.parse(r.result));localStorage.setItem(CMSKEY,JSON.stringify(C));
+        toast2("✅ रिस्टोर सफल — GitHub मा पनि push हुँदैछ, reload …",true);
+        save("restore backup").then(function(){setTimeout(function(){location.reload()},900)});
+        setTimeout(function(){location.reload()},4000); /* token नभए पनि reload गर्छ */}
+      catch(e){toast2("⚠️ फाइल मिलेन — सही ब्याकअप छान्नुहोस्");}
+    };r.readAsText(f);};
+  inp.click();
+});
+$("#abLogout").addEventListener("click",function(){
+  try{sessionStorage.removeItem(SESSKEY)}catch(e){}
+  if(editMode)setTextEdit(false);
+  isAdmin=false;$("#adminBar").classList.remove("on");
+  $$(".adm-del,.adm-add").forEach(function(x){x.remove()});
+  var pi=$(".portrait");if(pi){pi.style.cursor="";pi.removeAttribute("title");}
+  var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔐";
+  toast2("🚪 लगआउट भयो");
+});
+/* ---- token handlers ---- */
+$("#abToken").addEventListener("click",function(){tokBk.style.display="grid";$("#tokInput").value=TOKEN;});
+$("#tokCancel").addEventListener("click",function(){tokBk.style.display="none";});
+tokBk.addEventListener("click",function(e){if(e.target===tokBk)tokBk.style.display="none";});
+$("#tokSave").addEventListener("click",function(){
+  TOKEN=$("#tokInput").value.trim();
+  try{localStorage.setItem("pn-ghtoken",TOKEN)}catch(e){}
+  tokBk.style.display="none";
+  toast2(TOKEN?"✅ Token सेभ भयो — अब हरेक परिवर्तन GitHub मा commit हुन्छ":"Token हटाइयो",!!TOKEN);
+});
+function enableAdmin(){
+  isAdmin=true;$("#adminBar").classList.add("on");
+  var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔓";
+  decorateAdmin();setTextEdit(true);
+}
+try{if(sessionStorage.getItem(SESSKEY)==="1")enableAdmin();}catch(e){}
+setTimeout(applyOvr,50);
+})();
+</script>
+
+<script>(function(){var s=document.createElement("div");s.style.cssText="position:fixed;inset:0;z-index:99999;display:none;place-items:center;background:rgba(8,10,15,.97);color:#fff;text-align:center;font-family:sans-serif;padding:2rem";s.innerHTML='<div style="font-size:3rem">🔒</div><h2>सुरक्षित सामग्री / Protected Content</h2>';document.body.appendChild(s);var t;function f(m){s.style.display="grid";clearTimeout(t);t=setTimeout(function(){if(!d())s.style.display="none"},m)}function d(){return window.outerWidth-window.innerWidth>160||window.outerHeight-window.innerHeight>160}function editing(x){return x&&(x.tagName==="INPUT"||x.tagName==="TEXTAREA"||x.isContentEditable)}document.addEventListener("contextmenu",function(e){if(editing(e.target))return;e.preventDefault();f(1200)});["copy","cut"].forEach(function(v){document.addEventListener(v,function(e){if(editing(e.target))return;e.preventDefault();f(1200)})});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase();if(editing(e.target)&&["u","s","p"].indexOf(k)===-1)return;if(k==="f12"||(e.ctrlKey||e.metaKey)&&["u","s","p"].indexOf(k)>-1||(e.ctrlKey||e.metaKey)&&e.shiftKey&&["i","j","c","k"].indexOf(k)>-1){e.preventDefault();f(1500)}if((e.ctrlKey||e.metaKey)&&["a","c","x"].indexOf(k)>-1&&!editing(e.target)){e.preventDefault();f(1000)}});if(window.top===window.self){setInterval(function(){if(d())s.style.display="grid"},900);}
+["log","warn","error","info"].forEach(function(m){try{console[m]=function(){}}catch(e){}});setInterval(function(){try{console.clear()}catch(e){}},2000)})();</script>
+
 <script>
 (function(){
 "use strict";
@@ -742,7 +1254,7 @@ $("#year").textContent=new Date().getFullYear();
    IMAGE SETS — wired by exact name; .jpg tried first, then .jpeg
    (covers b58–b68, b74, b75, b90, b91 which are .jpeg)
 ================================================================ */
-function imgCandidates(base){return [base+".jpg",base+".jpeg",base+".jfif"];}
+function imgCandidates(base){return [base+".jpg",base+".jpeg",base+".jfif",base+".png"];}
 const A_IMGS = Array.from({length:19},(_,i)=>({base:"a"+(i+1),label:"व्यक्तिगत क्षण "+(i+1)+" / 19"}));
 const B_IMGS = Array.from({length:93},(_,i)=>({base:"b"+(i+1),label:"नगरका विकासका काम · फोटो "+(i+1)+" / 93"}));
 const SPOT = B_IMGS.slice(0,8); /* auto spotlight: first 8 work photos */
@@ -797,20 +1309,20 @@ ne:{pre:"लोड हुँदैछ",brandSub:"महालक्ष्मी 
  pmKicker:"व्यक्तिगत क्षण",pmTitle:"जमिनमा, जनतासँग",pmDesc:"कुनै पनि फोटोमा क्लिक गर्नुहोस् — फुल-स्क्रिन भ्यूअरमा एरो कि वा स्वाइप गरेर हेर्न सकिन्छ।",
  pmNote:"📷 a1.jpg … a19.jpg यो HTML फाइलसँगै राख्नुहोस् — .jpg र .jpeg दुवै चल्छ, हरेक स्लट आफैँ भरिन्छ।",
  dwKicker:"नगरमा गरिएका काम",dwTitle:"हाम्रो नगरपालिकाको विकासका कामहरू",dwDesc:"प्रगतिका ९३ क्षणहरू — सडक, खानेपानी, विद्यालय र महोत्सव। भ्यूअर खोलेर स्वाइप गर्दै जानुहोस्।",
- dwNote:"📷 ",
+ dwNote:"📷 b1.jpg … b93.jpg यो HTML फाइलसँगै राख्नुहोस् — .jpg र .jpeg दुवै फर्म्याट स्वतः चिनिन्छ, कुनै पनि फोटो छुट्दैन।",
  svcKicker:"जोडिने बाटाहरू",svcTitle:"हामी कसरी सँगै काम गर्न सक्छौँ",svcDesc:"नागरिक, लगानीकर्ता, पत्रकार वा विकास साझेदार — तपाईंका लागि स्पष्ट ढोका छ।",
  s1t:"नागरिक सेवा र गुनासो",s1a:"वडास्तरमा समस्या दर्ता",s1b:"शासन सम्बन्धी जिज्ञासा",s1c:"[X] कार्यदिनभित्र जवाफ",s1btn:"समस्या पठाउनुहोस्",
  s2t:"लगानी र साझेदारी",s2a:"पर्यटन र कृषि-व्यापार अवसर",s2b:"PPP आयोजना प्रस्ताव",s2c:"विकास साझेदार समन्वय",s2btn:"आयोजना प्रस्ताव गर्नुहोस्",
  s3t:"मिडिया र भाषण",s3a:"पत्रकारिता सम्बन्धी",s3b:"अन्तर्वार्ता र पोडकास्ट",s3c:"कार्यक्रम निमन्त्रणा",s3btn:"अनुरोध पठाउनुहोस्",
  qKicker:"जनआवाज",qTitle:"मान्छेहरू के भन्छन्",
- q1:'" नयाँ सडक वा खानेपानीले दैनिकी कसरी सजिलो भयो भन्ने वडावासीको अनुभव।"',q1n:"",q1s:"वडा , महालक्ष्मी",
- q2:'" छात्रवृत्ति र विद्यालय सहयोगबारे शिक्षक वा प्रधानाध्यापकको भनाइ।"',q2n:"",q2s:"प्रधानाध्यापक, ",
- q3:'" कृषि अनुदान र बजार विस्तारबारे कृषक वा उद्यमीको भनाइ।"',q3n:"",q3s:" धनकुटा",
+ q1:'"[नमूना भनाइ — नयाँ सडक वा खानेपानीले दैनिकी कसरी सजिलो भयो भन्ने वडावासीको अनुभव।]"',q1n:"[नाम]",q1s:"वडा [X], महालक्ष्मी",
+ q2:'"[नमूना भनाइ — छात्रवृत्ति र विद्यालय सहयोगबारे शिक्षक वा प्रधानाध्यापकको भनाइ।]"',q2n:"[नाम]",q2s:"प्रधानाध्यापक, [विद्यालयको नाम]",
+ q3:'"[नमूना भनाइ — कृषि अनुदान र बजार विस्तारबारे कृषक वा उद्यमीको भनाइ।]"',q3n:"[नाम]",q3s:"[पेसा], धनकुटा",
  ctaTitle:"आउनुहोस्, महालक्ष्मी सँगै बनाऔँ।",ctaDesc:"कुनै विचार, समस्या वा निमन्त्रणा छ? हरेक सन्देश हामी पढ्छौँ। पठाउनुहोस् — कुरा गरौँ।",ctaCall:"फोन गर्नुहोस्",
  lblName:"तपाईंको नाम",phName:"जस्तै: सीता शर्मा",lblContact:"इमेल वा फोन",lblMsg:"सन्देश",phMsg:"कसरी सहयोग गर्न सक्छौँ?",
  btnWa:"💬 WhatsApp मा पठाउनुहोस्",
  errName:"कृपया आफ्नो नाम लेख्नुहोस्।",errEmail:"कृपया सही इमेल वा १० अंकको फोन नम्बर दिनुहोस्।",errMsg:"कृपया छोटो सन्देश लेख्नुहोस्।",
- ciOffice:"पूर्व कार्यालय",ciOfficeV:"मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",ciPhone:"फोन",ciFb1:"आधिकारिक पेज",
+ ciOffice:"कार्यालय",ciOfficeV:"मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",ciPhone:"फोन",ciFb1:"आधिकारिक पेज",
  ciEdu:"शिक्षा",ciEduV:"धनकुटा बहुमुखी क्याम्पस · श्री जनता माध्यमिक विद्यालय, जितपुर",
  footSub:"पूर्व मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",
  devTag:"प्रोफेसनल आईटी कम्पनी",devNote:"© पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटामा गर्वका साथ निर्मित 🇳🇵",
@@ -875,7 +1387,7 @@ hi:{pre:"लोड हो रहा है",brandSub:"महालक्ष्�
  tl1t:"प्रारंभिक वर्ष · जितपुर, धनकुटा",tl1h:"श्री जनता उच्च माध्यमिक विद्यालय",tl1d:"सबकी शुरुआत यहीं से — परिश्रम और समुदाय का महत्व सीखते हुए।",
  tl2t:"छात्र राजनीति",tl2h:"धनकुटा बहुमुखी कैंपस",tl2d:"उच्च अध्ययन और छात्र अधिकारों के लिए संगठित होने का पहला अनुभव।",
  tl3t:"2011 से",tl3h:"लोक सेवा का जीवन",tl3d:"धनकुटा भर वर्षों का जन-स्तर का काम — सुनना, मिलाना, विश्वास बनाना।",
- tl4t:"आज",tl4h:"पूर्व मेयर, महालक्ष्मी नगरपालिका",tl4d:"महालक्ष्मी को कोशी प्रदेश का आदर्श नगरपालिका बनाने का नेतृत्व।",
+ tl4t:"आज",tl4h:"मेयर, महालक्ष्मी नगरपालिका",tl4d:"महालक्ष्मी को कोशी प्रदेश का आदर्श नगरपालिका बनाने का नेतृत्व।",
  pmKicker:"व्यक्तिगत क्षण",pmTitle:"ज़मीन पर, जनता के साथ",pmDesc:"किसी भी फोटो पर क्लिक करें — फुल-स्क्रीन व्यूअर में तीर या स्वाइप करें।",
  pmNote:"📷 a1.jpg … a19.jpg इस HTML फ़ाइल के साथ रखें — .jpg और .jpeg दोनों चलते हैं, हर स्लॉट अपने आप भरता है।",
  dwKicker:"नगर में हुए काम",dwTitle:"हमारी नगरपालिका के विकास कार्य",dwDesc:"प्रगति के ९३ क्षण — सड़क, पानी, विद्यालय और उत्सव। व्यूअर खोलें और स्वाइप करते जाएँ।",
@@ -885,14 +1397,14 @@ hi:{pre:"लोड हो रहा है",brandSub:"महालक्ष्�
  s2t:"निवेश और साझेदारी",s2a:"पर्यटन और कृषि-व्यापार अवसर",s2b:"PPP परियोजना प्रस्ताव",s2c:"विकास भागीदार समन्वय",s2btn:"परियोजना प्रस्तावित करें",
  s3t:"मीडिया और भाषण",s3a:"प्रेस पूछताछ",s3b:"साक्षात्कार और पॉडकास्ट",s3c:"कार्यक्रम निमंत्रण",s3btn:"अनुरोध भेजें",
  qKicker:"जन-आवाज़",qTitle:"लोग क्या कहते हैं",
- q1:'" नई सड़क या पानी योजना से दैनिक जीवन कैसे आसान हुआ।"',q1n:"",q1s:"वड़ा , महालक्ष्मी",
- q2:'" छात्रवृत्ति और विद्यालय सहायता पर शिक्षक की राय।"',q2n:"",q2s:"प्रधानाचार्य, ",
- q3:'" कृषि सब्सिडी और बाज़ार संपर्क पर किसान की राय।"',q3n:"",q3s:" धनकुटा",
+ q1:'"[नमूना — नई सड़क या पानी योजना से दैनिक जीवन कैसे आसान हुआ।]"',q1n:"[नाम]",q1s:"वड़ा [X], महालक्ष्मी",
+ q2:'"[नमूना — छात्रवृत्ति और विद्यालय सहायता पर शिक्षक की राय।]"',q2n:"[नाम]",q2s:"प्रधानाचार्य, [विद्यालय]",
+ q3:'"[नमूना — कृषि सब्सिडी और बाज़ार संपर्क पर किसान की राय।]"',q3n:"[नाम]",q3s:"[पेशा], धनकुटा",
  ctaTitle:"आइए, महालक्ष्मी साथ बनाएँ।",ctaDesc:"कोई विचार, समस्या या निमंत्रण है? हर संदेश हम पढ़ते हैं। भेजिए — बात करें।",ctaCall:"कॉल करें",
  lblName:"आपका नाम",phName:"जैसे: सीता शर्मा",lblContact:"ईमेल या फ़ोन",lblMsg:"संदेश",phMsg:"हम कैसे मदद कर सकते हैं?",
  btnWa:"💬 WhatsApp पर भेजें",
  errName:"कृपया अपना नाम लिखें।",errEmail:"कृपया सही ईमेल या 10 अंकों का फ़ोन नंबर दें।",errMsg:"कृपया छोटा संदेश लिखें।",
- ciOffice:"पूर्व कार्यालय",ciOfficeV:"मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",ciPhone:"फ़ोन",ciFb1:"आधिकारिक पेज",
+ ciOffice:"कार्यालय",ciOfficeV:"मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",ciPhone:"फ़ोन",ciFb1:"आधिकारिक पेज",
  ciEdu:"शिक्षा",ciEduV:"धनकुटा बहुमुखी कैंपस · श्री जनता उच्च माध्यमिक विद्यालय, जितपुर",
  footSub:"मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",
  devTag:"प्रोफेशनल आईटी कंपनी",devNote:"© पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटा में गर्व के साथ निर्मित 🇳🇵",
@@ -922,13 +1434,13 @@ zh:{pre:"加载中",brandSub:"玛哈拉克希米市 · 丹库塔",
  dwKicker:"市内完成的工作",dwTitle:"我们市的发展工作",dwDesc:"93个进步时刻 — 道路、饮水、学校与庆典。打开查看器继续滑动。",
  dwNote:"📷 请将 b1.jpg … b93.jpg 放在此 HTML 文件旁 — .jpg 和 .jpeg 均自动识别,不会遗漏任何照片。",
  svcKicker:"合作方式",svcTitle:"我们如何合作",svcDesc:"居民、投资者、记者或发展伙伴 — 都有清晰的入口。",
- s1t:"市民服务与投诉",s1a:"Ward 级问题登记",s1b:"治理咨询",s1c:"个工作日内回复",s1btn:"提交问题",
+ s1t:"市民服务与投诉",s1a:"Ward 级问题登记",s1b:"治理咨询",s1c:"[X] 个工作日内回复",s1btn:"提交问题",
  s2t:"投资与伙伴关系",s2a:"旅游与农业商机",s2b:"PPP 项目提案",s2c:"发展伙伴协调",s2btn:"提交项目提案",
  s3t:"媒体与演讲",s3a:"媒体垂询",s3b:"访谈与播客",s3c:"活动邀请",s3btn:"发送请求",
  qKicker:"民声",qTitle:"大家怎么说",
- q1:'" 居民谈新路或饮水工程如何改变日常生活。"',q1n:"[姓名]",q1s:"玛哈拉克希米",
- q2:'" 教师谈奖学金与学校支持项目。"',q2n:"[姓名]",q2s:"[学校名称]",
- q3:'"农民谈补贴与市场对接。"',q3n:"[姓名]",q3s:"丹库塔",
+ q1:'"[示例 — 居民谈新路或饮水工程如何改变日常生活。]"',q1n:"[姓名]",q1s:"Ward [X],玛哈拉克希米",
+ q2:'"[示例 — 教师谈奖学金与学校支持项目。]"',q2n:"[姓名]",q2s:"校长,[学校名称]",
+ q3:'"[示例 — 农民谈补贴与市场对接。]"',q3n:"[姓名]",q3s:"[职业],丹库塔",
  ctaTitle:"让我们一起建设玛哈拉克希米。",ctaDesc:"有想法、问题或邀请?我们阅读每一条信息。发送吧 — 我们聊聊。",ctaCall:"致电",
  lblName:"您的姓名",phName:"例如:西塔·夏尔马",lblContact:"邮箱或电话",lblMsg:"留言",phMsg:"我们能如何帮助?",
  btnWa:"💬 通过 WhatsApp 发送",
@@ -967,9 +1479,9 @@ ja:{pre:"読み込み中",brandSub:"マハラクシュミ市 · ダンクタ",
  s2t:"投資とパートナーシップ",s2a:"観光と農業ビジネスの機会",s2b:"PPP案件の提案",s2c:"開発パートナー調整",s2btn:"案件を提案する",
  s3t:"メディア・講演",s3a:"報道関連",s3b:"インタビューとポッドキャスト",s3c:"イベントのご招待",s3btn:"リクエストを送る",
  qKicker:"市民の声",qTitle:"みんなの声",
- q1:'" 新しい道路や水事業で日常がどう変わったか。"',q1n:"[お名前]",q1s:"マハラクシュミ",
- q2:'" 奨学金と学校支援について教師より。"',q2n:"[お名前]",q2s:"[学校名]",
- q3:'"補助金と市場連携について農家より。"',q3n:"[お名前]",q3s:"ダンクタ",
+ q1:'"[サンプル — 新しい道路や水事業で日常がどう変わったか。]"',q1n:"[お名前]",q1s:"ワード [X],マハラクシュミ",
+ q2:'"[サンプル — 奨学金と学校支援について教師より。]"',q2n:"[お名前]",q2s:"校長,[学校名]",
+ q3:'"[サンプル — 補助金と市場連携について農家より。]"',q3n:"[お名前]",q3s:"[職業],ダンクタ",
  ctaTitle:"一緒にマハラクシュミを築きましょう。",ctaDesc:"アイデア、問題、ご招待など、すべてのメッセージを読みます。どうぞお送りください。",ctaCall:"電話する",
  lblName:"お名前",phName:"例:シタ・シャルマ",lblContact:"メールまたは電話",lblMsg:"メッセージ",phMsg:"どのようにお手伝いしましょうか?",
  btnWa:"💬 WhatsAppで送る",
@@ -1054,7 +1566,7 @@ A_IMGS.concat(B_IMGS).forEach(it=>{
 function finishPre(){if(preDone)return;preDone=true;
   prePct.textContent="100%";preBar.style.strokeDashoffset=0;
   setTimeout(()=>pre.classList.add("done"),350);}
-setTimeout(finishPre,7000); /* safety net */
+setTimeout(finishPre,2500); /* safety net */
 addEventListener("load",finishPre);
 
 /* ============ AUTO SPOTLIGHT SLIDER ============ */
@@ -1111,6 +1623,49 @@ function buildGallery(list,boxId,arr){
 buildGallery(A_IMGS.slice(1),"#aGallery",A_NODES); /* a1 = hero portrait */
 buildGallery(B_IMGS,"#bGallery",B_NODES);
 
+/* ============ IT WORK VIDEO SHOWCASE ============ */
+const VIDS=[
+ {base:"it1",tag:"🖥️ डिजिटल सेवा",title:"नगर डिजिटल सेवा प्रणाली",sub:"सूचना प्रविधिको प्रयोग — अनलाइन सेवा"},
+ {base:"it2",tag:"📱 मोबाइल एप",title:"नागरिक एप र वेब प्रणाली",sub:"CODEPLAY IT SOLUTION"},
+ {base:"it3",tag:"💻 प्राविधिक तालिम",title:"आईटी तालिम र कार्यक्रम",sub:"युवाहरूका लागि डिजिटल सीप"}
+];
+function makeVideoCard(v){
+  const card=document.createElement("figure");card.className="vid-card reveal";
+  card.setAttribute("role","button");card.tabIndex=0;card.setAttribute("aria-label",v.title);
+  const vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;
+  vid.preload="metadata";vid.setAttribute("aria-hidden","true");
+  let vi=0;const vs=[v.base+".mp4",v.base+".webm"];
+  vid.onerror=()=>{vi++;if(vi<vs.length)vid.src=vs[vi];
+    else{vid.replaceWith(makeMissing("भिडियो फेला परेन — <b>"+v.base+".mp4</b> राख्नुहोस्"));}};
+  vid.src=vs[0];card.appendChild(vid);
+  const tag=document.createElement("span");tag.className="vid-tag";
+  tag.innerHTML='<span class="rec"></span>'+v.tag;card.appendChild(tag);
+  const play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";
+  card.appendChild(play);
+  const cap=document.createElement("figcaption");cap.className="vid-cap";
+  cap.innerHTML=v.title+"<small>"+v.sub+"</small>";card.appendChild(cap);
+  /* hover = auto play, leave = pause & reset (premium micro-interaction) */
+  card.addEventListener("mouseenter",()=>{vid.play().catch(()=>{});});
+  card.addEventListener("mouseleave",()=>{vid.pause();vid.currentTime=0;});
+  /* click / keyboard = fullscreen with sound */
+  const open=()=>{
+    const lb=$("#lightbox");$("#lbMedia").replaceChildren();
+    const big=document.createElement("video");big.src=vid.src;big.controls=true;
+    big.autoplay=true;big.style.cssText="width:100%;max-height:76vh;border-radius:16px";
+    $("#lbMedia").appendChild(big);
+    $("#lbCap").textContent=v.title+" — "+v.sub;
+    $("#lbCount").textContent=v.tag;
+    lb.classList.add("open");document.body.style.overflow="hidden";
+    big.play().catch(()=>{});
+  };
+  card.addEventListener("click",open);
+  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+  return card;
+}
+const vg=$("#vidGrid");
+VIDS.forEach(v=>vg.appendChild(makeVideoCard(v)));
+/* reveal observer ले पछि आफैँ यी cards लिन्छ */
+
 /* ============ LIGHTBOX ============ */
 let lbList=null,lbIdx=0;
 function openLightbox(arr,i){lbList=arr;lbIdx=i;renderLb();
@@ -1121,11 +1676,14 @@ function renderLb(){
   /* rebuild with both extension candidates */
   const base=lbList===B_NODES?("b"+(lbIdx+1)):("a"+(lbIdx+2));
   media.appendChild(makeImg(base,fig.getAttribute("aria-label"),false));
-  $("#lbCap").textContent=fig.querySelector("figcaption").textContent;
+  const cap=$("#lbCap");
+  cap.textContent=fig.querySelector("figcaption").textContent;
+  cap.style.animation="none";void cap.offsetWidth;cap.style.animation=""; /* animated caption, every slide */
   $("#lbCount").textContent=(lbIdx+1)+" / "+lbList.length;
 }
 function lbGo(d){if(!lbList)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;renderLb();}
-function closeLb(){$("#lightbox").classList.remove("open");document.body.style.overflow="";lbList=null;}
+function closeLb(){$("#lightbox").classList.remove("open");document.body.style.overflow="";lbList=null;
+  $$("#lbMedia video").forEach(v=>v.pause());}
 $("#lbPrev").addEventListener("click",()=>lbGo(-1));
 $("#lbNext").addEventListener("click",()=>lbGo(1));
 $("#lbClose").addEventListener("click",closeLb);
@@ -1238,6 +1796,5 @@ $("#contactForm").addEventListener("submit",e=>{
 });
 })();
 </script>
-<script>(function(){var s=document.createElement("div");s.style.cssText="position:fixed;inset:0;z-index:99999;display:none;place-items:center;background:rgba(8,10,15,.97);color:#fff;text-align:center;font-family:sans-serif;padding:2rem";s.innerHTML='<div style="font-size:3rem">🔒</div><h2>सुरक्षित सामग्री / Protected Content</h2>';document.body.appendChild(s);var t;function f(m){s.style.display="grid";clearTimeout(t);t=setTimeout(function(){if(!d())s.style.display="none"},m)}function d(){return window.outerWidth-window.innerWidth>160||window.outerHeight-window.innerHeight>160}document.addEventListener("contextmenu",function(e){e.preventDefault();f(1200)});["copy","cut"].forEach(function(v){document.addEventListener(v,function(e){var x=e.target;if(x&&(x.tagName==="INPUT"||x.tagName==="TEXTAREA"))return;e.preventDefault();f(1200)})});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("keydown",function(e){var k=(e.key||"").toLowerCase(),i=e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA");if(k==="f12"||(e.ctrlKey||e.metaKey)&&["u","s","p"].indexOf(k)>-1||(e.ctrlKey||e.metaKey)&&e.shiftKey&&["i","j","c","k"].indexOf(k)>-1){e.preventDefault();f(1500)}if((e.ctrlKey||e.metaKey)&&!i&&["a","c","x"].indexOf(k)>-1){e.preventDefault();f(1000)}});setInterval(function(){if(d())s.style.display="grid"},900);["log","warn","error","info"].forEach(function(m){try{console[m]=function(){}}catch(e){}});setInterval(function(){try{console.clear()}catch(e){}},2000);try{if(window.top!==window.self)document.body.style.display="none"}catch(e){document.body.style.display="none"}})();</script>
 </body>
 </html>
