@@ -894,7 +894,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:auto}
   <button id="abExport">⬇️ ब्याकअप</button>
   <button id="abImport">⬆️ रिस्टोर</button>
   <button id="abLogout" style="background:rgba(239,68,68,.35)">🚪 लगआउट</button>
-  <span class="hint">सबै परिवर्तन automatic GitHub sync हुन्छ — लगआउटपछि पनि विश्वभरका भिजिटरले तुरुन्तै नयाँ देख्छन् 🌍</span>
+  <span class="hint">लाइभ सिंक सक्रिय 🌍 — Token राखेर सेभ गरेपछि ~१–२ मिनेटभित्र (GitHub Pages deploy भएनं) सबै device मा page refresh नगरी आफैँ देखिन्छ</span>
 </div>
 
 <script>
@@ -961,8 +961,10 @@ function commitMedia(item,kind){
     if(kind==="video"){item.vid=path;}else{item.img=path;}
   });
 }
+var pendingSync=false; /* local edits GitHub पुगेसम्म remote ले overwrite गर्दैन */
 function ghPush(msg){
   if(!TOKEN){toast2("⚠️ GitHub Token छैन — 🔑 बटनबाट Token राख्नुहोस् (पहिले लोकल मात्र सेभ)");return Promise.resolve();}
+  pendingSync=true;
   toast2("☁️ GitHub मा अपलोड हुँदैछ… (ठूलो भिडियोमा समय लाग्छ)");
   var jobs=[];
   C.ex.forEach(function(x){jobs.push(commitMedia(x,"image").catch(function(e){toast2("⚠️ फोटो अपलोड फेल: "+e.message)}))});
@@ -973,17 +975,62 @@ function ghPush(msg){
     return commitFile(GH.contentPath,ghB64(JSON.stringify(C)),msg).then(function(j){
       REMOTE_SHA=j.content.sha;
       try{localStorage.setItem(CMSKEY,JSON.stringify(C))}catch(e){}
-      toast2("✅ सेभ भयो — अब विश्वभरका भिजिटरले नयाँ देख्छन् 🌍",true);
+      pendingSync=false;
+      toast2("✅ सेभ भयो — विश्वभरका device हरूमा आफैँ देखिन्छ 🌍",true);
     });
-  }).catch(function(e){toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस्");});
+  }).catch(function(e){pendingSync=false;toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस्");});
 }
 function save(msg){saveQ=saveQ.then(function(){return ghPush(msg)});return saveQ;}
 function loadRemote(){
   return fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(s){
-    if(s&&s.ovr){C=defaults(s);try{localStorage.setItem(CMSKEY,JSON.stringify(C))}catch(e){}}
+    if(s&&s.ovr){C=defaults(s);lastJson=JSON.stringify(C);try{localStorage.setItem(CMSKEY,JSON.stringify(C))}catch(e){}}
     return C;
   }).catch(function(){return C;});
 }
+
+/* ---- REAL-TIME LIVE SYNC ENGINE ----
+   हरेक केही सेकेन्डमा content.json जाँचिन्छ; नयाँ भए page refresh नगरी
+   सबै device मा तुरुन्तै apply हुन्छ (टेक्स्ट, फोटो, भिडियो, caption, प्रोफाइल) */
+var lastJson=JSON.stringify(C);
+function applyLive(){
+  /* admin ले टाइप गरिरहेको बेला interrupt नगरोस् */
+  if(document.activeElement&&(document.activeElement.isContentEditable||/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)))return;
+  applyOvr();
+  /* dynamic items (upload गरिएका) rebuild */
+  $$(".g-item,.vid-card").forEach(function(it){
+    var u=it.dataset.uid||"";
+    if(u.charAt(0)==="x"||u.charAt(0)==="v")it.remove();
+    else{var d=it.querySelector(".adm-del");if(d)d.remove();}
+  });
+  $$(".adm-add").forEach(function(a){a.remove()});
+  C.ex.forEach(function(ex){if(C.gDel.indexOf(ex.uid)===-1)appendExtra(ex,ex.g);});
+  C.vExtra.forEach(function(v){if(C.vDel.indexOf(v.uid)===-1)appendVideo(v);});
+  /* captions (built-in + uploaded) */
+  $$(".g-item,.vid-card").forEach(function(it){
+    var uid=it.dataset.uid||uidFor(it);
+    var cap=it.querySelector("figcaption");
+    if(cap&&C.caps[uid]!=null&&cap.textContent!==C.caps[uid])cap.textContent=C.caps[uid];
+  });
+  /* deleted built-in items फेरि लुकाउने */
+  $$(".g-item").forEach(function(it){if(C.gDel.indexOf(uidFor(it))>-1)it.remove();});
+  $$(".vid-card").forEach(function(it){if(C.vDel.indexOf(uidFor(it))>-1)it.remove();});
+  if(isAdmin)decorateAdmin();
+  window.__pnLiveApplied=Date.now();
+}
+function pollRemote(){
+  if(pendingSync)return; /* आफ्नै upload पुगेसम्म पर्खने */
+  if(document.activeElement&&document.activeElement.isContentEditable)return;
+  fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(s){
+    if(!s||!s.ovr)return;
+    var incoming=defaults(s);
+    var newJson=JSON.stringify(incoming);
+    if(newJson!==lastJson){C=incoming;lastJson=newJson;
+      try{localStorage.setItem(CMSKEY,JSON.stringify(C))}catch(e){}
+      applyLive();
+    }
+  }).catch(function(){});
+}
+setInterval(pollRemote,5000); /* ~5 सेकेन्डमा live update — मिलिसेकेन्ड-स्तरीय प्रतिक्रिया deploy पछि */
 
 /* ---- GitHub Token box: paste, copy, clear, replace — सबै काम गर्छ ---- */
 var tokBk=document.createElement("div");
@@ -1282,7 +1329,8 @@ $("#tokSave").addEventListener("click",function(){
   TOKEN=$("#tokInput").value.trim();
   try{localStorage.setItem("pn-ghtoken",TOKEN)}catch(e){}
   tokBk.style.display="none";
-  toast2(TOKEN?"✅ Token सेभ भयो — अब हरेक परिवर्तन GitHub मा commit हुन्छ":"Token हटाइयो",!!TOKEN);
+  toast2(TOKEN?"✅ Token सेभ भयो — pending सबै परिवर्तन GitHub मा पठाइँदैछ":"Token हटाइयो",!!TOKEN);
+  if(TOKEN){pendingSync=false;save("token set — sync pending changes").then(function(){setTimeout(function(){location.reload()},1200)});}
 });
 function enableAdmin(){
   isAdmin=true;$("#adminBar").classList.add("on");
