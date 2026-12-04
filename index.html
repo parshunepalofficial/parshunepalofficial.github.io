@@ -47,12 +47,22 @@ img{max-width:100%;display:block}
 .container{width:min(1180px,100% - 2.5rem);margin-inline:auto}
 h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
 
-/* ---------- gradient headline / body text (photos, videos, slides) ---------- */
-.g-head{font-family:var(--serif);font-weight:800;text-align:center;line-height:1.3;
-font-size:1.02rem;letter-spacing:.01em;white-space:pre-wrap;position:relative;z-index:2;
-background:linear-gradient(90deg,#ffd76a,#ffffff 35%,#8ab4ff 65%,#ffd76a);
-background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-animation:gradSlide 5s linear infinite;word-break:break-word}
+/* ---------- gradient headline / body text (photos, videos, slides) — PREMIUM v4.2 ---------- */
+.g-head{font-family:var(--serif);font-weight:800;text-align:center;line-height:1.32;
+font-size:1.1rem;letter-spacing:.012em;white-space:pre-wrap;position:relative;z-index:2;
+background:linear-gradient(92deg,#ffe29a 0%,#fffbe8 16%,#7dd3fc 36%,#a78bfa 54%,#fda4af 70%,#fcd34d 84%,#ffe29a 100%);
+background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:gradSlide 6s linear infinite;word-break:break-word;
+filter:drop-shadow(0 2px 8px rgba(124,58,237,.45)) drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+/* हरेक media card मा फरक रंगको हावा — एकनास नदेखिने */
+.vid-card .g-head{background:linear-gradient(92deg,#86efac 0%,#fef9c3 22%,#67e8f9 45%,#c4b5fd 68%,#86efac 100%);
+background-size:220% auto;animation-duration:7s}
+.slide-text .g-head{font-size:clamp(1.15rem,2.8vw,1.85rem);
+background:linear-gradient(92deg,#fde68a 0%,#ffffff 20%,#fda4af 42%,#c4b5fd 62%,#7dd3fc 80%,#fde68a 100%);
+background-size:260% auto;animation-duration:5.5s;
+filter:drop-shadow(0 3px 12px rgba(236,72,153,.4)) drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.audio-card .g-head{background:linear-gradient(92deg,#b91c1c 0%,#7c3aed 30%,#2b4bd8 55%,#0d9d76 78%,#b91c1c 100%);
+background-size:230% auto;animation-duration:6.5s}
 @keyframes gradSlide{to{background-position:200% center}}
 .g-body{font-size:.82rem;line-height:1.55;color:rgba(255,255,255,.92);text-align:center;
 white-space:pre-wrap;word-break:break-word;position:relative;z-index:2}
@@ -280,8 +290,10 @@ font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:.3rem
 .lb-cap{font-family:var(--serif);color:#fff;text-align:center;margin-top:1rem;font-size:1.15rem;
 font-weight:700;letter-spacing:.01em;line-height:1.55;white-space:pre-wrap;max-width:76ch;
 margin-inline:auto;animation:capPop .55s var(--spring);
-background:linear-gradient(90deg,#ffd76a,#fff 40%,#8ab4ff 70%,#ffd76a);background-size:200% auto;
--webkit-background-clip:text;background-clip:text;color:transparent;animation:capPop .55s var(--spring),gradSlide 5s linear infinite}
+background:linear-gradient(92deg,#ffe29a 0%,#fffbe8 16%,#7dd3fc 36%,#a78bfa 54%,#fda4af 70%,#fcd34d 84%,#ffe29a 100%);background-size:250% auto;
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 2px 8px rgba(124,58,237,.45)) drop-shadow(0 1px 2px rgba(0,0,0,.55));
+animation:capPop .55s var(--spring),gradSlide 5.5s linear infinite}
 .lb-body{color:rgba(255,255,255,.9);text-align:center;margin-top:.5rem;font-size:.95rem;line-height:1.6;
 white-space:pre-wrap;max-width:76ch;margin-inline:auto;animation:capPop .65s var(--spring)}
 .lb-cap::before{content:"“";display:block;font-size:2.2rem;line-height:.6;color:var(--amber);
@@ -1125,6 +1137,10 @@ img{-webkit-user-drag:none}
 <div id="delConfirm" role="dialog" aria-modal="true" aria-label="Confirm delete">
 <div class="del-card">
 <div class="del-ico">🗑️</div>
+<div class="del-prev" id="delPrev" style="display:none">
+<img id="delPrevImg" alt="" />
+<span id="delPrevName"></span>
+</div>
 <h3>Do you want to delete?</h3>
 <p>के तपाईं यो हटाउन चाहनुहुन्छ? / यो क्रिया फिर्ता हुँदैन।</p>
 <div class="del-actions">
@@ -1185,6 +1201,11 @@ background:linear-gradient(140deg,#1a1f2e,#3a1420 60%,#4f46e5);box-shadow:0 30px
 animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
 .del-ico{width:64px;height:64px;margin:0 auto 1rem;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;
 background:rgba(239,68,68,.22);border:1px solid rgba(239,68,68,.45)}
+.del-prev{margin:0 auto 1rem;max-width:260px;border-radius:14px;overflow:hidden;
+background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2)}
+.del-prev img{width:100%;max-height:160px;object-fit:cover;display:block}
+.del-prev span{display:block;padding:.5rem .7rem;font-size:.8rem;font-weight:700;text-align:center;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .del-card h3{font-size:1.25rem;margin-bottom:.4rem}
 .del-card p{font-size:.88rem;opacity:.85;margin-bottom:1.4rem}
 .del-actions{display:flex;gap:.7rem;flex-wrap:wrap}
@@ -1342,7 +1363,27 @@ function ghSha(path){
 return ghAPI(path+"?ref="+GH.branch,{headers:{"Accept":"application/vnd.github.object+json"}}).then(function(r){
 if(!r.ok)return null;return r.json().then(function(j){return j.sha||null;});
 }).catch(function(){return null;});}
+/* FIX: ठूला फाइल (भिडियो/अडियो/PDF 100MB सम्म) — Git Blobs API बाट commit,
+Contents API (1MB limit) कारण भिडियो अपलोड फेल हुने समस्या हट्यो। */
+function ghGitAPI(path,opts){opts=opts||{};
+opts.headers=Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+TOKEN},opts.headers||{});
+return fetch("https://api.github.com/repos/"+GH.user+"/"+GH.repo+"/"+path,opts);}
+function commitFileBlob(path,b64Content,msg){
+return ghGitAPI("git/ref/heads/"+GH.branch).then(function(r){
+if(!r.ok)throw new Error("branch ref HTTP "+r.status);return r.json();}).then(function(ref){
+var base=ref.object.sha;
+return ghGitAPI("git/commits/"+base).then(function(r){if(!r.ok)throw new Error("base commit HTTP "+r.status);return r.json();}).then(function(bc){
+return ghGitAPI("git/blobs",{method:"POST",body:JSON.stringify({content:b64Content,encoding:"base64"})}).then(function(r){
+if(!r.ok)throw new Error("blob HTTP "+r.status);return r.json();}).then(function(blob){
+return ghGitAPI("git/trees",{method:"POST",body:JSON.stringify({base_tree:bc.tree.sha,tree:[{path:path,mode:"100644",type:"blob",sha:blob.sha}]})}).then(function(r){
+if(!r.ok)throw new Error("tree HTTP "+r.status);return r.json();}).then(function(tree){
+return ghGitAPI("git/commits",{method:"POST",body:JSON.stringify({message:msg||("upload "+path),tree:tree.sha,parents:[base]})}).then(function(r){
+if(!r.ok)throw new Error("commit HTTP "+r.status);return r.json();}).then(function(c){
+return ghGitAPI("git/refs/heads/"+GH.branch,{method:"PATCH",body:JSON.stringify({sha:c.sha})}).then(function(r){
+if(!r.ok)throw new Error("ref HTTP "+r.status);
+return {commit:{sha:c.sha}};});});});});});});});}
 function commitFile(path,b64Content,msg){
+if(b64Content.length>700000)return commitFileBlob(path,b64Content,msg);
 return ghSha(path).then(function(sha){
 var body={message:msg||"site update",content:b64Content,branch:GH.branch};
 if(sha)body.sha=sha;
@@ -1364,27 +1405,42 @@ var pendingSync=false;
 function ghPush(msg){
 if(!TOKEN){toast2("⚠️ GitHub Token छैन — 🔑 बटनबाट Token राख्नुहोस् (पहिले लोकल मात्र सेभ)");return Promise.resolve();}
 pendingSync=true;
-toast2("☁️ GitHub मा अपलोड हुँदैछ… (ठूलो भिडियोमा समय लाग्छ)");
-var jobs=[];
-C.ex.forEach(function(x){jobs.push(commitMedia(x,"image").catch(function(e){toast2("⚠️ फोटो अपलोड फेल: "+e.message)}))});
-C.vExtra.forEach(function(v){jobs.push(commitMedia(v,"video").catch(function(e){toast2("⚠️ भिडियो अपलोड फेल: "+e.message)}))});
-C.audios.forEach(function(a){jobs.push(commitMedia(a,"audio").catch(function(e){toast2("⚠️ अडियो अपलोड फेल: "+e.message)}))});
-C.files.forEach(function(f){jobs.push(commitMedia(f,"file").catch(function(e){toast2("⚠️ फाइल अपलोड फेल: "+e.message)}))});
-C.spot.forEach(function(p,i){
-if(p&&p.src&&p.src.indexOf("data:")===0){
-jobs.push(commitFile("media/spot-"+p.uid+".jpg",p.src.split(",")[1],"upload slider "+i)
-.then(function(){p.src=SITE_URL+"media/spot-"+p.uid+".jpg";applySpot();}).catch(function(){}));}
-});
-if(C.portrait&&C.portrait.indexOf("data:")===0){jobs.push(commitFile("media/portrait.jpg",C.portrait.split(",")[1],"upload portrait").then(function(){
-C.portrait=SITE_URL+"media/portrait.jpg";}).catch(function(){}));}
-return Promise.all(jobs).then(function(){
+var mediaJobs=[];
+C.ex.forEach(function(x){if(x.img&&x.img.indexOf("data:")===0)mediaJobs.push([x,"image","फोटो"])});
+C.vExtra.forEach(function(v){if(v.vid&&v.vid.indexOf("data:")===0)mediaJobs.push([v,"video","भिडियो"])});
+C.audios.forEach(function(a){if(a.url&&a.url.indexOf("data:")===0)mediaJobs.push([a,"audio","अडियो"])});
+C.files.forEach(function(f){if(f.url&&f.url.indexOf("data:")===0)mediaJobs.push([f,"file","फाइल"])});
+C.spot.forEach(function(p){if(p&&p.src&&p.src.indexOf("data:")===0)mediaJobs.push([{uid:p.uid,src:p.src,__spot:true},"spot","Slider फोटो"])});
+var portraitJob=(C.portrait&&C.portrait.indexOf("data:")===0)?true:false;
+var total=mediaJobs.length+(portraitJob?1:0)+1,done=0,fail=0;
+function prog(){done++;if(done<total)toast2("☁️ अपलोड हुँदैछ… "+done+"/"+total+" (ठूलो भिडियोमा समय लाग्छ, tab नबन्द गर्नुहोस्)");}
+toast2(total>1?"☁️ GitHub मा अपलोड हुँदैछ… 0/"+total+" (tab खुला राख्नुहोस्)":"☁️ GitHub मा सेभ हुँदैछ…");
+/* FIX: sequential uploads — Git ref conflict (409) रोक्न एक-एक गरेर */
+var chain=Promise.resolve();
+mediaJobs.forEach(function(job){
+chain=chain.then(function(){
+var item=job[0],kind=job[1],label=job[2];
+if(item.__spot){
+return commitFile("media/spot-"+item.uid+".jpg",item.src.split(",")[1],"upload slider "+item.uid)
+.then(function(){var p=C.spot.filter(function(s){return s.uid===item.uid})[0];if(p)p.src=SITE_URL+"media/spot-"+item.uid+".jpg";applySpot();prog();})
+.catch(function(e){fail++;toast2("⚠️ Slider फोटो अपलोड फेल: "+e.message);prog();});}
+return commitMedia(item,kind)
+.catch(function(e){fail++;toast2("⚠️ "+label+" अपलोड फेल: "+e.message);prog();});
+});});
+if(portraitJob){chain=chain.then(function(){
+return commitFile("media/portrait.jpg",C.portrait.split(",")[1],"upload portrait")
+.then(function(){C.portrait=SITE_URL+"media/portrait.jpg";prog();})
+.catch(function(e){fail++;toast2("⚠️ Portrait अपलोड फेल: "+e.message);prog();});});}
+return chain.then(function(){
 return commitFile(GH.contentPath,ghB64(JSON.stringify(C)),msg).then(function(j){
-REMOTE_SHA=j.content.sha;lastJson=JSON.stringify(C);
+REMOTE_SHA=(j.commit&&j.commit.sha)?j.commit.sha:REMOTE_SHA;
+lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
-pendingSync=false;
+pendingSync=false;prog();
 var sha=(j.commit&&j.commit.sha)?(" · commit "+j.commit.sha.slice(0,7)):"";
-toast2("✅ GitHub मा सेभ भयो"+sha+" — सबै device मा आफैँ देखिन्छ 🌍",true);});})
-.catch(function(e){pendingSync=false;toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस्");});}
+toast2(fail?("✅ सेभ भयो"+sha+" — ⚠️ "+fail+" फाइल फेल, फेरि प्रयास गर्नुहोस्"):"✅ GitHub मा सेभ भयो"+sha+" — सबै device मा आफैँ देखिन्छ 🌍",!fail);});})
+.catch(function(e){pendingSync=false;toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस्");});
+}
 function save(msg){saveQ=saveQ.then(function(){return ghPush(msg)}).catch(function(){});return saveQ;}
 function fetchContent(){
 return fetch(RAW_URL+GH.contentPath+"?cb="+Date.now())
@@ -1498,7 +1554,15 @@ metaBk.addEventListener("click",function(e){if(e.target===metaBk)closeMeta();});
 
 /* ---- delete confirmation ---- */
 var delBk=$("#delConfirm"),delCb=null;
-function confirmDelete(cb){if(!isAdmin)return;delCb=cb;delBk.classList.add("open");}
+function confirmDelete(cb,prev){
+if(!isAdmin)return;delCb=cb;
+var pv=$("#delPrev"),im=$("#delPrevImg"),nm=$("#delPrevName");
+if(prev&&(prev.img||prev.name)){
+pv.style.display="block";
+if(prev.img){im.style.display="block";im.src=prev.img;}else{im.style.display="none";}
+nm.textContent=prev.name||"";nm.style.display=prev.name?"block":"none";
+}else{pv.style.display="none";}
+delBk.classList.add("open");}
 $("#delYes").addEventListener("click",function(){delBk.classList.remove("open");if(delCb){delCb();delCb=null;}});
 $("#delNo").addEventListener("click",function(){delBk.classList.remove("open");delCb=null;});
 delBk.addEventListener("click",function(e){if(e.target===delBk){delBk.classList.remove("open");delCb=null;}});
@@ -1617,13 +1681,17 @@ var d=document.createElement("button");d.className="adm-del";d.textContent="✕"
 d.setAttribute("aria-label","Delete");
 d.addEventListener("click",function(ev){
 ev.stopPropagation();
+var pim=node.querySelector("img"),pvd=node.querySelector("video");
+var psrc=pim?pim.getAttribute("src"):(pvd?pvd.getAttribute("src"):null);
+var fname=node.querySelector(".fname,.g-head");
+var pname=(fname?fname.textContent:"")||node.getAttribute("aria-label")||"";
 confirmDelete(function(){
 var uid=node.dataset.uid||node.dataset.fuid||uidFor(node);
 list.push(uid);node.remove();
 if(extra)extra(uid);
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
-save("🗑️ हटाइयो — विश्वभर sync भयो");});});
+save("🗑️ हटाइयो — विश्वभर sync भयो");});},{img:psrc,name:pname});});});
 node.appendChild(d);}
 function appendExtra(ex,gname){
 var box=gname==="a"?$("#aGallery"):$("#bGallery");if(!box)return;
@@ -1719,14 +1787,14 @@ var uid=f.uid;
 var i=C.files.map(function(x){return x.uid}).indexOf(uid);if(i>-1)C.files.splice(i,1);
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(err){}
-card.remove();save("🗑️ फाइल हटाइयो");});};}
+card.remove();save("🗑️ फाइल हटाइयो");},{img:null,name:f.head||f.name});};}
 if(editMode){var cap=card.querySelector(".fcap");if(cap)cap.setAttribute("contenteditable","true");}}}
 /* ---- audio ---- */
 function appendAudio(a){
 var box=$("#audioGrid");if(!box)return;
 if(document.querySelector('[data-fuid="'+a.uid+'"]'))return;
 var card=document.createElement("div");card.className="audio-card reveal in";card.dataset.fuid=a.uid;
-var h=document.createElement("div");h.className="g-head";h.style.color="transparent";h.style.webkitTextFillColor="transparent";h.textContent=a.head||a.title||"अडियो";card.appendChild(h);
+var h=document.createElement("div");h.className="g-head";h.textContent=a.head||a.title||"अडियो";card.appendChild(h);
 var b=document.createElement("div");b.className="g-body";b.textContent=a.body||"";card.appendChild(b);
 var au=document.createElement("audio");au.controls=true;au.preload="metadata";au.src=a.url;card.appendChild(au);
 box.appendChild(card);
@@ -1737,7 +1805,7 @@ confirmDelete(function(){
 var i=C.audios.map(function(x){return x.uid}).indexOf(a.uid);if(i>-1)C.audios.splice(i,1);
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(err){}
-card.remove();save("🗑️ अडियो हटाइयो");});};}
+card.remove();save("🗑️ अडियो हटाइयो");},{img:null,name:a.head||a.title||"अडियो"});};}
 if(editMode){h.setAttribute("contenteditable","true");b.setAttribute("contenteditable","true");}}}
 /* ---- admin decorate ---- */
 function decorateAdmin(){
@@ -1761,7 +1829,7 @@ var addv=document.createElement("button");addv.className="adm-add";addv.textCont
 addv.addEventListener("click",function(){pickFile(function(dataURL,file){
 openMeta("✍️ भिडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
 var v={uid:"v"+Date.now(),vid:dataURL,head:head,title:head,body:body};
-C.vExtra.push(v);lastJson=JSON.stringify(C);appendVideo(v);save("✅ भिडियो थपियो — automatic सेभ भयो");});},"video/*");});
+C.vExtra.push(v);lastJson=JSON.stringify(C);appendVideo(v);save("✅ भिडियो थपियो — automatic सेभ भयो");});},"video/*,.mp4,.webm,.mov,.mkv,.avi,.3gp,.m4v,.ogv");});
 vg.appendChild(addv);}
 var fg=$("#fileGrid");
 if(fg&&!fg.querySelector(".adm-add")){
@@ -1781,7 +1849,7 @@ ada.addEventListener("click",function(){pickFile(function(dataURL,file){
 openMeta("✍️ अडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
 var uid="a"+Date.now();
 var it={uid:uid,url:dataURL,head:head,title:head,body:body};
-C.audios.push(it);lastJson=JSON.stringify(C);appendAudio(it);save("✅ अडियो थपियो — सेभ भयो");});},"audio/*");});
+C.audios.push(it);lastJson=JSON.stringify(C);appendAudio(it);save("✅ अडियो थपियो — सेभ भयो");});},"audio/*,.mp3,.wav,.m4a,.aac,.opus,.flac,.ogg");});
 ag.appendChild(ada);}
 var pi=$(".portrait");
 if(pi&&!pi.dataset.adm){
@@ -1833,7 +1901,7 @@ C.spot.splice(n,1);
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
 buildSlides();go(Math.min(n,slideCount()-1));resetAuto();
-save("🗑️ Slider photo हटाइयो — विश्वभर sync भयो");});};}(i));
+save("🗑️ Slider photo हटाइयो — विश्वभर sync भयो");});},{img:d.builtin?d.src+".jpg":d.src,name:d.head});};}(i));
 f.appendChild(sd);}
 slidesBox.appendChild(f);
 /* dot */
@@ -1862,7 +1930,7 @@ C.spot.splice(n,1);
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
 buildSlides();go(Math.min(n,slideCount()-1));resetAuto();
-save("🗑️ Slider photo हटाइयो — विश्वभर sync भयो");});};}(i));
+save("🗑️ Slider photo हटाइयो — विश्वभर sync भयो");});},{img:d.builtin?d.src+".jpg":d.src,name:d.head});};}(i));
 th.appendChild(td);}
 thumbsBox.appendChild(th);}}
 var DUR=5000,idx=0,timer;
@@ -1949,12 +2017,12 @@ $("#abVideo").addEventListener("click",function(){
 pickFile(function(dataURL,file){
 openMeta("✍️ भिडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
 var v={uid:"v"+Date.now(),vid:dataURL,head:head,title:head,body:body};
-C.vExtra.push(v);lastJson=JSON.stringify(C);appendVideo(v);save("✅ भिडियो थपियो — automatic सेभ भयो");});},"video/*");});
+C.vExtra.push(v);lastJson=JSON.stringify(C);appendVideo(v);save("✅ भिडियो थपियो — automatic सेभ भयो");});},"video/*,.mp4,.webm,.mov,.mkv,.avi,.3gp,.m4v,.ogv");});
 $("#abAudio").addEventListener("click",function(){
 pickFile(function(dataURL,file){
 openMeta("✍️ अडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
 var it={uid:"a"+Date.now(),url:dataURL,head:head,title:head,body:body};
-C.audios.push(it);lastJson=JSON.stringify(C);appendAudio(it);save("✅ अडियो थपियो — सेभ भयो");});},"audio/*");});
+C.audios.push(it);lastJson=JSON.stringify(C);appendAudio(it);save("✅ अडियो थपियो — सेभ भयो");});},"audio/*,.mp3,.wav,.m4a,.aac,.opus,.flac,.ogg");});
 $("#abFile").addEventListener("click",function(){
 pickFile(function(dataURL,file){
 openMeta("✍️ फाइलको विवरण",file.name,"",function(head,body){
