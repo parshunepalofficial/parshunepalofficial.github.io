@@ -47,7 +47,7 @@ img{max-width:100%;display:block}
 .container{width:min(1180px,100% - 2.5rem);margin-inline:auto}
 h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
 
-/* ---------- v5 PREMIUM GRADIENT HEADLINES (photos, videos, slides, lightbox) ---------- */
+/* ---------- v5 PREMIUM GRADIENT HEADLINES ---------- */
 .g-head{font-family:var(--serif);font-weight:800;text-align:center;line-height:1.3;
 font-size:1.05rem;letter-spacing:.01em;white-space:pre-wrap;position:relative;z-index:2;
 background:linear-gradient(90deg,#f7c948,#fff 22%,#7dd3fc 42%,#c084fc 62%,#f472b6 80%,#f7c948);
@@ -56,16 +56,13 @@ animation:gradSlide 5s linear infinite;
 filter:drop-shadow(0 1px 2px rgba(0,0,0,.85)) drop-shadow(0 0 14px rgba(247,201,72,.35));
 word-break:break-word}
 @keyframes gradSlide{to{background-position:250% center}}
-/* slider headline: ठूलो र फरक premium mix */
 .slide-text .g-head{font-size:clamp(1.15rem,2.8vw,1.85rem);
 background:linear-gradient(90deg,#ffd76a,#fff 25%,#7dd3fc 45%,#c084fc 65%,#f472b6 85%,#ffd76a);
 background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
 filter:drop-shadow(0 2px 4px rgba(0,0,0,.9)) drop-shadow(0 0 18px rgba(125,211,252,.4))}
-/* video card headline: emerald → cyan → violet */
 .vid-card .g-head{background:linear-gradient(90deg,#34d399,#fff 30%,#22d3ee 55%,#a78bfa 80%,#34d399);
 background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
 filter:drop-shadow(0 1px 3px rgba(0,0,0,.85)) drop-shadow(0 0 12px rgba(52,211,153,.35))}
-/* audio headline: deep rose → violet → gold */
 .audio-card .g-head{background:linear-gradient(90deg,#fb7185,#fff 30%,#c084fc 60%,#fbbf24 85%,#fb7185);
 background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
 filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(251,113,133,.3))}
@@ -960,7 +957,7 @@ img{-webkit-user-drag:none}
 <tr><td>१९</td><td>विकास पत्रकारिता</td><td>५ दिन</td><td>धनकुटा</td><td>HUSADEC नेपाल</td></tr>
 <tr><td>२०</td><td>द्वन्द्व रूपान्तरण तालिम</td><td>५ दिन</td><td>इटहरी तालिम केन्द्र</td><td>INSEC</td></tr>
 <tr><td>२१</td><td>कार्यक्रम मूल्याङ्कन र योजना परामर्श</td><td>३ दिन</td><td>विराटनगर</td><td>INSEC</td></tr>
-<tr><td>२२</td><td>मानव बेचबिखन विरुद्धको राष्ट्रिय पहल</td><td>२ दिन</td><td>विराटनगर</td><td>राष्ट्रिय मानव अधिकार आयोग (NHRC)</td></tr>
+<tr><td>२२</td><td>मानव बेचबिखन विरुद्धको राष्ट्रिय पहिल</td><td>२ दिन</td><td>विराटनगर</td><td>राष्ट्रिय मानव अधिकार आयोग (NHRC)</td></tr>
 <tr><td>२३</td><td>संवादमार्फत राजनीतिक निकास र संविधान निर्माण प्रक्रिया</td><td>२ दिन</td><td>भिटामोड, झापा</td><td>ERPAN र ABHIYAN नेपाल</td></tr>
 <tr><td>२४</td><td>सहकारी व्यवस्थापन तालिम</td><td>५ दिन</td><td>इटहरी</td><td>सहकारी तालिम तथा विभाग कार्यालय</td></tr>
 <tr><td>२५</td><td>व्यावसायिक सहकारी र बजार विकास</td><td>१० दिन</td><td>काठमाडौँ</td><td>केन्द्रीय सहकारी तालिम केन्द्र</td></tr>
@@ -1273,16 +1270,14 @@ background:rgba(255,255,255,.12);color:#fff;font-family:ui-monospace,Menlo,monos
 </div>
 
 <script>
-/* ================= CMS ENGINE v5 PRO =================
-NEW in v5:
-1. Delete confirm मा image PREVIEW + headline — slider (slide+thumb), gallery, video, file, audio सबैमा।
-2. Premium multi-stop gradient headlines (gold→white→sky→violet→pink→gold) + glow;
-   slider/video/audio लाई फरक premium mix।
-3. Git Blobs API upload — 100MB सम्मको भिडियो/फाइल/अडियो; sequential, progress toast,
-   single atomic commit (no conflicts)।
-4. विस्तृत file picker: .mkv .mov .avi .3gp .m4a .opus .flac …
-5. v4 सबै features: headline+body per media, unlimited slider w/ thumbs, files hub,
-   audio hub, CV, politics, real-time poll sync, FB share, IME-safe editing। */
+/* ================= CMS ENGINE v6 FIXED =================
+FIXED in v6 (2026-12-04):
+1. GitHub commit FAIL fix — content.json अब trees API मा सही format
+   {path, mode:"100644", type:"blob", content:<base64>} मा जान्छ।
+   पहिले sha:null + content हराउँथ्यो → "422 Invalid tree" → कहिल्यै सेभ नहुने।
+2. b94 सम्मको फोटो समर्थन (पहिले 93 मात्र)।
+3. Slider thumbnail मा पनि .jpg/.jpeg/.jfif/.png extension fallback
+   (पहिले .jpg मात्र खोज्थ्यो → PNG फोटोको thumbnail खाली देखिन्थ्यो)। */
 (function(){
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
@@ -1351,7 +1346,7 @@ window.__pnFbPage=function(){return C.fbPage||"https://www.facebook.com/share/1A
 
 /* ================= GIT BLOBS API UPLOAD (100MB per file) ================= */
 function ghB64(str){return btoa(unescape(encodeURIComponent(str)))}
-/* Step 1: create blob (base64) — supports up to 100MB */
+/* Step 1: create blob (base64) — supports up to ~75MB file (base64 +33%) */
 function ghCreateBlob(b64){
 return fetch(API+"/git/blobs",{method:"POST",headers:ghHeaders(),
 body:JSON.stringify({content:b64,encoding:"base64"})})
@@ -1366,10 +1361,12 @@ function ghCommitInfo(sha){
 return fetch(API+"/git/commits/"+sha,{headers:ghHeaders()}).then(function(r){
 if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});return r.json();})
 .then(function(j){return j.tree.sha;});}
-/* Step 3: create tree with entries [{path,sha}] */
+/* Step 3: create tree with entries — FIXED: content entries (content.json)
+   now use {path, mode, type:"blob", content} — sha:null was invalid before */
 function ghCreateTree(baseTree,entries){
 return fetch(API+"/git/trees",{method:"POST",headers:ghHeaders(),
 body:JSON.stringify({base_tree:baseTree,tree:entries.map(function(e){
+if(e.content)return {path:e.path,mode:"100644",type:"blob",content:e.content};
 return {path:e.path,mode:"100644",type:"blob",sha:e.sha};})})})
 .then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});return r.json();})
 .then(function(j){return j.sha;});}
@@ -1421,10 +1418,10 @@ done++;});
 },Promise.resolve());
 pendingSync=true;
 toast2(total?"☁️ GitHub मा अपलोड हुँदैछ… 0/"+total:"☁️ GitHub मा सेभ हुँदैछ…");
-/* content.json is part of the same commit */
+/* content.json is part of the same commit — FIXED: content (not sha:null) */
 var contentB64=ghB64(JSON.stringify(C));
 return seq.then(function(){
-entries.push({path:GH.contentPath,sha:null,content:contentB64});
+entries.push({path:GH.contentPath,content:contentB64});
 return ghHead().then(function(head){
 return ghCommitInfo(head).then(function(baseTree){
 return ghCreateTree(baseTree,entries).then(function(tree){
@@ -1721,7 +1718,6 @@ var ch=document.createElement("div");ch.className="g-head";ch.textContent=v.titl
 var cb=document.createElement("div");cb.className="g-body";cb.textContent=v.body||"";capAbs.appendChild(cb);
 card.appendChild(capAbs);
 var muted=true;
-/* v6: viewport ma aaida auto muted loop — video site ma dekhinai parchha */
 var autoIO=new IntersectionObserver(function(es){es.forEach(function(en){
 if(en.isIntersecting){vid.muted=true;vid.play().catch(function(){});}
 else{vid.pause();}
@@ -1917,8 +1913,15 @@ dt.addEventListener("click",function(n){return function(){go(n);resetAuto();};}(
 dotsBox.appendChild(dt);
 var th=document.createElement("div");th.className="sthumb";th.setAttribute("role","button");
 th.setAttribute("aria-label","Preview slide "+(i+1));
-var ti=document.createElement("img");ti.src=d.builtin?d.src+".jpg":d.src;ti.alt="";ti.loading="lazy";
-ti.onerror=function(){this.style.display="none"};
+/* v6 FIXED: thumbnail ma pani extension fallback (.jpg/.jpeg/.jfif/.png) */
+var ti=document.createElement("img");ti.alt="";ti.loading="lazy";
+if(d.builtin){
+var tlist=[".jpg",".jpeg",".jfif",".png"],tci=0;
+ti.onerror=function(){tci++;if(tci<tlist.length)ti.src=d.src+tlist[tci];else ti.style.display="none";};
+ti.src=d.src+tlist[0];
+}else{
+ti.src=d.src;
+ti.onerror=function(){this.style.display="none"};}
 th.appendChild(ti);
 var tn=document.createElement("span");tn.className="tnum";tn.textContent=(i+1);th.appendChild(tn);
 var ar=document.createElement("span");ar.className="arrow-ind";ar.textContent="▶";th.appendChild(ar);
@@ -1957,7 +1960,7 @@ if(!d.builtin){var im=sl.querySelector("img");if(im&&im.getAttribute("src")!==d.
 $$("#sThumbs .sthumb").forEach(function(t,i){
 var d=slideData(i);
 var ti=t.querySelector("img");
-if(ti&&ti.style.display==="none"){ti.style.display="";ti.src=d.builtin?d.src+".jpg":d.src;}
+if(ti&&ti.style.display==="none"){ti.style.display="";if(d.builtin)ti.src=d.src+".jpg";else ti.src=d.src;}
 });
 go(idx);}}
 function resetAuto(){clearInterval(timer);timer=setInterval(function(){go(idx+1)},DUR);}
@@ -2110,7 +2113,8 @@ $("#year").textContent=new Date().getFullYear();
 
 function imgCandidates(base){return [base+".jpg",base+".jpeg",base+".jfif",base+".png"];}
 const A_IMGS = Array.from({length:19},(_,i)=>({base:"a"+(i+1),label:"व्यक्तिगत क्षण "+(i+1)+" / 19"}));
-const B_IMGS = Array.from({length:93},(_,i)=>({base:"b"+(i+1),label:"नगरका विकासका काम · फोटो "+(i+1)+" / 93"}));
+/* v6 FIXED: b94 सम्म (पहिले 93 मात्र थियो) */
+const B_IMGS = Array.from({length:94},(_,i)=>({base:"b"+(i+1),label:"नगरका विकासका काम · फोटो "+(i+1)+" / 94"}));
 
 function makeMissing(msg){return window.__pnMakeMissing(msg);}
 function makeImg(base,alt,lazy){
@@ -2163,17 +2167,13 @@ applyLang(LANGS[(LANGS.indexOf(lang)+1)%LANGS.length]);
 let savedLang=null;try{savedLang=localStorage.getItem("pn-lang")}catch(e){}
 applyLang(savedLang&&T[savedLang]?savedLang:"ne");
 
-/* ============ PRELOADER — v6: FAST, non-blocking ============
-पहिले 112 फोटो एकैपटक probe गरेर पर्खन्थ्यो → site hang।
-अब कुनै image probe छैन: fake progress 600ms मा पूरा, अनि preloader हट्छ।
-फोटोहरू पछि lazy-load हुन्छन् (scroll garda aaunda) — page turantai khulcha। */
+/* ============ PRELOADER — FAST, non-blocking ============ */
 const preBar=$("#preBar"),prePct=$("#prePct"),pre=$("#preloader");
 let preDone=false;
 function finishPre(){if(preDone)return;preDone=true;
 prePct.textContent="100%";preBar.style.strokeDashoffset=0;
 setTimeout(()=>pre.classList.add("done"),150);
 setTimeout(()=>{if(pre&&pre.parentNode)pre.parentNode.removeChild(pre);},1200);}
-/* smooth fake progress 0→100 within ~600ms */
 (function(){
 const start=performance.now(),DUR=600;
 (function tick(){
@@ -2195,8 +2195,7 @@ fig.appendChild(s);
 }
 function capWrap(head,body){
 return window.__pnCapWrap(head,body);}
-/* v6: gallery DOM defer — pahilo 6 matra banaucha, baki scroll garda batch mai
-(112 nodes ekai patak ma banaudaina → startup fast) */
+/* gallery DOM defer — pahilo batch matra banaucha, baki scroll garda batch mai (startup fast) */
 function buildGallery(list,boxId,arr){
 const box=$(boxId);let built=0;
 const BATCH=8;
