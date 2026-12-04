@@ -548,7 +548,49 @@ nav.links{display:none}
 .dev-card{padding:1.3rem 1.2rem}
 .sthumb{width:84px}
 }
-/* ---------- content protection ---------- */
+/* ---------- v4.1 JUSTIFY + PREMIUM POLISH ---------- */
+/* FIX: sabai body/paragraph text justify */
+p,.pol-lead,.g-body,.lb-body,.tagline,.sec-head p,.b-card p,.svc p,
+.cv-list li,.cv-job ul li,.cv-card dd,.fcap,.vid-note,.g-note,.q-nav~p,
+.slide-text .g-body,.quote p{ text-align:justify; text-justify:inter-word; hyphens:auto; }
+/* headlines center mai rahanchhan */
+h1,h2,h3,.g-head,.kicker,.fact span,.lb-cap{text-align:center}
+.g-item .cap-wrap .g-head,.vid-card .cap-wrap .g-head{text-align:center}
+/* sections fixed nav muni na-lukne */
+section[id]{scroll-margin-top:84px}
+/* premium scrollbar */
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--surface-2)}
+::-webkit-scrollbar-thumb{border-radius:8px;background:linear-gradient(180deg,var(--cobalt),var(--violet))}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--indigo),var(--magenta))}
+/* nav shrink + shadow on scroll */
+header.nav.scrolled{box-shadow:0 8px 30px rgba(20,24,33,.10);backdrop-filter:blur(18px)}
+header.nav.scrolled .nav-inner{padding-block:.45rem;transition:padding .3s var(--ease)}
+/* premium card sheen + glow */
+.b-card,.svc,.cv-card,.file-card,.audio-card{position:relative}
+.b-card::after,.svc::after,.cv-card::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;border-radius:3px;
+background:linear-gradient(90deg,var(--cobalt),var(--teal),var(--amber));opacity:0;transition:opacity .35s}
+.b-card:hover::after,.svc:hover::after,.cv-card:hover::after{opacity:1}
+.g-item,.vid-card{will-change:transform}
+/* headline shimmer bar under section titles */
+.sec-head h2{position:relative;display:inline-block;padding-bottom:.35rem}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:64px;border-radius:3px;
+background:linear-gradient(90deg,var(--cobalt),var(--teal),var(--amber));background-size:200% auto;
+animation:gradSlide 4s linear infinite}
+/* slider glow + smooth badge */
+.slider{box-shadow:0 24px 70px rgba(20,24,60,.22),var(--shadow-lg)}
+.slide-cap-badge{transition:transform .3s var(--spring)}
+.slide:hover .slide-cap-badge{transform:translateY(2px) scale(1.05)}
+/* buttons: gradient slide on hover */
+.btn-primary,.btn-wa{background-size:150% auto;transition:background-position .5s var(--ease),transform .2s,box-shadow .25s}
+.btn-primary:hover,.btn-wa:hover{background-position:right center}
+/* links underline slide already; images subtle vignette on hover */
+.g-item::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;
+box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
+.g-item:hover::after{opacity:1}
+/* footer polish */
+footer.site{background:linear-gradient(180deg,transparent,var(--surface-2))}
+
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img{-webkit-user-drag:none}
@@ -1608,15 +1650,13 @@ var tag=document.createElement("span");tag.className="vid-tag";tag.innerHTML='<s
 var play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";card.appendChild(play);
 var mute=document.createElement("span");mute.className="mute-badge";mute.textContent="🔇 Muted — click for sound";
 card.appendChild(mute);
-var cap=window.__pnCapWrap(v.title||v.head||"भिडियो",v.body||"");cap.style.position="static";cap.style.background="none";cap.style.padding="0";
-/* hidpi: use cap wrap inside overlay area */
 var capAbs=document.createElement("div");capAbs.className="cap-wrap";capAbs.style.position="absolute";
-capAbs.appendChild(cap.querySelector(".g-head"));
-capAbs.appendChild(cap.querySelector(".g-body"));
+var ch=document.createElement("div");ch.className="g-head";ch.textContent=v.title||v.head||"भिडियो";capAbs.appendChild(ch);
+var cb=document.createElement("div");cb.className="g-body";cb.textContent=v.body||"";capAbs.appendChild(cb);
 card.appendChild(capAbs);
 /* HOVER = muted loop autoplay; CLICK = sound on/off */
-card.addEventListener("mouseenter",function(){vid.muted=muted;vid.play().catch(function(){});});
 var muted=true;
+card.addEventListener("mouseenter",function(){vid.muted=muted;vid.play().catch(function(){});});
 card.addEventListener("mouseleave",function(){vid.pause();vid.currentTime=0;});
 card.addEventListener("click",function(ev){
 if(ev.target.closest(".fb-share")||ev.target.closest(".adm-del"))return;
@@ -1782,6 +1822,19 @@ var txt=document.createElement("div");txt.className="slide-text";
 var h=document.createElement("div");h.className="g-head";h.textContent=d.head;txt.appendChild(h);
 var b=document.createElement("div");b.className="g-body";b.textContent=d.body;txt.appendChild(b);
 f.appendChild(txt);
+/* FIX: CMS slider photo lai ✕ bata delete garna milne (login + confirm pachhi) */
+if(C.spot[i]&&C.spot[i].uid&&isAdmin){
+var sd=document.createElement("button");sd.className="adm-del";sd.textContent="✕";sd.title="Delete slide";
+sd.addEventListener("click",function(n){return function(ev){
+ev.stopPropagation();
+if(!isAdmin)return;
+confirmDelete(function(){
+C.spot.splice(n,1);
+lastJson=JSON.stringify(C);
+try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
+buildSlides();go(Math.min(n,slideCount()-1));resetAuto();
+save("🗑️ Slider photo हटाइयो — विश्वभर sync भयो");});};}(i));
+f.appendChild(sd);}
 slidesBox.appendChild(f);
 /* dot */
 var dt=document.createElement("button");dt.setAttribute("role","tab");
@@ -1797,6 +1850,20 @@ th.appendChild(ti);
 var tn=document.createElement("span");tn.className="tnum";tn.textContent=(i+1);th.appendChild(tn);
 var ar=document.createElement("span");ar.className="arrow-ind";ar.textContent="▶";th.appendChild(ar);
 th.addEventListener("click",function(n){return function(){go(n);resetAuto();};}(i));
+/* thumbnail ma pani ✕ delete (CMS slide matra) */
+if(C.spot[i]&&C.spot[i].uid&&isAdmin){
+var td=document.createElement("button");td.className="adm-del";td.textContent="✕";td.title="Delete slide";
+td.style.position="absolute";td.style.top="2px";td.style.left="2px";td.style.width="22px";td.style.height="22px";td.style.fontSize=".65rem";
+td.addEventListener("click",function(n){return function(ev){
+ev.stopPropagation();
+if(!isAdmin)return;
+confirmDelete(function(){
+C.spot.splice(n,1);
+lastJson=JSON.stringify(C);
+try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
+buildSlides();go(Math.min(n,slideCount()-1));resetAuto();
+save("🗑️ Slider photo हटाइयो — विश्वभर sync भयो");});};}(i));
+th.appendChild(td);}
 thumbsBox.appendChild(th);}}
 var DUR=5000,idx=0,timer;
 function go(i){
@@ -1805,11 +1872,12 @@ idx=(i%n+n)%n;
 slidesBox.style.transform="translateX(-"+idx*100+"%)";
 $$("#sDots button").forEach(function(d,j){d.classList.toggle("on",j===idx);d.setAttribute("aria-selected",j===idx)});
 $$("#slides .slide").forEach(function(s,j){s.classList.toggle("on",j===idx)});
-$$("#sThumbs .sthumb").forEach(function(t,j){
-t.classList.toggle("on",j===idx);
-if(j===idx&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});});
-/* keep edit state on rebuilt slides */
-if(editMode&&!isAdmin){} }
+$$("#sThumbs .sthumb").forEach(function(t,j){t.classList.toggle("on",j===idx);});
+/* FIX: page auto-scroll rokin — thumbnail strip matra scroll hunchha, page hoina */
+var ct=$$("#sThumbs .sthumb")[idx];
+if(ct&&thumbsBox.scrollTo){
+try{thumbsBox.scrollTo({left:ct.offsetLeft-thumbsBox.clientWidth/2+ct.clientWidth/2,behavior:"smooth"});}catch(e){thumbsBox.scrollLeft=ct.offsetLeft-60;}
+} }
 function applySpot(){
 var n=slideCount();
 var cur=$$("#slides .slide").length;
@@ -1936,6 +2004,7 @@ $("#abLogout").addEventListener("click",function(){
 try{sessionStorage.removeItem(SESSKEY)}catch(e){}
 if(editMode)setTextEdit(false);
 isAdmin=false;$("#adminBar").classList.remove("on");
+buildSlides();go(idx);
 $$(".adm-del,.adm-add").forEach(function(x){x.remove()});
 var pi=$(".portrait");if(pi){pi.style.cursor="";pi.removeAttribute("title");delete pi.dataset.adm;}
 var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔐";
@@ -1959,6 +2028,7 @@ if(TOKEN){pendingSync=false;save("token set — sync pending changes").then(func
 function enableAdmin(){
 isAdmin=true;$("#adminBar").classList.add("on");
 var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔓";
+buildSlides();go(idx);
 decorateAdmin();setTextEdit(true);}
 try{if(sessionStorage.getItem(SESSKEY)==="1")enableAdmin();}catch(e){}
 setTimeout(applyOvr,50);
