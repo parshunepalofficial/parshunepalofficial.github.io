@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Noto+Serif+Devanagari:wght@500;700&family=Preeti&display=swap" rel="stylesheet" />
 <style>
-/* ============ 2026 Tactile Neo-Editorial & Luminous Bento ============ */
+/* ============ 2026 Tactile Neo-Editorial & Luminous Bento — v4 ============ */
 :root{
 --bg:#f7f4ee; --surface:#ffffff; --surface-2:#f1ede4;
 --ink:#141821; --ink-2:#454b58; --ink-3:#6d7482;
@@ -46,6 +46,21 @@ img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;border-radius:6px}
 .container{width:min(1180px,100% - 2.5rem);margin-inline:auto}
 h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
+
+/* ---------- gradient headline / body text (photos, videos, slides) ---------- */
+.g-head{font-family:var(--serif);font-weight:800;text-align:center;line-height:1.3;
+font-size:1.02rem;letter-spacing:.01em;white-space:pre-wrap;position:relative;z-index:2;
+background:linear-gradient(90deg,#ffd76a,#ffffff 35%,#8ab4ff 65%,#ffd76a);
+background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:gradSlide 5s linear infinite;word-break:break-word}
+@keyframes gradSlide{to{background-position:200% center}}
+.g-body{font-size:.82rem;line-height:1.55;color:rgba(255,255,255,.92);text-align:center;
+white-space:pre-wrap;word-break:break-word;position:relative;z-index:2}
+.cap-wrap{position:absolute;inset:auto 0 0 0;z-index:2;padding:.7rem .9rem .8rem;
+background:linear-gradient(transparent,rgba(5,8,16,.88) 45%);backdrop-filter:blur(2px)}
+.cap-wrap .g-body{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
+.g-item:hover .cap-wrap .g-body,.vid-card:hover .cap-wrap .g-body,
+.g-item:focus-within .cap-wrap .g-body{max-height:220px;opacity:1;overflow-y:auto;margin-top:.35rem}
 
 /* ---------- preloader ---------- */
 #preloader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
@@ -85,8 +100,8 @@ header.nav.scrolled{border-color:var(--line)}
 font-size:.95rem;background:linear-gradient(135deg,var(--cobalt),var(--violet));
 box-shadow:0 4px 14px rgba(43,75,216,.35)}
 .brand small{display:block;font-size:.68rem;font-weight:600;color:var(--ink-3);letter-spacing:.04em}
-nav.links{display:flex;gap:1.4rem;align-items:center}
-nav.links a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--ink-2);padding:.5rem .2rem;position:relative}
+nav.links{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+nav.links a{text-decoration:none;font-size:.88rem;font-weight:600;color:var(--ink-2);padding:.5rem .2rem;position:relative}
 nav.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
 background:linear-gradient(90deg,var(--cobalt),var(--teal));transition:width .25s var(--ease)}
 nav.links a:hover,nav.links a.active{color:var(--ink)}
@@ -102,7 +117,7 @@ transition:transform .2s var(--ease),box-shadow .2s}
 #menuBtn{display:none}
 .mobile-menu{flex-direction:column;padding:0 0;gap:.15rem;max-height:0;overflow:hidden;
 transition:max-height .4s var(--ease)}
-.mobile-menu.open{max-height:440px}
+.mobile-menu.open{max-height:640px}
 .mobile-menu a{text-decoration:none;font-weight:700;padding:.85rem .6rem;border-radius:10px;color:var(--ink-2)}
 .mobile-menu a:hover{background:var(--surface-2);color:var(--ink)}
 
@@ -174,39 +189,6 @@ background:linear-gradient(90deg,var(--cobalt),var(--teal));-webkit-background-c
 .sec-head h2{font-size:clamp(1.75rem,4vw,2.55rem);margin-top:.4rem}
 .sec-head p{color:var(--ink-2);margin-top:.6rem}
 
-/* ---------- bento ---------- */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
-.b-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
-padding:1.5rem;position:relative;overflow:hidden;box-shadow:var(--shadow);
-transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.b-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;
-background:linear-gradient(120deg,var(--cobalt),var(--teal),var(--amber));
--webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
--webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .3s;pointer-events:none}
-.b-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
-.b-card:hover::before{opacity:1}
-.b-card h3{font-size:1.1rem;margin-bottom:.45rem}
-.b-card p{color:var(--ink-2);font-size:.92rem}
-.b-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;margin-bottom:1rem}
-.b-a,.b-b{grid-column:span 3}.b-c,.b-d,.b-e{grid-column:span 2}
-.b-metric{font-size:2.1rem;font-weight:800;background:linear-gradient(90deg,var(--cobalt),var(--teal));
--webkit-background-clip:text;background-clip:text;color:transparent}
-.i-blue{background:rgba(43,75,216,.12)}.i-green{background:rgba(13,157,118,.12)}
-.i-amber{background:rgba(245,158,11,.14)}.i-violet{background:rgba(139,92,246,.12)}
-.i-coral{background:rgba(239,99,81,.13)}
-
-/* ---------- timeline ---------- */
-.timeline{position:relative;margin-left:.4rem;padding-left:1.8rem;border-left:2px solid var(--line)}
-.tl-item{position:relative;padding-bottom:2rem}
-.tl-item::before{content:"";position:absolute;left:-2.45rem;top:.3rem;width:14px;height:14px;border-radius:50%;
-background:var(--bg);border:3px solid var(--cobalt)}
-.tl-item:nth-child(2)::before{border-color:var(--teal)}
-.tl-item:nth-child(3)::before{border-color:var(--amber)}
-.tl-item:nth-child(4)::before{border-color:var(--violet)}
-.tl-item time{font-size:.78rem;font-weight:700;color:var(--ink-3);letter-spacing:.06em}
-.tl-item h3{font-size:1.05rem;margin:.2rem 0}
-.tl-item p{color:var(--ink-2);font-size:.92rem;max-width:62ch}
-
 /* ---------- slider ---------- */
 .slider{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);
 box-shadow:var(--shadow-lg);aspect-ratio:16/8;background:var(--surface-2);touch-action:pan-y}
@@ -215,22 +197,23 @@ box-shadow:var(--shadow-lg);aspect-ratio:16/8;background:var(--surface-2);touch-
 .slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);
 transition:transform 1.2s var(--ease)}
 .slide.on img{transform:scale(1)}
-.slide::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;
-background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
-.slide figcaption{position:absolute;inset:auto 0 0 0;padding:1rem 1.2rem 1rem;color:#fff;
-font-size:.92rem;font-weight:600;z-index:1}
-.slide-cap{position:absolute;top:1rem;left:1rem;z-index:1;display:inline-flex;align-items:center;gap:.5rem;
+.slide::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;
+background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none}
+.slide .slide-cap-badge{position:absolute;top:1rem;left:1rem;z-index:2;display:inline-flex;align-items:center;gap:.5rem;
 padding:.4rem .9rem;border-radius:999px;background:rgba(12,15,22,.6);backdrop-filter:blur(6px);
 color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.06em}
-.img-missing{background:linear-gradient(135deg,#2b4bd8,#4f46e5 40%,#0d9d76 70%,#f59e0b);
-color:#fff;text-align:center}
+.slide-text{position:absolute;inset:auto 0 0 0;z-index:2;padding:1.2rem 1.4rem 2.6rem}
+.slide-text .g-head{font-size:clamp(1.1rem,2.6vw,1.7rem)}
+.slide-text .g-body{font-size:clamp(.85rem,1.6vw,1rem);color:rgba(255,255,255,.9);
+max-height:0;opacity:0;overflow:hidden;transition:max-height .55s var(--ease),opacity .4s,margin .4s}
+.slide:hover .slide-text .g-body,.slide.on .slide-text .g-body{max-height:160px;opacity:1;margin-top:.5rem}
 .slider-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
 border:none;cursor:pointer;background:rgba(12,15,22,.55);backdrop-filter:blur(6px);color:#fff;font-size:1.15rem;
-display:grid;place-items:center;transition:background .2s,transform .2s;z-index:2;overflow:hidden}
+display:grid;place-items:center;transition:background .2s,transform .2s;z-index:3;overflow:hidden}
 .slider-btn:hover{background:rgba(12,15,22,.8);transform:translateY(-50%) scale(1.08)}
 .slider-btn:active{transform:translateY(-50%) scale(.9)}
 .slider-btn.prev{left:.8rem}.slider-btn.next{right:.8rem}
-.dots{position:absolute;bottom:.9rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;z-index:2}
+.dots{position:absolute;bottom:.9rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;z-index:3}
 .dots button{width:24px;height:22px;border:none;cursor:pointer;background:none;position:relative;padding:0}
 .dots button::after{content:"";position:absolute;top:50%;left:0;transform:translateY(-50%);
 width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.4)}
@@ -238,10 +221,24 @@ width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.4)}
 background:#fff;width:100%;transform-origin:left;transform:translateY(-50%) scaleX(0);
 animation:dotFill 5s linear forwards}
 @keyframes dotFill{to{transform:translateY(-50%) scaleX(1)}}
-.auto-badge{position:absolute;top:1rem;right:1rem;z-index:2;display:inline-flex;align-items:center;gap:.4rem;
+.auto-badge{position:absolute;top:1rem;right:1rem;z-index:3;display:inline-flex;align-items:center;gap:.4rem;
 padding:.35rem .8rem;border-radius:999px;background:rgba(12,15,22,.6);backdrop-filter:blur(6px);
 color:#fff;font-size:.72rem;font-weight:700}
 .auto-badge .dot{width:7px;height:7px;border-radius:50%;background:#34d399;animation:pulse 2s infinite}
+/* thumbnail preview strip — kun image change huda thaha hunchha */
+.thumbs{display:flex;gap:.55rem;overflow-x:auto;padding:.7rem .2rem;scroll-behavior:smooth}
+.thumbs::-webkit-scrollbar{height:6px}
+.thumbs::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+.sthumb{flex:0 0 auto;width:104px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;cursor:pointer;
+position:relative;border:2px solid transparent;opacity:.55;transition:all .3s var(--ease);background:var(--surface-2)}
+.sthumb img{width:100%;height:100%;object-fit:cover}
+.sthumb:hover{opacity:.9;transform:translateY(-3px)}
+.sthumb.on{opacity:1;border-color:var(--amber);transform:scale(1.06);box-shadow:0 8px 20px rgba(245,158,11,.3)}
+.sthumb .tnum{position:absolute;bottom:2px;left:4px;font-size:.62rem;font-weight:800;color:#fff;
+background:rgba(0,0,0,.55);padding:.05rem .4rem;border-radius:6px;z-index:1}
+.sthumb .arrow-ind{position:absolute;inset:0;display:none;place-items:center;z-index:2;
+background:rgba(245,158,11,.35);color:#fff;font-size:1.1rem;font-weight:900}
+.sthumb.on .arrow-ind{display:grid;animation:pop .3s var(--spring)}
 
 /* ---------- gallery grid ---------- */
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
@@ -252,18 +249,14 @@ transition:transform .3s var(--ease),box-shadow .3s}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .g-item:hover img{transform:scale(1.08)}
 .g-item .img-missing{width:100%;height:100%;display:grid;place-items:center;padding:1rem;font-weight:700;font-size:.9rem}
-.g-item figcaption{position:absolute;inset:auto 0 0 0;padding:1.8rem .9rem .7rem;color:#fff;
-font-size:.82rem;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.72));
-opacity:0;transition:opacity .3s;z-index:1}
-.g-item:hover figcaption,.g-item:focus-visible figcaption{opacity:1}
 .g-item .zoom{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border-radius:10px;
 background:rgba(12,15,22,.55);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;
-font-size:.85rem;opacity:0;transform:scale(.7);transition:all .3s var(--spring);z-index:1}
+font-size:.85rem;opacity:0;transform:scale(.7);transition:all .3s var(--spring);z-index:2}
 .g-item:hover .zoom{opacity:1;transform:scale(1)}
 .fadein{opacity:0;transition:opacity .5s ease}
 .fadein.loaded{opacity:1}
 .g-note{margin-top:1.2rem;font-size:.85rem;color:var(--ink-3)}
-.fb-share{position:absolute;bottom:.6rem;right:.6rem;z-index:2;width:36px;height:36px;border-radius:10px;
+.fb-share{position:absolute;bottom:.6rem;right:.6rem;z-index:3;width:36px;height:36px;border-radius:10px;
 border:none;cursor:pointer;display:grid;place-items:center;font-weight:900;font-size:.9rem;color:#fff;
 background:linear-gradient(135deg,#1877f2,#0b5fce);box-shadow:0 4px 12px rgba(24,119,242,.45);
 transition:transform .25s var(--spring),opacity .3s;text-decoration:none}
@@ -276,17 +269,23 @@ transition:transform .25s var(--spring),opacity .3s;text-decoration:none}
 z-index:1300;display:none;place-items:center;padding:1rem}
 .lightbox.open{display:grid}
 .lb-frame{max-width:min(1000px,94vw);width:100%;position:relative;animation:pop .35s var(--spring)}
-#lbMedia img{width:100%;max-height:76vh;object-fit:contain;border-radius:16px}
+#lbMedia img{width:100%;max-height:66vh;object-fit:contain;border-radius:16px}
+#lbMedia iframe{width:100%;height:70vh;border:none;border-radius:16px;background:#fff}
+#lbMedia video{width:100%;max-height:66vh;border-radius:16px}
 #lbMedia .img-missing{width:100%;min-height:280px;display:grid;place-items:center;color:#fff;
 font-weight:700;padding:2rem;border-radius:16px;
 background:linear-gradient(135deg,#1a1f2e,#2b4bd8 60%,#0d9d76)}
 .lb-count{position:absolute;top:.6rem;left:1rem;color:#fff;font-weight:700;font-size:.85rem;z-index:2;
 font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:.3rem .8rem;border-radius:999px}
 .lb-cap{font-family:var(--serif);color:#fff;text-align:center;margin-top:1rem;font-size:1.15rem;
-font-weight:600;letter-spacing:.01em;line-height:1.55;white-space:pre-wrap;max-width:76ch;
-margin-inline:auto;animation:capPop .55s var(--spring)}
+font-weight:700;letter-spacing:.01em;line-height:1.55;white-space:pre-wrap;max-width:76ch;
+margin-inline:auto;animation:capPop .55s var(--spring);
+background:linear-gradient(90deg,#ffd76a,#fff 40%,#8ab4ff 70%,#ffd76a);background-size:200% auto;
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:capPop .55s var(--spring),gradSlide 5s linear infinite}
+.lb-body{color:rgba(255,255,255,.9);text-align:center;margin-top:.5rem;font-size:.95rem;line-height:1.6;
+white-space:pre-wrap;max-width:76ch;margin-inline:auto;animation:capPop .65s var(--spring)}
 .lb-cap::before{content:"“";display:block;font-size:2.2rem;line-height:.6;color:var(--amber);
-font-family:var(--serif);margin-bottom:.4rem;opacity:.9}
+font-family:var(--serif);margin-bottom:.4rem;opacity:.9;-webkit-text-fill-color:var(--amber)}
 @keyframes capPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
 border:none;cursor:pointer;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;
@@ -341,6 +340,100 @@ font-family:ui-monospace,Menlo,monospace;font-size:.92rem}
 .copy-badge{font-size:.72rem;font-weight:800;background:#34d399;color:#06281e;padding:.15rem .5rem;border-radius:6px;
 display:none}
 .copy-badge.show{display:inline-block;animation:qIn .3s}
+
+/* ---------- CV section ---------- */
+.cv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.cv-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.8rem;
+box-shadow:var(--shadow);position:relative;overflow:hidden;
+transition:transform .35s var(--ease),box-shadow .35s}
+.cv-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+background:linear-gradient(90deg,var(--cobalt),var(--teal),var(--amber));transform:scaleX(0);
+transform-origin:left;transition:transform .45s var(--ease)}
+.cv-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:var(--shadow-lg)}
+.cv-card:hover::before{transform:scaleX(1)}
+.cv-card h3{font-size:1.15rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+.cv-card h3 .ci{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;
+background:linear-gradient(135deg,rgba(43,75,216,.14),rgba(139,92,246,.14))}
+.cv-card dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;font-size:.9rem}
+.cv-card dt{font-weight:700;color:var(--ink-3);white-space:nowrap}
+.cv-card dd{color:var(--ink-2)}
+.cv-full{grid-column:1/-1}
+.cv-list{list-style:none;font-size:.92rem}
+.cv-list li{padding:.45rem .2rem .45rem 1.6rem;position:relative;color:var(--ink-2);
+border-bottom:1px dashed var(--line);transition:background .25s,padding-left .25s var(--ease)}
+.cv-list li:last-child{border:none}
+.cv-list li::before{content:"◆";position:absolute;left:.2rem;top:.5rem;font-size:.6rem;color:var(--cobalt)}
+.cv-list li:hover{background:rgba(43,75,216,.05);padding-left:1.9rem}
+.cv-list li b{color:var(--ink)}
+.cv-job{border:1px solid var(--line);border-radius:var(--r-md);padding:1.2rem 1.4rem;margin-bottom:1rem;
+background:var(--surface-2);transition:all .3s var(--ease);cursor:default}
+.cv-job:hover{background:var(--surface);transform:translateX(6px);box-shadow:var(--shadow);border-color:var(--cobalt)}
+.cv-job h4{font-size:1rem;color:var(--ink)}
+.cv-job .jorg{font-size:.82rem;color:var(--cobalt);font-weight:700}
+.cv-job .jdate{font-size:.78rem;color:var(--ink-3);font-style:italic}
+.cv-job ul{margin-top:.5rem;padding-left:1.1rem;color:var(--ink-2);font-size:.88rem}
+.cv-table-wrap{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--line)}
+table.cv-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:640px;background:var(--surface)}
+.cv-table th{background:linear-gradient(135deg,var(--cobalt),var(--indigo));color:#fff;padding:.7rem .8rem;
+text-align:left;font-weight:700;position:sticky;top:0}
+.cv-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);color:var(--ink-2);transition:background .2s}
+.cv-table tr{transition:transform .25s var(--ease)}
+.cv-table tbody tr:hover{background:rgba(43,75,216,.07)}
+.cv-table tbody tr:hover td{transform:none}
+.cv-zoom{transition:transform .35s var(--spring)}
+.cv-zoom:hover{transform:scale(1.015)}
+
+/* ---------- politics section ---------- */
+.pol-hero{border-radius:28px;padding:clamp(2rem,5vw,3.4rem);color:#fff;position:relative;overflow:hidden;
+background:linear-gradient(135deg,#0c1230,#7c1d3f 55%,#b91c1c);box-shadow:var(--shadow-lg)}
+.pol-hero::before{content:"🚩";position:absolute;font-size:14rem;right:-2rem;top:-3rem;opacity:.08;transform:rotate(-12deg)}
+.pol-hero .g-head{font-size:clamp(1.5rem,3.6vw,2.3rem);-webkit-text-fill-color:transparent}
+.pol-hero .pol-lead{margin-top:1rem;font-size:1rem;line-height:1.75;color:rgba(255,255,255,.94);white-space:pre-wrap}
+.pol-tl{margin-top:2.4rem}
+.pol-tl .tl-item::before{background:var(--bg);border-color:#b91c1c}
+.pol-tl .tl-item:nth-child(2)::before{border-color:#ef6351}
+.pol-tl .tl-item:nth-child(3)::before{border-color:var(--amber)}
+.pol-tl .tl-item:nth-child(4)::before{border-color:var(--violet)}
+.pol-tl .tl-item:nth-child(5)::before{border-color:var(--teal)}
+.pol-tl .tl-item:nth-child(6)::before{border-color:var(--cobalt)}
+
+/* ---------- files hub ---------- */
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem}
+.file-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:1.3rem;
+box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;
+transition:transform .3s var(--ease),box-shadow .3s}
+.file-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--shadow-lg)}
+.file-card .fx{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;
+font-weight:900;font-size:.78rem;color:#fff;margin-bottom:.9rem;letter-spacing:.02em;
+transition:transform .35s var(--spring)}
+.file-card:hover .fx{transform:scale(1.12) rotate(-6deg)}
+.file-card .fname{font-weight:700;font-size:.92rem;word-break:break-all;line-height:1.35}
+.file-card .fsize{font-size:.76rem;color:var(--ink-3);margin-top:.2rem}
+.file-card .fcap{font-size:.8rem;color:var(--ink-2);margin-top:.4rem;white-space:pre-wrap}
+.file-card .factions{display:flex;gap:.5rem;margin-top:.9rem}
+.file-card .factions a,.file-card .factions button{flex:1;text-align:center;padding:.5rem .4rem;border-radius:10px;
+font-size:.78rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;min-height:40px;
+transition:transform .2s var(--ease),filter .2s}
+.file-card .factions a:hover,.file-card .factions button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.fa-open{background:linear-gradient(135deg,var(--cobalt),var(--indigo));color:#fff}
+.fa-dl{background:rgba(43,75,216,.12);color:var(--cobalt)}
+.fx-pdf{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.fx-doc{background:linear-gradient(135deg,#2b4bd8,#4f46e5)}
+.fx-xls{background:linear-gradient(135deg,#16a34a,#0d9d76)}
+.fx-ppt{background:linear-gradient(135deg,#f97316,#ea580c)}
+.fx-zip{background:linear-gradient(135deg,#a16207,#854d0e)}
+.fx-txt{background:linear-gradient(135deg,#6d7482,#454b58)}
+.fx-media{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
+.fx-gen{background:linear-gradient(135deg,var(--teal),var(--emerald))}
+
+/* ---------- audio ---------- */
+.audio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem;margin-top:1.4rem}
+.audio-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:1.2rem;
+box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s}
+.audio-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.audio-card .a-head{margin-bottom:.2rem}
+.audio-card .g-body{color:var(--ink-2);margin-bottom:.6rem}
+.audio-card audio{width:100%;height:44px}
 
 /* ---------- footer ---------- */
 footer.site{border-top:1px solid var(--line);padding:3rem 0 2rem;margin-top:2rem;position:relative;overflow:hidden}
@@ -422,12 +515,13 @@ transition:transform .35s var(--spring),background .3s}
 background:rgba(12,15,22,.6);backdrop-filter:blur(6px);color:#fff;font-size:.72rem;font-weight:700;
 display:flex;align-items:center;gap:.4rem}
 .vid-tag .rec{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pulse 1.6s infinite}
-.vid-cap{position:absolute;inset:auto 0 0 0;z-index:2;padding:2rem 3.2rem .9rem 1rem;color:#fff;font-weight:700;
-font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-.vid-cap small{display:block;font-weight:500;font-size:.76rem;opacity:.85}
 .vid-note{margin-top:1.2rem;font-size:.85rem;color:var(--ink-3)}
+.mute-badge{position:absolute;top:.8rem;right:.8rem;z-index:3;padding:.3rem .7rem;border-radius:999px;
+font-size:.68rem;font-weight:800;color:#fff;background:rgba(12,15,22,.65);backdrop-filter:blur(6px);
+display:flex;align-items:center;gap:.35rem;transition:background .3s}
+.mute-badge.soundon{background:linear-gradient(135deg,#16a34a,#0d9d76)}
 
-@media(max-width:1023px){.vid-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1023px){.vid-grid{grid-template-columns:repeat(2,1fr)}.cv-grid{grid-template-columns:1fr}}
 @media(max-width:639px){.vid-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.vid-card:hover{transform:none}}
 
@@ -452,6 +546,7 @@ nav.links{display:none}
 .slider{aspect-ratio:4/3}
 .slider-btn{width:40px;height:40px}
 .dev-card{padding:1.3rem 1.2rem}
+.sthumb{width:84px}
 }
 /* ---------- content protection ---------- */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -500,6 +595,9 @@ img{-webkit-user-drag:none}
 <a href="#story" data-i18n="navStory">मेरो कथा</a>
 <a href="#moments" data-i18n="navMoments">व्यक्तिगत क्षण</a>
 <a href="#development" data-i18n="navDev">विकासका काम</a>
+<a href="#politics" data-i18n="navPol">राजनीतिक जीवनी</a>
+<a href="#cv" data-i18n="navCv">बायोडाटा</a>
+<a href="#files" data-i18n="navFiles">फाइलहरू</a>
 <a href="#services" data-i18n="navServices">जोडिने बाटाहरू</a>
 <a href="#contact" data-i18n="navContact">सम्पर्क</a>
 </nav>
@@ -512,7 +610,9 @@ img{-webkit-user-drag:none}
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
 <a href="#work" data-i18n="navWork">कामहरू</a><a href="#story" data-i18n="navStory">मेरो कथा</a>
 <a href="#moments" data-i18n="navMoments">व्यक्तिगत क्षण</a><a href="#development" data-i18n="navDev">विकासका काम</a>
-<a href="#services" data-i18n="navServices">जोडिने बाटाहरू</a><a href="#contact" data-i18n="navContact">सम्पर्क</a>
+<a href="#politics" data-i18n="navPol">राजनीतिक जीवनी</a><a href="#cv" data-i18n="navCv">बायोडाटा</a>
+<a href="#files" data-i18n="navFiles">फाइलहरू</a><a href="#services" data-i18n="navServices">जोडिने बाटाहरू</a>
+<a href="#contact" data-i18n="navContact">सम्पर्क</a>
 </nav>
 </div>
 </header>
@@ -532,8 +632,8 @@ img{-webkit-user-drag:none}
 <div class="hero-facts">
 <div class="fact"><b>9</b><span data-i18n="factWards">वडाहरू</span></div>
 <div class="fact"><b>25k+</b><span data-i18n="factResidents">नागरिक</span></div>
-<div class="fact"><b>1982</b><span data-i18n="factBorn">धनकुटामा जन्म</span></div>
-<div class="fact"><b>2011</b><span data-i18n="factPublic">सार्वजनिक जीवन सुरु</span></div>
+<div class="fact"><b>2035</b><span data-i18n="factBorn">धनकुटामा जन्म (वि.सं.)</span></div>
+<div class="fact"><b>2074</b><span data-i18n="factPublic">मेयर निर्वाचित</span></div>
 </div>
 </div>
 <div class="portrait-wrap reveal">
@@ -552,7 +652,7 @@ img{-webkit-user-drag:none}
 <div class="sec-head reveal">
 <span class="kicker" data-i18n="spotKicker">झलक</span>
 <h2 data-i18n="spotTitle">हाम्रा कामका मुख्य उपलब्धिहरू</h2>
-<p data-i18n="spotDesc">स्वतः चल्ने स्लाइडसो — एरो, डट, स्वाइप र किबोर्ड सबै चल्छ।</p>
+<p data-i18n="spotDesc">स्वतः चल्ने स्लाइडसो — तलको सानो preview मा कुन फोटो आउँदैछ सो देखिन्छ। एरो, डट, स्वाइप र किबोर्ड सबै चल्छन्।</p>
 </div>
 <div class="slider reveal" id="slider" aria-roledescription="carousel" aria-label="Highlights carousel">
 <button class="slider-btn prev" id="sPrev" aria-label="Previous slide">‹</button>
@@ -561,6 +661,7 @@ img{-webkit-user-drag:none}
 <div class="dots" id="sDots" role="tablist" aria-label="Slide indicators"></div>
 <span class="auto-badge"><span class="dot"></span>Auto</span>
 </div>
+<div class="thumbs" id="sThumbs" aria-label="Slide thumbnails"></div>
 </div>
 </section>
 
@@ -608,13 +709,13 @@ img{-webkit-user-drag:none}
 <div class="sec-head reveal">
 <span class="kicker" data-i18n="storyKicker">मेरो यात्रा</span>
 <h2 data-i18n="storyTitle">धनकुटाका कक्षाकोठादेखि मेयरको कुर्सीसम्म</h2>
-<p data-i18n="storyDesc">म वि.सं. २०३९ (२२ डिसेम्बर १९८२) मा यहीँ जन्मेँ। मेरो यात्राका हरेक पाइला यस सहर र यहाँका मान्छेले बनाएका हुन्।</p>
+<p data-i18n="storyDesc">म वि.सं. २०३५ (७ पुस) मा यहीँ जन्मेँ। मेरो यात्राका हरेक पाइला यस सहर र यहाँका मान्छेले बनाएका हुन्।</p>
 </div>
 <div class="timeline">
 <div class="tl-item reveal"><time data-i18n="tl1t">बाल्यकाल · जितपुर, धनकुटा</time><h3 data-i18n="tl1h">श्री जनता माध्यमिक विद्यालय</h3><p data-i18n="tl1d">सबै थालनी यहीँबाट — जितपुरका कक्षाकोठामा मेहनत र समुदायको महत्त्व सिक्दै।</p></div>
 <div class="tl-item reveal"><time data-i18n="tl2t">विद्यार्थी राजनीति</time><h3 data-i18n="tl2h">धनकुटा बहुमुखी क्याम्पस</h3><p data-i18n="tl2d">उच्च अध्ययन र विद्यार्थीको हक तथा क्याम्पस विकासका लागि संगठित हुने पहिलो अनुभव।</p></div>
-<div class="tl-item reveal"><time data-i18n="tl3t">सन् २०११ देखि</time><h3 data-i18n="tl3h">सार्वजनिक सेवाको जीवन</h3><p data-i18n="tl3d">धनकुटाभर वर्षौँको तल्लो तहको राजनीतिक काम — सुन्दै, मिलाउँदै, साना उपलब्धिले ठूलो विश्वास बनाउँदै।</p></div>
-<div class="tl-item reveal"><time data-i18n="tl4t">आज</time><h3 data-i18n="tl4h">मेयर, महालक्ष्मी नगरपालिका</h3><p data-i18n="tl4d">महालक्ष्मीलाई कोशी प्रदेशको नमुना नगरपालिका बनाउने टिमको नेतृत्व — सफा, जोडिएको र आत्मविश्वासी।</p></div>
+<div class="tl-item reveal"><time data-i18n="tl3t">सन् २००९ देखि</time><h3 data-i18n="tl3h">सामाजिक सेवाको जीवन — HUSADEC नेपाल</h3><p data-i18n="tl3d">मानव अधिकार, खानेपानी र सामुदायिक विकासका अभियानहरू — कार्यकारी निर्देशकका रूपमा वर्षौँको सेवा।</p></div>
+<div class="tl-item reveal"><time data-i18n="tl4t">वि.सं. २०७४</time><h3 data-i18n="tl4h">मेयर, महालक्ष्मी नगरपालिका</h3><p data-i18n="tl4d">महालक्ष्मीलाई कोशी प्रदेशको नमुना नगरपालिका बनाउने टिमको नेतृत्व — सफा, जोडिएको र आत्मविश्वासी।</p></div>
 </div>
 </div>
 </section>
@@ -624,7 +725,7 @@ img{-webkit-user-drag:none}
 <div class="sec-head reveal">
 <span class="kicker" data-i18n="pmKicker">व्यक्तिगत क्षण</span>
 <h2 data-i18n="pmTitle">जमिनमा, जनतासँग</h2>
-<p data-i18n="pmDesc">कुनै पनि फोटोमा क्लिक गर्नुहोस् — फुल-स्क्रिन भ्यूअरमा एरो कि वा स्वाइप गरेर हेर्न सकिन्छ। हरेक फोटो/भिडियोमा 📘 थिचेर Facebook मा शेयर गर्न सकिन्छ।</p>
+<p data-i18n="pmDesc">हरेक फोटोमा gradient headline र थप विवरण छ — फोटोमा hover/click गर्दा पूरा देखिन्छ। क्लिक गर्दा फुल-स्क्रिन भ्यूअर खुल्छ।</p>
 </div>
 <div class="gallery" id="aGallery"></div>
 </div>
@@ -635,7 +736,7 @@ img{-webkit-user-drag:none}
 <div class="sec-head reveal">
 <span class="kicker" data-i18n="dwKicker">नगरमा गरिएका काम</span>
 <h2 data-i18n="dwTitle">हाम्रो नगरपालिकाको विकासका कामहरू</h2>
-<p data-i18n="dwDesc">प्रगतिका ९३ क्षणहरू — सडक, खानेपानी, विद्यालय र महोत्सव। भ्यूअर खोलेर स्वाइप गर्दै जानुहोस्।</p>
+<p data-i18n="dwDesc">प्रगतिका क्षणहरू — सडक, खानेपानी, विद्यालय र महोत्सव। भ्यूअर खोलेर स्वाइप गर्दै जानुहोस्।</p>
 </div>
 <div class="gallery" id="bGallery"></div>
 </div>
@@ -646,10 +747,207 @@ img{-webkit-user-drag:none}
 <div class="sec-head reveal">
 <span class="kicker" data-i18n="itKicker">सूचना प्रविधिका काम</span>
 <h2 data-i18n="itTitle">डिजिटल कामका झलकहरू — भिडियोमा</h2>
-<p data-i18n="itDesc">होभर गर्नुहोस् — भिडियो मौन आफैँ चल्छ। क्लिक गर्दा मात्र आवाजसहित फुल-स्क्रिनमा हेर्न सकिन्छ।</p>
+<p data-i18n="itDesc">भिडियो आफैँ मौन (loop) चल्छ। क्लिक गर्दा आवाज खुल्छ — फेरि क्लिक गर्दा मौन। फुल-स्क्रिनका लागि ⤢ थिच्नुहोस्।</p>
 </div>
 <div class="vid-grid" id="vidGrid"></div>
-<p class="vid-note" data-i18n="itNote">📷 भिडियो फाइलहरू (it1.mp4, it2.mp4, it3.mp4) यो HTML फाइलसँगै राख्नुहोस् — .mp4 र .webm दुवै चल्छ।</p>
+<div class="audio-grid" id="audioGrid"></div>
+<p class="vid-note" data-i18n="itNote">🎵 अडियो र भिडियो दुवै अपलोड गर्न मिल्छ — .mp4, .webm, .mov, .mkv, .mp3, .wav, .m4a लगायत सबै चल्छ।</p>
+</div>
+</section>
+
+<section id="files">
+<div class="container">
+<div class="sec-head reveal">
+<span class="kicker" data-i18n="flKicker">फाइलहरू</span>
+<h2 data-i18n="flTitle">कागजात र फाइल हब</h2>
+<p data-i18n="flDesc">PDF, Word, Excel, PowerPoint, तस्बिर, अडियो — जुनसुकै फाइल अपलोड गर्न मिल्छ। PDF सिधै preview हेर्न मिल्छ, अरू फाइल खोल्न/डाउनलोड गर्न मिल्छ।</p>
+</div>
+<div class="file-grid" id="fileGrid"></div>
+</div>
+</section>
+
+<section id="politics">
+<div class="container">
+<div class="pol-hero reveal">
+<div class="g-head" data-i18n="polTitle">🚩 हालसम्मको संक्षिप्त राजनीतिक जीवनी — पर्शुराम नेपाल</div>
+<p class="pol-lead" data-i18n="polLead">पर्शुराम नेपालका दुई जना ठुला बुवाहरू बोधराज (गोविन्द) र इन्द्र नेपाल बनारस पठ्नुभएको र उतै पुष्पलाल, मनोमन लगायत नेतासँगको संगतमा कम्युनिस्ट आन्दोलनमा जोडिनुभए सँगै परिवारहरू कम्युनिस्ट आन्दोलनमा जोडिनुभएको।
+
+पर्शुराम नेपाल नेपाली राजनीतिक तथा सामाजिक क्षेत्रमा सक्रिय तथा अनुभवी नेतृत्वका रूपमा परिचित हुनुहुन्छ। उहाँ नेकपा (एमाले) धनकुटाका जिल्ला सचिव हुनुका साथै महालक्ष्मी नगरपालिकाका प्रथम नगर प्रमुखको रूपमा समेत जिम्मेवारी निर्वाह गरिसक्नुभएको छ। सानैदेखि साहित्य क्षेत्रमा पनि सक्रिय हुनुहुन्छ — साहित्यिक नाम "पी.आर. पार्के"।
+
+सानैदेखि विद्यार्थी जीवनबाट राजनीति, सामाजिक जागरण र समाज रूपान्तरणको अभियानमा सक्रिय रहँदै आउनुभएका उहाँले जनताको अधिकार, विकास, सुशासन तथा सामाजिक न्याय र सामाजिक एकताका विषयलाई निरन्तर प्राथमिकतामा राख्नुभएको छ। उहाँको नेतृत्वमा स्थानीय विकास, जनसहभागिता, शिक्षा, स्वास्थ्य पूर्वाधार तथा सामाजिक चेतनासम्बन्धी विभिन्न अभियानहरू सञ्चालन भएका छन्। सरल जीवनशैली, जनतासँगको निकट सम्बन्ध, स्पष्ट विचार र संगठन निर्माणमा सक्रिय भूमिकाका कारण उहाँलाई जिल्लामा एक प्रतिबद्ध तथा जनमुखी नेताका रूपमा चिनिन्छ। राष्ट्रहित, सामाजिक न्याय, लोकतन्त्र र समृद्ध समाज निर्माणको लक्ष्यसहित उहाँ निरन्तर राजनीतिक तथा सामाजिक अभियानमा सक्रिय रहनुभएको छ।</p>
+</div>
+<div class="pol-tl">
+<div class="timeline">
+<div class="tl-item reveal"><time>वि.सं. २०४३–४४</time><h3>भूमिगत अखिल (अनेरास्ववियु) भेला-बैठक</h3><p>दाइहरू खगेन्द्र, विमल नेपाल, दधिराम चुवान लगायतसँग भूमिगत अखिलको भेला-बैठकमा सहभागी।</p></div>
+<div class="tl-item reveal"><time>वि.सं. २०४४</time><h3>अनेरास्ववियु — जनता मा. वि., सह-प्रा.क. सदस्य</h3><p>९–१० वर्षको उमेरमा जनता माध्यमिक विद्यालय जितपुर धनकुटामा अनेरास्ववियुको सदस्यता।</p></div>
+<div class="tl-item reveal"><time>वि.सं. २०४६–४८</time><h3>प्रा.क. सह-अध्यक्ष → सचिव → अध्यक्ष</h3><p>२०४६ मा सह-प्रा.क. अध्यक्ष (कक्षा ६), २०४७ मा प्रा.क. सचिव, २०४८ मा प्रा. अध्यक्ष।</p></div>
+<div class="tl-item reveal"><time>वि.सं. २०४८–५५</time><h3>अनेरास्ववियु इलाका नं. १० — सदस्यदेखि संयोजकसम्म</h3><p>२०४८ इलाका कमिटी सदस्य, २०४९–५० सचिव, २०५०–५१ संयोजक, २०५२–५३ क्षेत्रीय कमिटी (क्षेत्र नं. २ धनकुटा) संयोजक/अध्यक्ष, २०५४–५५ जिल्ला कमिटी सदस्य।</p></div>
+<div class="tl-item reveal"><time>वि.सं. २०५६–६३</time><h3>क्याम्पस र जिल्ला स्तरको नेतृत्व</h3><p>२०५६ धनकुटा बहुमुखी क्याम्पस प्रा.क. उपाध्यक्ष, जिल्ला कमिटी सचिवालय सदस्य, क्षेत्रीय इन्चार्ज। २०५७ अनेरास्ववियु जिल्ला कमिटी सचिव। २०५७ स्ववियु उप-सभापति (निर्वाचित), २०५८ असारदेखि स्ववियु का.वा. सभापति, स्ववियु काउन्सिल पूर्वाञ्चल सचिवालय सदस्य, प्ररायु संघ इलाका नं. १० संयोजक। २०५९–६० अनेरास्ववियु जिल्ला कमिटी उपाध्यक्ष। २०६२–६३ को जनआन्दोलनमा युवा-विद्यार्थीको नेतृत्व गर्दै मोर्चामा सहभागी; प्रहरी प्रशासनसँग झडप हुँदा पटक-पटक घाइते र गिरफ्तारी।</p></div>
+<div class="tl-item reveal"><time>वि.सं. २०६४ – हालसम्म</time><h3>नेकपा (एमाले) जिल्ला नेतृत्व र नगर प्रमुख</h3><p>२०६४ देखि नेकपा (एमाले) जिल्ला कमिटी सदस्य, २०६६ देखि जिल्ला पार्टी सचिवालय सदस्य, २०८१ देखि जिल्ला पार्टी सचिव (हालसम्म)। २०७४ को स्थानीय निर्वाचनमा महालक्ष्मी नगरपालिका धनकुटाको मेयर (नगर प्रमुख) मा निर्वाचित। माओवादीबाट पटक-पटक अपहरणको प्रयासबाट प्रताडित।</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="cv">
+<div class="container">
+<div class="sec-head reveal">
+<span class="kicker" data-i18n="cvKicker">करिकुलम भिटे</span>
+<h2 data-i18n="cvTitle">पर्शुराम नेपाल — बायोडाटा</h2>
+<p data-i18n="cvDesc">व्यक्तिगत विवरण, अनुभव, शिक्षा, सीप र तालिमहरू — पूर्ण विवरण। कार्डमा hover गर्नुहोस्।</p>
+</div>
+
+<div class="cv-grid">
+<article class="cv-card cv-zoom reveal">
+<h3><span class="ci">👤</span><span data-i18n="cvPer">व्यक्तिगत विवरण</span></h3>
+<dl>
+<dt>पूरा नाम</dt><dd>पर्शु राम नेपाल (पी.आर. पार्के)</dd>
+<dt>जन्म मिति</dt><dd>२२ डिसेम्बर १९७८ (२०३५/०९/०७ वि.सं.)</dd>
+<dt>लिङ्ग</dt><dd>पुरुष</dd>
+<dt>राष्ट्रियता</dt><dd>नेपाली</dd>
+<dt>वैवाहिक स्थिति</dt><dd>विवाहित — श्रीमती: गीता देवी नेपाल (लुइटेल)</dd>
+<dt>पिता / माता</dt><dd>हेमचन्द्र नेपाल / इन्दिरा नेपाल</dd>
+<dt>धर्म / रगत</dt><dd>हिन्दू / A+</dd>
+<dt>कायम मुआब्यायी ठेगाना</dt><dd>अर्खौले जितपुर-१, धनकुटा, नेपाल</dd>
+<dt>सम्पर्क ठेगाना</dt><dd>धनकुटा-७, हुलाकटोल, नेपाल</dd>
+<dt>फोन</dt><dd>+९७७-९८५२०५०२८० (मोबाइल) | ०२६-५२०६०६ (कार्यालय)</dd>
+<dt>इमेल</dt><dd>parkenp790@gmail.com</dd>
+</dl>
+</article>
+
+<article class="cv-card cv-zoom reveal">
+<h3><span class="ci">🎯</span><span data-i18n="cvObj">करियर उद्देश्य</span></h3>
+<p style="font-size:.93rem;color:var(--ink-2)">राष्ट्रिय वा अन्तर्राष्ट्रिय, निजी वा विकास क्षेत्रको गतिशील संस्थाभित्र नेतृत्वको जिम्मेवारी प्राप्त गरी परियोजना व्यवस्थापन, मानव अधिकार, सामुदायिक संगठन र संस्थागत नेतृत्वमा भएको व्यापक अनुभवका माध्यमबाट दिगो प्रभाव सिर्जना गर्ने।</p>
+<h3 style="margin-top:1.4rem"><span class="ci">🗣️</span><span data-i18n="cvLang">भाषा दक्षता</span></h3>
+<div class="cv-table-wrap"><table class="cv-table"><thead><tr><th>भाषा</th><th>बोलाइ</th><th>पढाइ</th><th>लेखाइ</th></tr></thead>
+<tbody>
+<tr><td><b>नेपाली</b></td><td>निर्वाह</td><td>राम्रो</td><td>राम्रो</td></tr>
+<tr><td><b>अङ्ग्रेजी</b></td><td>निर्वाह</td><td>राम्रो</td><td>राम्रो</td></tr>
+<tr><td><b>हिन्दी</b></td><td>मध्यम</td><td>मध्यम</td><td>मध्यम</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="cv-card cv-full cv-zoom reveal">
+<h3><span class="ci">💼</span><span data-i18n="cvExp">कार्य अनुभव</span></h3>
+<div class="cv-job"><h4>कार्यकारी निर्देशक (Executive Director)</h4>
+<div class="jorg">मानव अधिकार, सामाजिक चेतना तथा विकास केन्द्र (HUSADEC नेपाल), धनकुटा</div>
+<div class="jdate">२००९ – हालसम्म</div>
+<ul><li>कार्यालय व्यवस्थापन, कर्मचारी समन्वय र टिम सञ्चालनको समग्र निरीक्षण।</li>
+<li>संस्थागत कार्यक्रमको योजना, कार्यान्वयन, अनुगमन र मूल्याङ्कनको नेतृत्व।</li>
+<li>आन्तरिक नीति तथा आचारसंहिता तर्जुमा र कार्यान्वयन।</li>
+<li>दाता, सरोकारवाला र साझेदार संस्थासँग नीति निर्माण, रणनीतिक योजना र साझेदारी विकासमा प्रतिनिधित्व।</li></ul></div>
+<div class="cv-job"><h4>टिम लिडर — ग्रामीण खानेपानी तथा सरसफाइ कार्यक्रम</h4>
+<div class="jorg">फण्ड डेभलपमेन्ट बोर्ड र HUSADEC नेपाल</div>
+<div class="jdate">जुन २०१६ – हालसम्म</div>
+<ul><li>खानेपानी योजना तथा ODF / Post-ODF गतिविधिहरूको व्यवस्थापन र कार्यान्वयन।</li>
+<li>सपोर्ट अर्गनाइजेसन (SO) र RWSSFDB बीच प्रमुख लियाजन अधिकृत।</li>
+<li>सामुदायिक outreach, विकास चरण योजना र सरोकारवाला समन्वयको नेतृत्व।</li>
+<li>परियोजना टिमको अनुगमन, प्रगति प्रतिवेदन तयारी।</li></ul></div>
+<div class="cv-job"><h4>परियोजना संयोजक — सामाजिक गतिशीलता कार्यक्रम</h4>
+<div class="jorg">HUSADEC नेपाल (LGCDP सहयोग)</div>
+<div class="jdate">सेप्टेम्बर २०१० – जुलाई २०१६</div>
+<ul><li>FOT छलफल सञ्चालन, निष्कर्ष संश्लेषण र अन्तिम प्रतिवेदन तयारी।</li>
+<li>आजीविका सुधार योजना (LIP) सहजीकरण र क्षमता अभिवृद्धि तालिम।</li>
+<li>CBO समन्वय र सामुदायिक गतिशीलता अभियानको नेतृत्व।</li>
+<li>तालिम तथा कार्यशाला म्यानुअल डिजाइन र विकास।</li></ul></div>
+<div class="cv-job"><h4>परियोजना संयोजक — सुरक्षा र कानूनी शासन अनुकूल कार्यक्रम</h4>
+<div class="jorg">USIP र HUSADEC नेपाल, धनकुटा</div>
+<div class="jdate">अगस्ट २००९ – २०१५</div>
+<ul><li>CBO, नागरिक समाज र कानून व्यवसायीहरूबीच नेपाल प्रहरीको भूमिकाबारे सामाजिक संवाद।</li>
+<li>कानून कार्यान्वयन प्रति जनधारणाको तथ्याङ्क सङ्कलन र विश्लेषण।</li>
+<li>न्याय, सुरक्षा र कानूनी शासनका संवादहरूको सहजीकरण।</li>
+<li>तालिम म्यानुअल डिजाइन; मानव अधिकार उल्लङ्घनका तथ्याङ्क खोज र अनुगमन।</li></ul></div>
+<div class="cv-job"><h4>फोकल पर्सन — SIP कार्यक्रम</h4><div class="jorg">HUSADEC नेपाल, धनकुटा</div><div class="jdate">मे २०१० – मार्च २०११</div>
+<ul><li>मानव अधिकार तालिम सञ्चालन; शान्ति र मानव अधिकारको पक्षमा अभियान।</li><li>मानव अधिकार रक्षकहरूको सहयोग र CSO सञ्जाल बलियो बनाउने काम।</li></ul></div>
+<div class="cv-job"><h4>फोकल पर्सन</h4><div class="jorg">लोकतन्त्र र निर्वाचन महासङ्घ नेपाल (DEAN)</div><div class="jdate">अक्टोबर २००७ – मे २००८</div>
+<ul><li>संविधानसभा निर्वाचन अवलोकन र निर्वाचन हिंसा अनुगमन।</li><li>तथ्याङ्क खोज मिशन र विस्तृत निर्वाचन प्रतिवेदन।</li></ul></div>
+<div class="cv-job"><h4>मानव अधिकार वर्ष पुस्तिका प्रतिनिधि</h4><div class="jorg">इन्फर्मल सेक्टर सर्भिस सेन्टर (INSEC), काठमाडौँ</div><div class="jdate">अप्रिल २००४ – जुलाई २००६</div>
+<ul><li>धनकुटा जिल्लाभर मानव अधिकारको अनुगमन र संवर्धन।</li><li>सशस्त्र द्वन्द्वकालमा पीडित उद्धारमा सहयोग।</li><li>मानव अधिकार उल्लङ्घनको कागजातीकरण र रक्षक तालिम।</li></ul></div>
+</article>
+
+<article class="cv-card cv-full cv-zoom reveal">
+<h3><span class="ci">🎓</span><span data-i18n="cvEdu">शैक्षिक योग्यता</span></h3>
+<div class="cv-table-wrap"><table class="cv-table"><thead><tr><th>तह / उपाधि</th><th>संस्था</th><th>विश्वविद्यालय</th><th>उत्तीर्ण वर्ष</th><th>विषय</th></tr></thead><tbody>
+<tr><td><b>M.Ed.</b></td><td>धनकुटा बहुमुखी क्याम्पस</td><td>त्रिभुवन विश्वविद्यालय</td><td>चलिरहेको</td><td>नेपाली र ग्रामीण विकास</td></tr>
+<tr><td><b>B.Ed.</b></td><td>धनकुटा बहुमुखी क्याम्पस</td><td>त्रिभुवन विश्वविद्यालय</td><td>२००९</td><td>नेपाली</td></tr>
+<tr><td><b>I.Ed.</b></td><td>धनकुटा बहुमुखी क्याम्पस</td><td>त्रिभुवन विश्वविद्यालय</td><td>२०००</td><td>अङ्ग्रेजी र नेपाली</td></tr>
+<tr><td><b>S.L.C.</b></td><td>श्री जनता उ.मा.वि., जितपुर, धनकुटा</td><td>S.L.C. बोर्ड, नेपाल</td><td>१९९८</td><td>गणित, तथ्याङ्क, ग्रामीण अर्थशास्त्र, कृषि</td></tr>
+</tbody></table></div>
+</article>
+
+<article class="cv-card cv-zoom reveal">
+<h3><span class="ci">🧠</span><span data-i18n="cvSkill">सीप र क्षमता</span></h3>
+<ul class="cv-list">
+<li><b>कार्यक्रम तथा संस्थागत व्यवस्थापन:</b> रणनीतिक योजना, सहभागी योजना प्रक्रिया, संस्थागत क्षमता अभिवृद्धि, सार्वजनिक लेखापरीक्षण, सुशासन।</li>
+<li><b>मानव अधिकार र सामाजिक समावेशीकरण:</b> तथ्याङ्क खोज, उल्लङ्घन अनुगमन, GESI, अधिकारमूलक (RBA) विकास।</li>
+<li><b>सञ्चार र नेतृत्व:</b> पारस्परिक सञ्चार, सरोकारवाला सञ्जाल, सामुदायिक गतिशीलता, कार्यशाला सहजीकरण।</li>
+<li><b>प्राविधिक सीप:</b> MS Office (Word, Excel, PowerPoint), इमेल, इन्टरनेट; LMV सवारी चालक अनुमतिपत्र।</li>
+</ul>
+<h3 style="margin-top:1.2rem"><span class="ci">🤝</span><span data-i18n="cvMem">सदस्यता</span></h3>
+<ul class="cv-list">
+<li><b>महासचिव र आजीवन सदस्य:</b> HUSADEC नेपाल, धनकुटा</li>
+<li><b>केन्द्रीय सदस्य र पूर्वाञ्चल इन्चार्ज:</b> NGO महासङ्घ नेपाल</li>
+<li><b>सदस्य:</b> क्षेत्रीय WASH समन्वय समिति (R-WASH-CC), पूर्वी क्षेत्र</li>
+<li><b>आजीवन सदस्य:</b> नेपाल रेडक्रस सोसाइटी</li>
+</ul>
+</article>
+
+<article class="cv-card cv-full cv-zoom reveal">
+<h3><span class="ci">📜</span><span data-i18n="cvTrain">तालिम तथा कार्यशाला (भाग लिएका)</span></h3>
+<div class="cv-table-wrap"><table class="cv-table"><thead><tr><th>S.N.</th><th>तालिम / कार्यशाला</th><th>अवधि</th><th>स्थान</th><th>आयोजक</th></tr></thead><tbody>
+<tr><td>१</td><td>Community Action Planning (CAP) र HHS — टिम लिडर र WASH अधिकृत (Batch X)</td><td>५ दिन</td><td>मकवानपुर</td><td>फण्ड डेभलपमेन्ट बोर्ड</td></tr>
+<tr><td>२</td><td>Ecological Sanitation (ECOSAN) ToT</td><td>३ दिन</td><td>धनकुटा</td><td>R-WASH-CC, पूर्वी क्षेत्र</td></tr>
+<tr><td>३</td><td>Pre-Feasibility Study Orientation — SO (Batch X)</td><td>३ दिन</td><td>मकवानपुर</td><td>फण्ड डेभलपमेन्ट बोर्ड</td></tr>
+<tr><td>४</td><td>Rule of Law, Access to Justice र Security क्षमता अभिवृद्धि</td><td>२ दिन</td><td>धुलिखेल</td><td>USIP</td></tr>
+<tr><td>५</td><td>Livelihood Improvement Plan (LIP) ToT</td><td>३ दिन</td><td>भेडेटार, धनकुटा</td><td>LGCDP</td></tr>
+<tr><td>६</td><td>REFLECT र स्थानीय तह योजना ToT</td><td>५ दिन</td><td>विराटनगर</td><td>LGCDP क्लस्टर</td></tr>
+<tr><td>७</td><td>सामाजिक गतिशीलता प्रशिक्षक तालिम ToT</td><td>७ दिन</td><td>दुहवी, सुनसरी</td><td>LGCDP र MSR DESI</td></tr>
+<tr><td>८</td><td>संविधानसभा निर्वाचन अवलोकन, अनुगमन र हिंसा न्यूनीकरण ToT</td><td>२ दिन</td><td>धनकुटा</td><td>DEAN</td></tr>
+<tr><td>९</td><td>योजना र सुशासन तालिम</td><td>४ दिन</td><td>काठमाडौँ</td><td>मानव अधिकार महासङ्घ</td></tr>
+<tr><td>१०</td><td>Security, Law, Policy, Efficiency र Code of Conduct</td><td>३ दिन</td><td>धनकुटा</td><td>पत्रकार महासङ्घ र UNESCO</td></tr>
+<tr><td>११</td><td>सार्वजनिक लेखापरीक्षण प्रक्रिया</td><td>२ दिन</td><td>धनकुटा</td><td>CARE नेपाल</td></tr>
+<tr><td>१२–१३</td><td>अधिकारमूलक विकास प्रक्रिया / RBA तालिम</td><td>३–४ दिन</td><td>धनकुटा</td><td>HUSADEC नेपाल</td></tr>
+<tr><td>१४</td><td>प्राथमिक उपचार तालिम</td><td>४ दिन</td><td>धनकुटा</td><td>नेपाल रेडक्रस सोसाइटी</td></tr>
+<tr><td>१५</td><td>सुरक्षा र कानूनी शासन — सर्भेयर तालिम</td><td>६ दिन</td><td>विराटनगर/काठमाडौँ/धनकुटा</td><td>USIP काठमाडौँ</td></tr>
+<tr><td>१६</td><td>Advocacy तालिम</td><td>३ दिन</td><td>धनकुटा</td><td>HUSADEC, NAFAN, ICIMOD</td></tr>
+<tr><td>१७</td><td>Appreciative Inquiry तालिम</td><td>२ दिन</td><td>धनकुटा</td><td>CDF नेपाल</td></tr>
+<tr><td>१८</td><td>मानव अधिकार सहजकर्ता तालिम</td><td>५ दिन</td><td>विराटनगर</td><td>INSEC</td></tr>
+<tr><td>१९</td><td>विकास पत्रकारिता</td><td>५ दिन</td><td>धनकुटा</td><td>HUSADEC नेपाल</td></tr>
+<tr><td>२०</td><td>द्वन्द्व रूपान्तरण तालिम</td><td>५ दिन</td><td>इटहरी तालिम केन्द्र</td><td>INSEC</td></tr>
+<tr><td>२१</td><td>कार्यक्रम मूल्याङ्कन र योजना परामर्श</td><td>३ दिन</td><td>विराटनगर</td><td>INSEC</td></tr>
+<tr><td>२२</td><td>मानव बेचबिखन विरुद्धको राष्ट्रिय पहल</td><td>२ दिन</td><td>विराटनगर</td><td>राष्ट्रिय मानव अधिकार आयोग (NHRC)</td></tr>
+<tr><td>२३</td><td>संवादमार्फत राजनीतिक निकास र संविधान निर्माण प्रक्रिया</td><td>२ दिन</td><td>भिटामोड, झापा</td><td>ERPAN र ABHIYAN नेपाल</td></tr>
+<tr><td>२४</td><td>सहकारी व्यवस्थापन तालिम</td><td>५ दिन</td><td>इटहरी</td><td>सहकारी तालिम तथा विभाग कार्यालय</td></tr>
+<tr><td>२५</td><td>व्यावसायिक सहकारी र बजार विकास</td><td>१० दिन</td><td>काठमाडौँ</td><td>केन्द्रीय सहकारी तालिम केन्द्र</td></tr>
+<tr><td>२६</td><td>जीवन बीमाको आधारभूत तालिम</td><td>४ दिन</td><td>धनकुटा</td><td>ALICO</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:1.4rem"><span class="ci">🎤</span><span data-i18n="cvFacil">सहजीकरण / समन्वय गरेका तालिम</span></h3>
+<div class="cv-table-wrap"><table class="cv-table"><thead><tr><th>S.N.</th><th>तालिम / कार्यशाला</th><th>लक्षित तह</th><th>भूमिका</th><th>स्थान</th><th>आयोजक</th></tr></thead><tbody>
+<tr><td>१</td><td>मानव अधिकार तालिम</td><td>जिल्ला</td><td>सहजकर्ता</td><td>धनकुटा</td><td>HUSADEC नेपाल</td></tr>
+<tr><td>२</td><td>बाल अधिकार कार्यशाला</td><td>जिल्ला</td><td>सहजकर्ता</td><td>धनकुटा</td><td>HUSADEC र DDC धनकुटा</td></tr>
+<tr><td>३</td><td>नेतृत्व विकास तालिम</td><td>CBO</td><td>सहजकर्ता</td><td>विभिन्न जिल्ला</td><td>NGO महासङ्घ र HUSADEC</td></tr>
+<tr><td>४</td><td>मानव अधिकार स्वेच्छिक रक्षक तालिम</td><td>CBO</td><td>सहजकर्ता</td><td>धनकुटा</td><td>INSEC र HUSADEC</td></tr>
+<tr><td>५</td><td>संविधानसभा निर्वाचन अवलोकन र हिंसा न्यूनीकरण</td><td>CBO</td><td>सहजकर्ता</td><td>धनकुटा</td><td>DEAN</td></tr>
+<tr><td>६</td><td>लोकतन्त्र र समावेशीकरण संवाद</td><td>जिल्ला</td><td>सहजकर्ता</td><td>धनकुटा</td><td>किराँत याक्थुङ चुम्लुङ</td></tr>
+<tr><td>७</td><td>REFLECT, स्थानीय योजना र सामाजिक गतिशीलता</td><td>जिल्ला</td><td>सहजकर्ता</td><td>धनकुटा</td><td>LGCDP र DDC धनकुटा</td></tr>
+<tr><td>८</td><td>सुरक्षा, कानूनी शासन र फौजदारी न्याय प्रणाली</td><td>जिल्ला</td><td>सहजकर्ता</td><td>धनकुटा</td><td>USIP र HUSADEC नेपाल</td></tr>
+<tr><td>९</td><td>ODF, Post-ODF र ECOSAN गतिविधि</td><td>जिल्ला, वडा र CBO</td><td>सहजकर्ता</td><td>धनकुटा, भोजपुर, इलाम, मोरङ</td><td>R-WASH-CC र D-WASH-CC</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:1.4rem"><span class="ci">📚</span><span data-i18n="cvPub">प्रकाशन र रुचि</span></h3>
+<ul class="cv-list">
+<li><b>प्रकाशन:</b> क्षेत्रीय पत्रिका र जर्नलमा प्रकाशित अनेक लेखहरू (साहित्यिक नाम: पी.आर. पार्के)।</li>
+<li><b>रुचि:</b> नयाँ ठाउँ भ्रमण, सामाजिक अनुसन्धान, सामुदायिक सेवा र साक्षरता संवर्धन।</li>
+</ul>
+</article>
+
+<article class="cv-card cv-full cv-zoom reveal">
+<h3><span class="ci">📞</span><span data-i18n="cvRef">सिफारिसकर्ता</span></h3>
+<ul class="cv-list">
+<li><b>प्रो. डा. शम्भु प्रसाद खतिवडा</b> — भूगोल विभाग, धनकुटा बहुमुखी क्याम्पस; अध्यक्ष, HUSADEC नेपाल · ०२६-५२०६०६ (का.या.) | +९७७-९८४१६५२२३५ · Shambhukhatiwada@yahoo.com</li>
+<li><b>शोभाकर बुढाथोकी</b> — National Advisor to Nepal, United States Institute of Peace (USIP) · ०१-४११०१२६ (का.या.) | +९७७-९८५१०५३९२२ · peace.sb@gmail.com</li>
+</ul>
+</article>
+</div>
 </div>
 </section>
 
@@ -662,7 +960,7 @@ img{-webkit-user-drag:none}
 </div>
 <div class="svc-grid">
 <article class="svc reveal"><span class="num">01</span><h3 data-i18n="s1t">नागरिक सेवा र गुनासो</h3>
-<ul><li data-i18n="s1a">वडास्तरमा समस्या दर्ता</li><li data-i18n="s1b">शासन सम्बन्धी जिज्ञासा</li><li data-i18n="s1c">[X] कार्यदिनभित्र जवाफ</li></ul>
+<ul><li data-i18n="s1a">वडास्तरमा समस्या दर्ता</li><li data-i18n="s1b">शासन सम्बन्धी जिज्ञासा</li><li data-i18n="s1c">सम्बन्धित निकायबाट जवाफ</li></ul>
 <a class="btn btn-ghost" href="#contact" data-i18n="s1btn">समस्या पठाउनुहोस्</a></article>
 <article class="svc reveal"><span class="num">02</span><h3 data-i18n="s2t">लगानी र साझेदारी</h3>
 <ul><li data-i18n="s2a">पर्यटन र कृषि-व्यापार अवसर</li><li data-i18n="s2b">PPP आयोजना प्रस्ताव</li><li data-i18n="s2c">विकास साझेदार समन्वय</li></ul>
@@ -715,7 +1013,7 @@ img{-webkit-user-drag:none}
 <p class="err" id="eName" data-i18n="errName">कृपया आफ्नो नाम लेख्नुहोस्।</p></div>
 <div class="field"><label for="fEmail" data-i18n="lblContact">फोन</label>
 <input id="fEmail" name="contact" type="text" value="985-2050280" />
-<p class="err" id="eEmail" data-i18n="errEmail">कृपया सही १० अंकको फोन नम्बर दिनुहोस्।</p></div>
+<p class="err" id="eEmail" data-i18n="errEmail">कृपया सही फोन नम्बर दिनुहोस्।</p></div>
 <div class="field"><label for="fMsg" data-i18n="lblMsg">सन्देश</label>
 <textarea id="fMsg" name="message" data-i18n-ph="phMsg" placeholder="कसरी सहयोग गर्न सक्छौँ?" required></textarea>
 <p class="err" id="eMsg" data-i18n="errMsg">कृपया छोटो सन्देश लेख्नुहोस्।</p></div>
@@ -725,7 +1023,7 @@ img{-webkit-user-drag:none}
 <div class="row"><div class="ico">📘</div><div><b data-i18n="ciOffice">कार्यालय</b><span data-i18n="ciOfficeV">मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</span></div></div>
 <div class="row"><div class="ico">📞</div><div><b data-i18n="ciPhone">फोन</b><span>+977 985-2050280</span></div></div>
 <div class="row"><div class="ico">💬</div><div><b>WhatsApp</b><span>+977 985-2050280</span></div></div>
-<div class="row"><div class="ico">📘</div><div><b>Facebook</b><span><a href="https://www.facebook.com/share/1A3EKb4W7d/" target="_blank" rel="noopener" data-i18n="ciFb1">आधिकारिक पेज</a> · <a href="https://www.facebook.com/share/1CU1bUjCKa/" target="_blank" rel="noopener">Page 2</a></span></div></div>
+<div class="row"><div class="ico">📘</div><div><b>Facebook</b><span><a href="https://www.facebook.com/share/1A3EKb4W7d/" target="_blank" rel="noopener" data-i18n="ciFb1">आधिकारिक पेज</a></span></div></div>
 <div class="row"><div class="ico">🎓</div><div><b data-i18n="ciEdu">शिक्षा</b><span data-i18n="ciEduV">धनकुटा बहुमुखी क्याम्पस · श्री जनता माध्यमिक विद्यालय, जितपुर</span></div></div>
 </aside>
 </div>
@@ -737,13 +1035,13 @@ img{-webkit-user-drag:none}
 <div class="container foot-grid">
 <div class="foot-brand">
 <strong>पर्शु नेपाल</strong>
-<p style="color:var(--ink-3);font-size:.88rem;margin-top:.4rem" data-i18n="footSub">पूर्व मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</p>
+<p style="color:var(--ink-3);font-size:.88rem;margin-top:.4rem" data-i18n="footSub">नगर प्रमुख · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</p>
 </div>
 <nav aria-label="Footer">
 <a href="#work" data-i18n="navWork">कामहरू</a>
-<a href="#story" data-i18n="navStory">मेरो कथा</a>
-<a href="#moments" data-i18n="navMoments">व्यक्तिगत क्षण</a>
-<a href="#development" data-i18n="navDev">विकासका काम</a>
+<a href="#politics" data-i18n="navPol">राजनीतिक जीवनी</a>
+<a href="#cv" data-i18n="navCv">बायोडाटा</a>
+<a href="#files" data-i18n="navFiles">फाइलहरू</a>
 <a href="#contact" data-i18n="navContact">सम्पर्क</a>
 <a href="https://www.facebook.com/share/1A3EKb4W7d/" target="_blank" rel="noopener">Facebook</a>
 </nav>
@@ -773,6 +1071,7 @@ img{-webkit-user-drag:none}
 <span class="lb-count" id="lbCount"></span>
 <div id="lbMedia"></div>
 <p class="lb-cap" id="lbCap"></p>
+<p class="lb-body" id="lbBody"></p>
 <button class="lb-btn prev" id="lbPrev" aria-label="Previous photo">‹</button>
 <button class="lb-btn next" id="lbNext" aria-label="Next photo">›</button>
 <button class="lb-share" id="lbShare" title="Share on Facebook">📘 Facebook मा शेयर</button>
@@ -789,6 +1088,23 @@ img{-webkit-user-drag:none}
 <div class="del-actions">
 <button id="delYes">हो, हटाउनुहोस् / Yes, Delete</button>
 <button id="delNo">रद्द / Cancel</button>
+</div>
+</div>
+</div>
+
+<div id="metaBk" role="dialog" aria-modal="true" aria-label="Media details">
+<div class="login-card" style="width:min(520px,100%)">
+<button class="lg-close" id="mmClose" aria-label="Close">✕</button>
+<div class="login-logo" aria-hidden="true">✍️</div>
+<h2 id="mmTitle">विवरण राख्नुहोस्</h2>
+<p class="sub">Headline र विवरण (unlimited paragraphs) लेख्नुहोस् — पछि पनि सम्पादन गर्न मिल्छ।</p>
+<div class="lg-field"><label for="mmHead">✨ Headline (gradient बोल्ड शीर्षक)</label>
+<input id="mmHead" type="text" placeholder="जस्तै: नयाँ सडक उद्घाटन" /></div>
+<div class="lg-field"><label for="mmBody">📝 विवरण / बडी टेक्स्ट (जति चाहे त्यति लामो)</label>
+<textarea id="mmBody" rows="5" style="width:100%;min-height:120px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:inherit;padding:.9rem 1rem" placeholder="थप विवरण, paragraphs…"></textarea></div>
+<div class="del-actions" style="margin-top:1rem">
+<button id="mmOk" style="background:linear-gradient(135deg,#16a34a,#0d9d76);color:#fff">✅ ठीक छ</button>
+<button id="mmCancel" style="background:rgba(255,255,255,.14);color:#fff">रद्द</button>
 </div>
 </div>
 </div>
@@ -816,6 +1132,9 @@ background:rgba(255,255,255,.12);color:#fff;font:inherit;min-height:44px}
 .lg-close{position:absolute;top:.9rem;right:.9rem;width:40px;height:40px;border-radius:12px;border:none;cursor:pointer;
 background:rgba(255,255,255,.15);color:#fff;font-size:1rem}
 .lg-close:hover{background:rgba(239,99,81,.7)}
+#metaBk{position:fixed;inset:0;z-index:1750;display:none;place-items:center;padding:1rem;
+background:rgba(8,10,15,.72);backdrop-filter:blur(10px)}
+#metaBk.open{display:grid}
 #delConfirm{position:fixed;inset:0;z-index:1700;display:none;place-items:center;padding:1rem;
 background:rgba(8,10,15,.72);backdrop-filter:blur(10px)}
 #delConfirm.open{display:grid}
@@ -849,7 +1168,7 @@ transition:transform .2s,background .2s}
 transition:outline-color .2s,background .2s;max-height:60vh;overflow:auto}
 [contenteditable="true"]:hover{background:rgba(43,75,216,.08)}
 [contenteditable="true"]:focus{outline:3px solid #34d399;background:rgba(52,211,153,.08)}
-.adm-del{position:absolute;top:.5rem;left:.5rem;z-index:3;width:32px;height:32px;border-radius:10px;border:none;
+.adm-del{position:absolute;top:.5rem;left:.5rem;z-index:4;width:32px;height:32px;border-radius:10px;border:none;
 cursor:pointer;background:rgba(239,68,68,.9);color:#fff;font-size:.85rem;display:grid;place-items:center;
 transition:transform .2s}
 .adm-del:hover{transform:scale(1.15)}
@@ -885,8 +1204,10 @@ background:rgba(255,255,255,.12);color:#fff;font-family:ui-monospace,Menlo,monos
 <button id="abEdit">✏️ टेक्स्ट सम्पादन</button>
 <button id="abProfile">🖼️ Profile Picture</button>
 <button id="abPhoto">📷 फोटो थप्नुहोस्</button>
-<button id="abSpot">🎞️ Slider फोटो</button>
+<button id="abSpot">🎞️ Slider थप/सम्पादन</button>
 <button id="abVideo">🎬 भिडियो थप्नुहोस्</button>
+<button id="abAudio">🎵 अडियो थप्नुहोस्</button>
+<button id="abFile">📁 फाइल थप्नुहोस्</button>
 <button id="abFb">📘 FB Page सेट</button>
 <button id="abToken">🔑 GitHub Token</button>
 <button id="abExport">⬇️ ब्याकअप</button>
@@ -896,23 +1217,33 @@ background:rgba(255,255,255,.12);color:#fff;font-family:ui-monospace,Menlo,monos
 </div>
 
 <script>
-/* ================= CMS ENGINE v3 — ALL FIXED =================
-Fixes in this version:
-1. VIDEO/PHOTO PATH: uploaded media ko FULL URL (https://parshunepalofficial.github.io/media/…)
-save hunchha — jun device/browser bata kholo pani video/photo chalchha.
-2. OLD relative "media/…" paths auto-normalize hunchhan (purano data pani chalchha).
-3. VIDEO PLAY: hover ma muted autoplay (awaz hundaina), CLICK garda matra full awaz.
-Video load error ayepachhi 3 choti retry garchha (GitHub deploy 1–2 min laagda pani chalchha).
-4. LIGHTBOX SHARE: j image dekhchhau tyohi image Facebook ma janchha.
-5. Typing IME-safe (Google Input Tools), live-poll typing garda DOM rebuild gardaina.
-6. Login: SHA-256 hashed credentials (admin / parshu@6194 — hash verified). */
+/* ================= CMS ENGINE v4 =================
+NEW in v4:
+1. हरेक फोटो/भिडियोमा gradient bold HEADLINE + UNLIMITED बडी टेक्स्ट (upload गर्दै गर्दा set, पछि पनि edit)।
+2. Slider: UNLIMITED फोटो, हरेकमा headline + body text, तल thumbnail preview strip
+(सानो preview मा कुन slide change हुँदैछ देखिन्छ — हाइलाइट गरेर)।
+3. फाइल हब: PDF/DOC/XLS/PPT/ZIP/… — badge, size, open/download; PDF inline preview।
+4. अडियो हब: mp3/wav/m4a… कार्ड सहित।
+5. पूर्ण CV बायोडाटा र राजनीतिक जीवनी sections (hover animations, zoom)।
+6. Video: auto loop muted; click = sound on (फेरि click = mute); fullscreen ⤢।
+7. माथिका सबै v3 fixes: absolute media URLs, retry, FB share, IME-safe typing, live-poll sync। */
 (function(){
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+/* global helpers used by both script blocks */
+window.__pnMakeMissing=function(msg){var d=document.createElement("div");d.className="img-missing";
+d.innerHTML="🖼️<br><small>"+msg+"</small>";return d;};
+window.__pnCapWrap=function(head,body){
+var w=document.createElement("div");w.className="cap-wrap";
+var h=document.createElement("div");h.className="g-head";h.textContent=head||"";w.appendChild(h);
+var b=document.createElement("div");b.className="g-body";b.textContent=body||"";w.appendChild(b);
+return w;};
+window.__pnToast=function(m,ok){var t=$("#toast");if(!t)return;t.textContent=m;t.classList.toggle("ok",!!ok);t.classList.add("show");
+clearTimeout(window.__pnToast._t);window.__pnToast._t=setTimeout(function(){t.classList.remove("show")},3400);};
 
 /* ---- SECURE credentials: only SHA-256 hashes stored ---- */
 var ADMIN_HASH="8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918"; /* sha256("admin") */
-var PASS_HASH ="84002f7230b9917fc854737621b875ca060b46abdaeaa6e2d42c2d1e031707ec"; /* sha256("parshu@6194") — verified */
+var PASS_HASH ="84002f7230b9917fc854737621b875ca060b46abdaeaa6e2d42c2d1e031707ec"; /* sha256("parshu@6194") */
 async function sha256Hex(str){
 var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
 return Array.prototype.map.call(new Uint8Array(buf),function(x){return ("0"+x.toString(16)).slice(-2)}).join("");
@@ -923,44 +1254,41 @@ var RAW_URL="https://raw.githubusercontent.com/"+GH.user+"/"+GH.repo+"/"+GH.bran
 var SITE_URL="https://parshunepalofficial.github.io/";
 var TOKEN="";try{TOKEN=localStorage.getItem("pn-ghtoken")||""}catch(e){}
 var REMOTE_SHA=null,saveQ=Promise.resolve();
-/* FIX: relative "media/…" path haru lai FULL URL ma normalize — purano data pani sadhai chalchha */
 function defaults(s){s=s||{};s.ovr=s.ovr||{};s.gDel=s.gDel||[];s.ex=s.ex||[];s.vDel=s.vDel||[];s.vExtra=s.vExtra||[];
 s.caps=s.caps||{};s.fbPage=s.fbPage||"https://www.facebook.com/share/1A3EKb4W7d/";s.portrait=s.portrait||null;
-s.spot=s.spot||[];return s}
+s.spot=s.spot||[];s.files=s.files||[];s.audios=s.audios||[];return s;}
 function absUrl(u){
 if(typeof u!=="string"||!u)return u;
 if(u.indexOf("http")===0||u.indexOf("data:")===0)return u;
 if(u.indexOf("/")===0)return SITE_URL.slice(0,-1)+u;
-return SITE_URL+u;
-}
+return SITE_URL+u;}
+/* purano spot string ho bhane object ma convert */
+function normSpot(s){
+s.spot=s.spot.map(function(p){
+if(typeof p==="string")return {src:absUrl(p),head:"",body:""};
+if(p&&p.src){p.src=absUrl(p.src);p.head=p.head||"";p.body=p.body||"";}
+return p;});
+return s;}
 function normalizeState(s){
 s.ex.forEach(function(x){if(x.img)x.img=absUrl(x.img);});
 s.vExtra.forEach(function(v){if(v.vid)v.vid=absUrl(v.vid);});
+s.files.forEach(function(f){if(f.url)f.url=absUrl(f.url);});
+s.audios.forEach(function(a){if(a.url)a.url=absUrl(a.url);});
 if(s.portrait)s.portrait=absUrl(s.portrait);
-s.spot=s.spot.map(function(p){return p?absUrl(p):p;});
-return s;
-}
+return normSpot(s);}
 var C=defaults();try{C=normalizeState(defaults(JSON.parse(localStorage.getItem(CMSKEY))))}catch(e){}
 var lastJson=JSON.stringify(C);
-function toast2(m,ok){var t=$("#toast");if(!t)return;t.textContent=m;t.classList.toggle("ok",!!ok);t.classList.add("show");
-clearTimeout(toast2._t);toast2._t=setTimeout(function(){t.classList.remove("show")},3200);}
-window.__pnToast=toast2;
+var toast2=window.__pnToast;
 var editMode=false,isAdmin=false;
 
-/* ---- Facebook share: dekhineko image nai FB ma janchha ---- */
+/* ---- Facebook share ---- */
 window.__pnFbShare=function(quote,imgSrc){
 var q=quote?quote+" — ":"";
 var u=SITE_URL;
-if(imgSrc&&imgSrc.indexOf("data:")!==0){
-u=imgSrc.indexOf("http")===0?imgSrc:SITE_URL+imgSrc;
-}
+if(imgSrc&&imgSrc.indexOf("data:")!==0){u=imgSrc.indexOf("http")===0?imgSrc:SITE_URL+imgSrc;}
 window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u)+
-"&quote="+encodeURIComponent(q+document.title),"_blank","noopener");
-};
-window.__pnImgSrcOf=function(fig){
-var im=fig.querySelector("img");
-return im?im.getAttribute("src"):null;
-};
+"&quote="+encodeURIComponent(q+document.title),"_blank","noopener");};
+window.__pnImgSrcOf=function(fig){var im=fig.querySelector("img");return im?im.getAttribute("src"):null;};
 window.__pnFbPage=function(){return C.fbPage||"https://www.facebook.com/share/1A3EKb4W7d/";};
 
 /* ---- GitHub API ---- */
@@ -971,29 +1299,25 @@ return fetch("https://api.github.com/repos/"+GH.user+"/"+GH.repo+"/contents/"+pa
 function ghSha(path){
 return ghAPI(path+"?ref="+GH.branch,{headers:{"Accept":"application/vnd.github.object+json"}}).then(function(r){
 if(!r.ok)return null;return r.json().then(function(j){return j.sha||null;});
-}).catch(function(){return null;});
-}
+}).catch(function(){return null;});}
 function commitFile(path,b64Content,msg){
 return ghSha(path).then(function(sha){
 var body={message:msg||"site update",content:b64Content,branch:GH.branch};
 if(sha)body.sha=sha;
 return ghAPI(path,{method:"PUT",body:JSON.stringify(body)}).then(function(r){
 if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});
-return r.json();
-});
-});
-}
+return r.json();});});}
 function commitMedia(item,kind){
-var d=kind==="video"?item.vid:item.data||item.img;
+var d=kind==="video"?item.vid:(kind==="audio"?item.url:(item.data||item.img||item.url));
 if(!d||d.indexOf("data:")!==0)return Promise.resolve();
 var m=d.match(/^data:([^;]+);base64,(.*)$/);if(!m)return Promise.resolve();
-var ext=(m[1].split("/")[1]||"bin").replace("jpeg","jpg");
+var ext=(m[1].split("/")[1]||"bin").split("+")[0].replace("jpeg","jpg");
+if(kind==="audio"&&ext==="mpeg")ext="mp3";
 var path=GH.mediaDir+"/"+item.uid+"."+ext;
 return commitFile(path,m[2],"upload "+path).then(function(){
-/* FIX: FULL URL save — jaha bata kholo pani video/photo chalchha */
-if(kind==="video"){item.vid=SITE_URL+path;}else{item.img=SITE_URL+path;}
-});
-}
+var full=SITE_URL+path;
+if(kind==="video")item.vid=full;else item.url=full;delete item.data;
+});}
 var pendingSync=false;
 function ghPush(msg){
 if(!TOKEN){toast2("⚠️ GitHub Token छैन — 🔑 बटनबाट Token राख्नुहोस् (पहिले लोकल मात्र सेभ)");return Promise.resolve();}
@@ -1002,43 +1326,40 @@ toast2("☁️ GitHub मा अपलोड हुँदैछ… (ठूलो
 var jobs=[];
 C.ex.forEach(function(x){jobs.push(commitMedia(x,"image").catch(function(e){toast2("⚠️ फोटो अपलोड फेल: "+e.message)}))});
 C.vExtra.forEach(function(v){jobs.push(commitMedia(v,"video").catch(function(e){toast2("⚠️ भिडियो अपलोड फेल: "+e.message)}))});
+C.audios.forEach(function(a){jobs.push(commitMedia(a,"audio").catch(function(e){toast2("⚠️ अडियो अपलोड फेल: "+e.message)}))});
+C.files.forEach(function(f){jobs.push(commitMedia(f,"file").catch(function(e){toast2("⚠️ फाइल अपलोड फेल: "+e.message)}))});
+C.spot.forEach(function(p,i){
+if(p&&p.src&&p.src.indexOf("data:")===0){
+jobs.push(commitFile("media/spot-"+p.uid+".jpg",p.src.split(",")[1],"upload slider "+i)
+.then(function(){p.src=SITE_URL+"media/spot-"+p.uid+".jpg";applySpot();}).catch(function(){}));}
+});
 if(C.portrait&&C.portrait.indexOf("data:")===0){jobs.push(commitFile("media/portrait.jpg",C.portrait.split(",")[1],"upload portrait").then(function(){
 C.portrait=SITE_URL+"media/portrait.jpg";}).catch(function(){}));}
 return Promise.all(jobs).then(function(){
 return commitFile(GH.contentPath,ghB64(JSON.stringify(C)),msg).then(function(j){
-REMOTE_SHA=j.content.sha;
-lastJson=JSON.stringify(C);
+REMOTE_SHA=j.content.sha;lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
 pendingSync=false;
 var sha=(j.commit&&j.commit.sha)?(" · commit "+j.commit.sha.slice(0,7)):"";
-toast2("✅ GitHub मा सेभ भयो"+sha+" — सबै device मा आफैँ देखिन्छ 🌍",true);
-});
-}).catch(function(e){pendingSync=false;toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस्");});
-}
+toast2("✅ GitHub मा सेभ भयो"+sha+" — सबै device मा आफैँ देखिन्छ 🌍",true);});})
+.catch(function(e){pendingSync=false;toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस्");});}
 function save(msg){saveQ=saveQ.then(function(){return ghPush(msg)}).catch(function(){});return saveQ;}
 function fetchContent(){
 return fetch(RAW_URL+GH.contentPath+"?cb="+Date.now())
 .then(function(r){return r.ok&&r.status!==404?r.json():Promise.reject()})
 .catch(function(){
-return fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null});
-});
-}
+return fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null});});}
 function loadRemote(){
 return fetchContent().then(function(s){
 if(s&&s.ovr){C=normalizeState(defaults(s));lastJson=JSON.stringify(C);try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}}
-return C;
-}).catch(function(){return C;});
-}
+return C;}).catch(function(){return C;});}
 
-/* ---- REAL-TIME LIVE SYNC ENGINE ---- */
-function isTyping(){
-var a=document.activeElement;
-return !!a&&(a.isContentEditable||/^(INPUT|TEXTAREA)$/.test(a.tagName));
-}
+/* ---- REAL-TIME LIVE SYNC ---- */
+function isTyping(){var a=document.activeElement;
+return !!a&&(a.isContentEditable||/^(INPUT|TEXTAREA)$/.test(a.tagName));}
 function applyLive(){
 if(editMode||isTyping())return;
-applyOvr();
-applySpotImages();
+applyOvr();applySpot();
 $$(".g-item,.vid-card").forEach(function(it){
 var u=it.dataset.uid||"";
 if(u.charAt(0)==="x"||u.charAt(0)==="v")it.remove();
@@ -1047,16 +1368,22 @@ else{var d=it.querySelector(".adm-del");if(d)d.remove();}
 $$(".adm-add").forEach(function(a){a.remove()});
 C.ex.forEach(function(ex){if(C.gDel.indexOf(ex.uid)===-1)appendExtra(ex,ex.g);});
 C.vExtra.forEach(function(v){if(C.vDel.indexOf(v.uid)===-1)appendVideo(v);});
+C.files.forEach(function(f){if(!document.querySelector('[data-fuid="'+f.uid+'"]'))appendFile(f);});
+C.audios.forEach(function(a){if(!document.querySelector('[data-fuid="'+a.uid+'"]'))appendAudio(a);});
 $$(".g-item,.vid-card").forEach(function(it){
 var uid=it.dataset.uid||uidFor(it);
-var cap=it.querySelector("figcaption");
-if(cap&&C.caps[uid]!=null&&cap.textContent!==C.caps[uid])cap.textContent=C.caps[uid];
+var ex=C.ex.filter(function(x){return x.uid===uid})[0]||C.vExtra.filter(function(x){return x.uid===uid})[0];
+var h=it.querySelector(".g-head"),b=it.querySelector(".g-body");
+if(ex){
+if(h&&ex.head!=null&&h.textContent!==ex.head)h.textContent=ex.head;
+if(b&&ex.body!=null&&b.textContent!==ex.body)b.textContent=ex.body;}
+var cap=it.querySelector(".vid-cap");
+if(cap&&C.caps[uid]!=null)cap.childNodes[0].nodeValue=C.caps[uid];
 });
 $$(".g-item").forEach(function(it){if(C.gDel.indexOf(uidFor(it))>-1)it.remove();});
 $$(".vid-card").forEach(function(it){if(C.vDel.indexOf(uidFor(it))>-1)it.remove();});
 if(isAdmin)decorateAdmin();
-window.__pnLiveApplied=Date.now();
-}
+window.__pnLiveApplied=Date.now();}
 function pollRemote(){
 if(pendingSync)return;
 if(editMode||isTyping())return;
@@ -1067,10 +1394,7 @@ var incoming=normalizeState(defaults(s));
 var newJson=JSON.stringify(incoming);
 if(newJson!==lastJson){C=incoming;lastJson=newJson;
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
-applyLive();
-}
-}).catch(function(){});
-}
+applyLive();}}).catch(function(){});}
 setInterval(pollRemote,4000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)pollRemote();});
 addEventListener("focus",function(){setTimeout(pollRemote,600);});
@@ -1107,27 +1431,33 @@ toast2("✅ लगइन सफल!"+(TOKEN?" अब GitHub मा real-time syn
 }else{
 $("#lgErr").style.display="block";
 var card=$(".login-card");card.style.animation="none";void card.offsetWidth;card.style.animation="";
-}
-});
-});
+}});});
 (function(){
 var acts=$(".nav-actions");if(acts&&!$("#loginBtn")){
 var b=document.createElement("button");b.className="icon-btn";b.id="loginBtn";
 b.setAttribute("aria-label","Admin login");b.textContent="🔐";b.title="Admin Login";
-b.addEventListener("click",function(){if(!isAdmin)openLogin();});acts.insertBefore(b,acts.firstChild);
-}
+b.addEventListener("click",function(){if(!isAdmin)openLogin();});acts.insertBefore(b,acts.firstChild);}
 })();
+
+/* ---- media detail (headline + body) modal ---- */
+var metaBk=$("#metaBk"),metaCb=null;
+function openMeta(title,defHead,defBody,cb){
+$("#mmTitle").textContent=title;
+$("#mmHead").value=defHead||"";$("#mmBody").value=defBody||"";
+metaCb=cb;metaBk.classList.add("open");
+setTimeout(function(){$("#mmHead").focus()},120);}
+function closeMeta(){metaBk.classList.remove("open");metaCb=null;}
+$("#mmClose").addEventListener("click",closeMeta);
+$("#mmCancel").addEventListener("click",closeMeta);
+$("#mmOk").addEventListener("click",function(){
+var h=$("#mmHead").value.trim(),b=$("#mmBody").value.trim();
+closeMeta();if(metaCb)metaCb(h,b);});
+metaBk.addEventListener("click",function(e){if(e.target===metaBk)closeMeta();});
 
 /* ---- delete confirmation ---- */
 var delBk=$("#delConfirm"),delCb=null;
-function confirmDelete(cb){
-if(!isAdmin)return;
-delCb=cb;delBk.classList.add("open");
-}
-$("#delYes").addEventListener("click",function(){
-delBk.classList.remove("open");
-if(delCb){delCb();delCb=null;}
-});
+function confirmDelete(cb){if(!isAdmin)return;delCb=cb;delBk.classList.add("open");}
+$("#delYes").addEventListener("click",function(){delBk.classList.remove("open");if(delCb){delCb();delCb=null;}});
 $("#delNo").addEventListener("click",function(){delBk.classList.remove("open");delCb=null;});
 delBk.addEventListener("click",function(e){if(e.target===delBk){delBk.classList.remove("open");delCb=null;}});
 document.addEventListener("keydown",function(e){
@@ -1140,49 +1470,34 @@ var o=(C.ovr&&C.ovr[l])||{};
 $$("[data-i18n]").forEach(function(el){
 if(el.isContentEditable)return;
 var k=el.dataset.i18n;
-if(o[k]!=null){if(el.dataset.i18nHtml)el.innerHTML=o[k];else el.textContent=o[k];}
-});
-if(C.portrait){var pi=$(".portrait img");if(pi)pi.src=C.portrait;}
-}
+if(o[k]!=null){if(el.dataset.i18nHtml)el.innerHTML=o[k];else el.textContent=o[k];}});
+if(C.portrait){var pi=$(".portrait img");if(pi)pi.src=C.portrait;}}
 applyOvr();
 new MutationObserver(applyOvr).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-/* ---- edit mode: IME-safe (Google Input Tools / Nepali keyboard) ---- */
+/* ---- edit mode: IME-safe ---- */
 function setTextEdit(on){
 editMode=on;$("#abEdit").classList.toggle("active",on);
 $$("[data-i18n]").forEach(function(el){
 if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;el.lang=document.documentElement.lang||"ne";}
-else{el.removeAttribute("contenteditable");}
-});
-$$(".g-item figcaption,.vid-cap").forEach(function(el){
+else{el.removeAttribute("contenteditable");}});
+$$(".g-head,.g-body,.vid-cap,.file-card .fcap").forEach(function(el){
 if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;el.lang="ne";}
-else{el.removeAttribute("contenteditable");}
-});
-toast2(on?"✏️ सम्पादन खुल्यो — नेपाली किबोर्ड (Google Input Tools) बाट सिधै लेख्नुहोस्":"✏️ टेक्स्ट सम्पादन बन्द",on);
-}
+else{el.removeAttribute("contenteditable");}});
+toast2(on?"✏️ सम्पादन खुल्यो — हरेक headline, बडी टेक्स्ट र CV/राजनीतिक जीवनी सिधै edit गर्नुहोस् (नेपाली किबोर्ड समेत)":"✏️ टेक्स्ट सम्पादन बन्द",on);}
 document.addEventListener("paste",function(e){
 var el=e.target;
 if(editMode&&el&&el.isContentEditable){
 e.preventDefault();
 var t=(e.clipboardData||window.clipboardData).getData("text/plain");
-document.execCommand("insertText",false,t);
-}
-},true);
-
-/* IME composition guard — Nepali typing mid-composition save gardaina */
+document.execCommand("insertText",false,t);}},true);
 var composing=false;
 document.addEventListener("compositionstart",function(){composing=true;},true);
 document.addEventListener("compositionend",function(){
-composing=false;
-var el=document.activeElement;
-if(editMode&&el&&el.isContentEditable)captureEdit(el);
-},true);
-
+composing=false;var el=document.activeElement;
+if(editMode&&el&&el.isContentEditable)captureEdit(el);},true);
 var saveT=null;
-function queueSave(msg){
-clearTimeout(saveT);
-saveT=setTimeout(function(){save(msg)},900);
-}
+function queueSave(msg){clearTimeout(saveT);saveT=setTimeout(function(){save(msg)},900);}
 function captureEdit(el){
 var host=el.closest?el.closest("[data-i18n]"):null;
 if(host){
@@ -1190,29 +1505,40 @@ var l=document.documentElement.lang||"ne";C.ovr[l]=C.ovr[l]||{};
 C.ovr[l][host.dataset.i18n]=host.dataset.i18nHtml?host.innerHTML:host.textContent;
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
-queueSave("✅ अपडेट सफल — टेक्स्ट सेभ भयो");
-return;
-}
-var card=(el.tagName==="FIGCAPTION")?el.closest(".g-item,.vid-card"):null;
-if(card){
+queueSave("✅ अपडेट सफल — टेक्स्ट सेभ भयो");return;}
+/* media head/body */
+var card=(el.closest)?el.closest(".g-item,.vid-card"):null;
+var field=el.classList.contains("g-head")?"head":(el.classList.contains("g-body")?"body":null);
+if(card&&field){
 var uid=card.dataset.uid||window.__pnUidOf(card);
-var txt=el.textContent;
 var found=false;
-C.ex.forEach(function(x){if(x.uid===uid){x.label=txt;found=true;}});
-C.vExtra.forEach(function(x){if(x.uid===uid){x.title=txt;found=true;}});
-if(!found){C.caps[uid]=txt;}
+C.ex.forEach(function(x){if(x.uid===uid){x[field]=el.textContent;found=true;}});
+C.vExtra.forEach(function(x){if(x.uid===uid){x[field]=el.textContent;found=true;}});
+if(!found)C.caps[uid]=el.textContent;
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
-queueSave("✅ अपडेट सफल — क्याप्सन सेभ भयो");
-}
-}
+queueSave("✅ अपडेट सफल — सेभ भयो");return;}
+/* slide head/body */
+var slide=(el.closest)?el.closest(".slide"):null;
+if(slide&&field!=null){
+var idx=$$("#slides .slide").indexOf(slide);
+if(idx>-1&&C.spot[idx]){
+C.spot[idx][field==="head"?"head":"body"]=el.textContent;
+lastJson=JSON.stringify(C);
+try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
+queueSave("✅ Slide टेक्स्ट सेभ भयो");}return;}
+/* file caption */
+var fc=(el.closest)?el.closest(".file-card"):null;
+if(fc&&fc.dataset.fuid){
+C.files.forEach(function(f){if(f.uid===fc.dataset.fuid){f.head=el.textContent;}});
+lastJson=JSON.stringify(C);
+try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
+queueSave("✅ फाइल क्याप्सन सेभ भयो");}}
 document.addEventListener("input",function(e){
 if(!editMode||composing)return;
-if(e.target&&e.target.isContentEditable)captureEdit(e.target);
-},true);
+if(e.target&&e.target.isContentEditable)captureEdit(e.target);},true);
 document.addEventListener("blur",function(e){
-if(editMode&&e.target&&e.target.isContentEditable){composing=false;captureEdit(e.target);}
-},true);
+if(editMode&&e.target&&e.target.isContentEditable){composing=false;captureEdit(e.target);}},true);
 
 /* ---- media management ---- */
 function uidFor(item){var img=item.querySelector("img,video");var s=img&&img.getAttribute("src");return s||"u"+Math.random();}
@@ -1220,143 +1546,322 @@ window.__pnUidOf=uidFor;
 function pickFile(cb,accept){
 var inp=document.createElement("input");inp.type="file";inp.accept=accept||"image/*";
 inp.onchange=function(){var f=inp.files[0];if(!f)return;
-var r=new FileReader();r.onload=function(){cb(r.result,f.name.replace(/\.[^.]+$/,""))};r.readAsDataURL(f);};
-inp.click();
-}
+var r=new FileReader();r.onload=function(){cb(r.result,f)};r.readAsDataURL(f);};
+inp.click();}
 function addFbShare(node,label,imgGetter){
 var s=document.createElement("button");s.className="fb-share";s.textContent="📘";s.title="Share on Facebook";
 s.addEventListener("click",function(ev){ev.stopPropagation();
 window.__pnFbShare(label,imgGetter?imgGetter():null);});
-node.appendChild(s);
-}
-function buildItem(src,label,uid){
+node.appendChild(s);}
+function buildItem(src,label,body,uid){
 var f=document.createElement("figure");f.className="g-item reveal in";f.tabIndex=0;f.dataset.uid=uid;
-f.setAttribute("role","button");f.setAttribute("aria-label",label);
-var im=document.createElement("img");im.src=src;im.alt=label;im.loading="lazy";f.appendChild(im);
+f.setAttribute("role","button");f.setAttribute("aria-label",label||"फोटो");
+var im=document.createElement("img");im.src=src;im.alt=label||"फोटो";im.loading="lazy";f.appendChild(im);
 var z=document.createElement("span");z.className="zoom";z.textContent="⤢";f.appendChild(z);
-var fc=document.createElement("figcaption");fc.textContent=label;f.appendChild(fc);
+var cap=window.__pnCapWrap(label,body);f.appendChild(cap);
 addFbShare(f,label,function(){return window.__pnImgSrcOf(f);});
 f.addEventListener("click",function(){
-var l2=$("#lightbox");if(!l2)return;
-$("#lbMedia").replaceChildren();var big=document.createElement("img");big.src=src;big.alt=label;
+$("#lbMedia").replaceChildren();var big=document.createElement("img");big.src=src;big.alt=label||"";
 $("#lbMedia").appendChild(big);
-var cap=$("#lbCap");cap.textContent=label;cap.style.animation="none";void cap.offsetWidth;cap.style.animation="";
-$("#lbCount").textContent="";
-l2.classList.add("open");document.body.style.overflow="hidden";
 $("#lbMedia").dataset.imgSrc=src;
-});
-return f;
-}
-function addDelBtn(node,list){
+$("#lbCap").textContent=label||"";
+$("#lbBody").textContent=body||"";
+$("#lbBody").style.display=body?"":"none";
+$("#lbCount").textContent="";
+$("#lightbox").classList.add("open");document.body.style.overflow="hidden";});
+return f;}
+function addDelBtn(node,list,extra){
 var d=document.createElement("button");d.className="adm-del";d.textContent="✕";
 d.setAttribute("aria-label","Delete");
 d.addEventListener("click",function(ev){
 ev.stopPropagation();
 confirmDelete(function(){
-var uid=node.dataset.uid||uidFor(node);
+var uid=node.dataset.uid||node.dataset.fuid||uidFor(node);
 list.push(uid);node.remove();
-var i=C.ex.map(function(x){return x.uid}).indexOf(uid);if(i>-1)C.ex.splice(i,1);
-var j=C.vExtra.map(function(x){return x.uid}).indexOf(uid);if(j>-1)C.vExtra.splice(j,1);
+if(extra)extra(uid);
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
-save("🗑️ हटाइयो — विश्वभर sync भयो");
-});
-});
-node.appendChild(d);
-}
+save("🗑️ हटाइयो — विश्वभर sync भयो");});});
+node.appendChild(d);}
 function appendExtra(ex,gname){
 var box=gname==="a"?$("#aGallery"):$("#bGallery");if(!box)return;
 if(document.querySelector('[data-uid="'+ex.uid+'"]'))return;
-var node=buildItem(ex.img,ex.label,ex.uid);
+var node=buildItem(ex.img,ex.head!=null?ex.head:ex.label,ex.body||"",ex.uid);
 var add=box.querySelector(".adm-add");
 if(add)box.insertBefore(node,add);else box.appendChild(node);
-if(isAdmin){addDelBtn(node,C.gDel);if(editMode)node.querySelector("figcaption").setAttribute("contenteditable","true");}
-}
+if(isAdmin){addDelBtn(node,C.gDel,function(uid){
+var i=C.ex.map(function(x){return x.uid}).indexOf(uid);if(i>-1)C.ex.splice(i,1);});
+if(editMode){node.querySelector(".g-head").setAttribute("contenteditable","true");
+node.querySelector(".g-body").setAttribute("contenteditable","true");}}}
 function appendVideo(v){
 var vg=$("#vidGrid");if(!vg)return;
 if(document.querySelector('[data-uid="'+v.uid+'"]'))return;
 var card=document.createElement("figure");card.className="vid-card reveal in";card.dataset.uid=v.uid;
 var vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;
 vid.preload="metadata";card.appendChild(vid);
-/* FIX: video load fail bhayepachhi 3 choti retry (GitHub Pages deploy 1–2 min laagchha) */
 var tries=0;
 vid.onerror=function(){
 if(tries<3){tries++;vid.src="";setTimeout(function(){vid.src=v.vid;},3000*tries);}
-else{vid.onerror=null;vid.replaceWith(makeMissing("भिडियो अझै deploy हुँदैछ — २ मिनेटपछि page refresh गर्नुहोस्"));}
-};
+else{vid.onerror=null;vid.replaceWith(window.__pnMakeMissing("भिडियो अझै deploy हुँदैछ — २ मिनेटपछि page refresh गर्नुहोस्"));}};
 vid.src=v.vid;
 var tag=document.createElement("span");tag.className="vid-tag";tag.innerHTML='<span class="rec"></span>🎬 भिडियो';card.appendChild(tag);
 var play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";card.appendChild(play);
-var cap=document.createElement("figcaption");cap.className="vid-cap";cap.innerHTML=v.title+"<small>"+(v.sub||"")+"</small>";card.appendChild(cap);
-addFbShare(card,v.title,function(){return (v.vid&&v.vid.indexOf("data:")!==0)?v.vid:null;});
-/* HOVER = muted autoplay (awaz hundaina) */
-card.addEventListener("mouseenter",function(){vid.muted=true;vid.play().catch(function(){})});
-card.addEventListener("mouseleave",function(){vid.pause();vid.currentTime=0});
-/* CLICK = full awaz + fullscreen */
-card.addEventListener("click",function(){
-vid.muted=false;vid.volume=1;vid.controls=true;
-if(vid.requestFullscreen)vid.requestFullscreen().catch(function(){});
-vid.play().catch(function(){});
-});
+var mute=document.createElement("span");mute.className="mute-badge";mute.textContent="🔇 Muted — click for sound";
+card.appendChild(mute);
+var cap=window.__pnCapWrap(v.title||v.head||"भिडियो",v.body||"");cap.style.position="static";cap.style.background="none";cap.style.padding="0";
+/* hidpi: use cap wrap inside overlay area */
+var capAbs=document.createElement("div");capAbs.className="cap-wrap";capAbs.style.position="absolute";
+capAbs.appendChild(cap.querySelector(".g-head"));
+capAbs.appendChild(cap.querySelector(".g-body"));
+card.appendChild(capAbs);
+/* HOVER = muted loop autoplay; CLICK = sound on/off */
+card.addEventListener("mouseenter",function(){vid.muted=muted;vid.play().catch(function(){});});
+var muted=true;
+card.addEventListener("mouseleave",function(){vid.pause();vid.currentTime=0;});
+card.addEventListener("click",function(ev){
+if(ev.target.closest(".fb-share")||ev.target.closest(".adm-del"))return;
+muted=!muted;vid.muted=muted;vid.volume=1;
+mute.classList.toggle("soundon",!muted);
+mute.textContent=muted?"🔇 Muted — click for sound":"🔊 Sound On — click to mute";
+vid.play().catch(function(){});});
+var fs=document.createElement("span");fs.className="zoom";fs.textContent="⤢";fs.title="Fullscreen";fs.style.left=".7rem";fs.style.right="auto";fs.style.opacity="1";fs.style.transform="none";
+fs.addEventListener("click",function(ev){ev.stopPropagation();
+if(vid.requestFullscreen)vid.requestFullscreen().catch(function(){});});
+card.appendChild(fs);
+addFbShare(card,v.title||v.head||"भिडियो",function(){return v.vid;});
 var add=vg.querySelector(".adm-add");
 if(add)vg.insertBefore(card,add);else vg.appendChild(card);
-if(isAdmin){addDelBtn(card,C.vDel);if(editMode)cap.setAttribute("contenteditable","true");}
-}
+if(isAdmin){addDelBtn(card,C.vDel,function(uid){
+var j=C.vExtra.map(function(x){return x.uid}).indexOf(uid);if(j>-1)C.vExtra.splice(j,1);});
+if(editMode){capAbs.querySelector(".g-head").setAttribute("contenteditable","true");
+capAbs.querySelector(".g-body").setAttribute("contenteditable","true");}}}
+/* ---- files hub ---- */
+function extOf(name){var m=(name||"").toLowerCase().match(/\.([a-z0-9]+)$/);return m?m[1]:"file";}
+function extBadgeCls(e){
+if(e==="pdf")return "fx-pdf";
+if(["doc","docx","odt","rtf"].indexOf(e)>-1)return "fx-doc";
+if(["xls","xlsx","csv","ods"].indexOf(e)>-1)return "fx-xls";
+if(["ppt","pptx","odp"].indexOf(e)>-1)return "fx-ppt";
+if(["zip","rar","7z","tar","gz"].indexOf(e)>-1)return "fx-zip";
+if(["txt","md","json","xml","log"].indexOf(e)>-1)return "fx-txt";
+if(["mp4","webm","mov","mkv","avi","3gp","m4v","ogg","ogv","mp3","wav","m4a","aac","flac","opus"].indexOf(e)>-1)return "fx-media";
+return "fx-gen";}
+function fmtSize(b){if(!b&&b!==0)return "";var u=["B","KB","MB","GB"],i=0;
+while(b>=1024&&i<u.length-1){b/=1024;i++;}return (Math.round(b*10)/10)+" "+u[i];}
+function appendFile(f){
+var box=$("#fileGrid");if(!box)return;
+if(document.querySelector('[data-fuid="'+f.uid+'"]'))return;
+var e=extOf(f.name);
+var card=document.createElement("div");card.className="file-card reveal in";card.dataset.fuid=f.uid;
+card.innerHTML='<div class="fx '+extBadgeCls(e)+'">'+e.toUpperCase().slice(0,4)+'</div>'+
+'<div class="fname">'+(f.head||f.name)+'</div>'+
+'<div class="fsize">'+(f.size?fmtSize(f.size)+" · ":"")+"."+(e)+'</div>'+
+'<div class="fcap">'+(f.body||"")+'</div>'+
+'<div class="factions">'+
+'<a class="fa-open" href="'+f.url+'" target="_blank" rel="noopener">👁️ खोल्नुहोस्</a>'+
+'<a class="fa-dl" href="'+f.url+'" download="'+(f.name||"file")+'">⬇️ डाउनलोड</a></div>';
+card.addEventListener("click",function(ev){
+if(ev.target.closest("a")||ev.target.closest(".adm-del"))return;
+if(e==="pdf"){
+$("#lbMedia").replaceChildren();
+var fr=document.createElement("iframe");fr.src=f.url;$("#lbMedia").appendChild(fr);
+$("#lbCap").textContent=f.head||f.name;$("#lbBody").textContent=f.body||"";
+$("#lbBody").style.display=f.body?"":"none";$("#lbCount").textContent="";
+$("#lightbox").classList.add("open");document.body.style.overflow="hidden";}});
+box.appendChild(card);
+if(isAdmin){addDelBtn(card,C.files?C.gDel.concat([]):[],function(){
+/* files have own list */});
+/* custom delete for files */
+var d=card.querySelector(".adm-del");
+if(d){d.onclick=function(ev){ev.stopPropagation();
+confirmDelete(function(){
+var uid=f.uid;
+var i=C.files.map(function(x){return x.uid}).indexOf(uid);if(i>-1)C.files.splice(i,1);
+lastJson=JSON.stringify(C);
+try{localStorage.setItem(CMSKEY,lastJson)}catch(err){}
+card.remove();save("🗑️ फाइल हटाइयो");});};}
+if(editMode){var cap=card.querySelector(".fcap");if(cap)cap.setAttribute("contenteditable","true");}}}
+/* ---- audio ---- */
+function appendAudio(a){
+var box=$("#audioGrid");if(!box)return;
+if(document.querySelector('[data-fuid="'+a.uid+'"]'))return;
+var card=document.createElement("div");card.className="audio-card reveal in";card.dataset.fuid=a.uid;
+var h=document.createElement("div");h.className="g-head";h.style.color="transparent";h.style.webkitTextFillColor="transparent";h.textContent=a.head||a.title||"अडियो";card.appendChild(h);
+var b=document.createElement("div");b.className="g-body";b.textContent=a.body||"";card.appendChild(b);
+var au=document.createElement("audio");au.controls=true;au.preload="metadata";au.src=a.url;card.appendChild(au);
+box.appendChild(card);
+if(isAdmin){addDelBtn(card,C.audios.slice(),function(){});
+var d=card.querySelector(".adm-del");
+if(d){d.onclick=function(ev){ev.stopPropagation();
+confirmDelete(function(){
+var i=C.audios.map(function(x){return x.uid}).indexOf(a.uid);if(i>-1)C.audios.splice(i,1);
+lastJson=JSON.stringify(C);
+try{localStorage.setItem(CMSKEY,lastJson)}catch(err){}
+card.remove();save("🗑️ अडियो हटाइयो");});};}
+if(editMode){h.setAttribute("contenteditable","true");b.setAttribute("contenteditable","true");}}}
+/* ---- admin decorate ---- */
 function decorateAdmin(){
 if(!isAdmin)return;
-$$(".g-item,.vid-card").forEach(function(it){if(!it.querySelector(".adm-del"))addDelBtn(it,it.classList.contains("vid-card")?C.vDel:C.gDel);});
+$$(".g-item,.vid-card").forEach(function(it){
+if(!it.querySelector(".adm-del"))addDelBtn(it,it.classList.contains("vid-card")?C.vDel:C.gDel,function(uid){
+var i=C.ex.map(function(x){return x.uid}).indexOf(uid);if(i>-1)C.ex.splice(i,1);
+var j=C.vExtra.map(function(x){return x.uid}).indexOf(uid);if(j>-1)C.vExtra.splice(j,1);});});
 ["#aGallery","#bGallery"].forEach(function(sel,gi){
 var g=$(sel);if(!g||g.querySelector(".adm-add"))return;
-var add=document.createElement("button");add.className="adm-add";add.textContent="＋ फोटो थप्नुहोस्";
-add.addEventListener("click",function(){pickFile(function(dataURL,name){
+var add=document.createElement("button");add.className="adm-add";add.textContent="＋ फोटो थप्नुहोस् (headline + विवरण)";
+add.addEventListener("click",function(){pickFile(function(dataURL,file){
+openMeta("✍️ फोटोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
 var uid="x"+Date.now();
-var ex={uid:uid,g:gi===0?"a":"b",img:dataURL,label:name||"नयाँ फोटो"};
-C.ex.push(ex);lastJson=JSON.stringify(C);appendExtra(ex,ex.g);save("✅ फोटो थपियो — automatic सेभ भयो");
-});});
-g.appendChild(add);
-});
+var ex={uid:uid,g:gi===0?"a":"b",img:dataURL,head:head,label:head,body:body};
+C.ex.push(ex);lastJson=JSON.stringify(C);appendExtra(ex,ex.g);save("✅ फोटो थपियो — automatic सेभ भयो");});});});
+g.appendChild(add);});
 var vg=$("#vidGrid");
 if(vg&&!vg.querySelector(".adm-add")){
-var addv=document.createElement("button");addv.className="adm-add";addv.textContent="＋ भिडियो थप्नुहोस्";
-addv.addEventListener("click",function(){pickFile(function(dataURL,name){
-var v={uid:"v"+Date.now(),vid:dataURL,title:name||"नयाँ भिडियो",sub:"सूचना प्रविधि"};
-C.vExtra.push(v);lastJson=JSON.stringify(C);appendVideo(v);save("✅ भिडियो थपियो — automatic सेभ भयो");
-},"video/*");});
-vg.appendChild(addv);
-}
+var addv=document.createElement("button");addv.className="adm-add";addv.textContent="＋ भिडियो थप्नुहोस् (headline + विवरण)";
+addv.addEventListener("click",function(){pickFile(function(dataURL,file){
+openMeta("✍️ भिडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var v={uid:"v"+Date.now(),vid:dataURL,head:head,title:head,body:body};
+C.vExtra.push(v);lastJson=JSON.stringify(C);appendVideo(v);save("✅ भिडियो थपियो — automatic सेभ भयो");});},"video/*");});
+vg.appendChild(addv);}
+var fg=$("#fileGrid");
+if(fg&&!fg.querySelector(".adm-add")){
+var addf=document.createElement("button");addf.className="adm-add";addf.style.aspectRatio="auto";addf.style.padding="2rem 1rem";
+addf.textContent="＋ फाइल थप्नुहोस् (कुनै पनि प्रकार)";
+addf.addEventListener("click",function(){pickFile(function(dataURL,file){
+openMeta("✍️ फाइलको विवरण",file.name,"",function(head,body){
+var uid="f"+Date.now();
+var it={uid:uid,name:file.name,size:file.size,url:dataURL,head:head,body:body};
+C.files.push(it);lastJson=JSON.stringify(C);appendFile(it);save("✅ फाइल थपियो — सेभ भयो");});},"*/*");});
+fg.appendChild(addf);}
+var ag=$("#audioGrid");
+if(ag&&!ag.querySelector(".adm-add")){
+var ada=document.createElement("button");ada.className="adm-add";ada.style.aspectRatio="auto";ada.style.padding="2rem 1rem";
+ada.textContent="＋ अडियो थप्नुहोस् (mp3/wav…)";
+ada.addEventListener("click",function(){pickFile(function(dataURL,file){
+openMeta("✍️ अडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var uid="a"+Date.now();
+var it={uid:uid,url:dataURL,head:head,title:head,body:body};
+C.audios.push(it);lastJson=JSON.stringify(C);appendAudio(it);save("✅ अडियो थपियो — सेभ भयो");});},"audio/*");});
+ag.appendChild(ada);}
 var pi=$(".portrait");
 if(pi&&!pi.dataset.adm){
 pi.dataset.adm="1";pi.style.cursor="pointer";pi.title="क्लिक गरेर फोटो बदल्नुहोस्";
 pi.addEventListener("click",function(){pickFile(function(dataURL){
-C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;save("✅ प्रोफाइल फोटो बदलियो — सेभ भयो");
-});});
-}
-}
-/* ---- slider photo override ---- */
-function applySpotImages(){
-if(!C.spot||!C.spot.length)return;
+C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;save("✅ प्रोफाइल फोटो बदलियो — सेभ भयो");});});}}
+
+/* ---- slider: unlimited photos, per-slide head/body, thumbnail preview strip ---- */
+var CAPS_DEFAULT=["सडक उद्घाटन — वडा जोड्ने अभियान","खानेपानी आयोजनाको साइट अवलोकन","छात्रवृत्ति वितरण दिवस",
+"कृषक तालिम र बजार विस्तार","वडा अवलोकन भ्रमण","सार्वजनिक सुनुवाइ","पूर्वाधार प्रगति समीक्षा","सांस्कृतिक मेला, धनकुटा"];
+function slideCount(){return Math.max(8,C.spot.length);}
+function slideData(i){
+var p=C.spot[i];
+if(p&&p.src)return {src:p.src,head:p.head||CAPS_DEFAULT[i]||("झलक "+(i+1)),body:p.body||"",idx:i};
+return {src:"b"+(i+1),head:CAPS_DEFAULT[i]||("झलक "+(i+1)),body:"",idx:i,builtin:true};}
+var slidesBox=$("#slides"),dotsBox=$("#sDots"),thumbsBox=$("#sThumbs");
+function buildSlides(){
+slidesBox.replaceChildren();dotsBox.replaceChildren();thumbsBox.replaceChildren();
+for(var i=0;i<slideCount();i++){
+var d=slideData(i);
+var f=document.createElement("figure");f.className="slide";f.setAttribute("role","group");
+f.setAttribute("aria-label","Slide "+(i+1));
+var badge=document.createElement("div");badge.className="slide-cap-badge";badge.textContent="📸 झलक "+(i+1);f.appendChild(badge);
+if(d.builtin){
+/* static image with candidate extensions */
+var list=[".jpg",".jpeg",".jfif",".png"],ci=0;
+var im=document.createElement("img");im.alt=d.head;im.loading="lazy";im.className="fadein";
+im.onload=function(){this.classList.add("loaded")};
+im.onerror=function(){ci++;if(ci<list.length)this.src=d.src+list[ci];
+else this.replaceWith(window.__pnMakeMissing("फोटो फेला परेन — "+d.src+".jpg राख्नुहोस्"));};
+im.src=d.src+list[0];f.appendChild(im);
+}else{
+var im2=document.createElement("img");im2.src=d.src;im2.alt=d.head;im2.loading="lazy";
+im2.className="fadein";im2.onload=function(){this.classList.add("loaded")};
+im2.onerror=function(){this.replaceWith(window.__pnMakeMissing("स्लाइड फोटो deploy हुँदैछ — छिट्टै आउनेछ"))};
+f.appendChild(im2);}
+var txt=document.createElement("div");txt.className="slide-text";
+var h=document.createElement("div");h.className="g-head";h.textContent=d.head;txt.appendChild(h);
+var b=document.createElement("div");b.className="g-body";b.textContent=d.body;txt.appendChild(b);
+f.appendChild(txt);
+slidesBox.appendChild(f);
+/* dot */
+var dt=document.createElement("button");dt.setAttribute("role","tab");
+dt.setAttribute("aria-label","Go to slide "+(i+1));
+dt.addEventListener("click",function(n){return function(){go(n);resetAuto();};}(i));
+dotsBox.appendChild(dt);
+/* thumbnail */
+var th=document.createElement("div");th.className="sthumb";th.setAttribute("role","button");
+th.setAttribute("aria-label","Preview slide "+(i+1));
+var ti=document.createElement("img");ti.src=d.builtin?d.src+".jpg":d.src;ti.alt="";ti.loading="lazy";
+ti.onerror=function(){this.style.display="none"};
+th.appendChild(ti);
+var tn=document.createElement("span");tn.className="tnum";tn.textContent=(i+1);th.appendChild(tn);
+var ar=document.createElement("span");ar.className="arrow-ind";ar.textContent="▶";th.appendChild(ar);
+th.addEventListener("click",function(n){return function(){go(n);resetAuto();};}(i));
+thumbsBox.appendChild(th);}}
+var DUR=5000,idx=0,timer;
+function go(i){
+var n=slideCount();
+idx=(i%n+n)%n;
+slidesBox.style.transform="translateX(-"+idx*100+"%)";
+$$("#sDots button").forEach(function(d,j){d.classList.toggle("on",j===idx);d.setAttribute("aria-selected",j===idx)});
+$$("#slides .slide").forEach(function(s,j){s.classList.toggle("on",j===idx)});
+$$("#sThumbs .sthumb").forEach(function(t,j){
+t.classList.toggle("on",j===idx);
+if(j===idx&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});});
+/* keep edit state on rebuilt slides */
+if(editMode&&!isAdmin){} }
+function applySpot(){
+var n=slideCount();
+var cur=$$("#slides .slide").length;
+if(cur!==n){buildSlides();go(idx);}
+else{
+/* update text/src only */
 $$("#slides .slide").forEach(function(sl,i){
-var src=C.spot[i];
-if(!src)return;
-var im=sl.querySelector("img");
-if(im&&im.getAttribute("src")!==src){
-im.onerror=null;im.classList.add("loaded");im.src=src;
-}
+var d=slideData(i);
+var h=sl.querySelector(".g-head");if(h&&!h.isContentEditable)h.textContent=d.head;
+var b=sl.querySelector(".g-body");if(b&&!b.isContentEditable)b.textContent=d.body;
+if(!d.builtin){var im=sl.querySelector("img");if(im&&im.getAttribute("src")!==d.src)im.src=d.src;}
 });
-}
+$$("#sThumbs .sthumb").forEach(function(t,i){
+var d=slideData(i);
+var ti=t.querySelector("img");
+if(ti&&ti.style.display==="none"){ti.style.display="";ti.src=d.builtin?d.src+".jpg":d.src;}
+});
+go(idx);}}
+function resetAuto(){clearInterval(timer);timer=setInterval(function(){go(idx+1)},DUR);}
+$("#sPrev").addEventListener("click",function(){go(idx-1);resetAuto();});
+$("#sNext").addEventListener("click",function(){go(idx+1);resetAuto();});
+var sliderEl=$("#slider");
+sliderEl.addEventListener("mouseenter",function(){clearInterval(timer)});
+sliderEl.addEventListener("mouseleave",resetAuto);
+sliderEl.addEventListener("focusin",function(){clearInterval(timer)});
+sliderEl.addEventListener("focusout",resetAuto);
+document.addEventListener("visibilitychange",function(){document.hidden?clearInterval(timer):resetAuto()});
+var sx=0;
+sliderEl.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;clearInterval(timer);},{passive:true});
+sliderEl.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx;
+if(Math.abs(dx)>40)dx<0?go(idx+1):go(idx-1);resetAuto();},{passive:true});
+buildSlides();go(0);resetAuto();
+
 function applyStored(){
-applySpotImages();
+applySpot();
 $$(".g-item").forEach(function(it){if(C.gDel.indexOf(uidFor(it))>-1)it.remove();});
 $$(".vid-card").forEach(function(it){if(C.vDel.indexOf(uidFor(it))>-1)it.remove();});
 C.ex.forEach(function(ex){if(C.gDel.indexOf(ex.uid)===-1)appendExtra(ex,ex.g);});
 C.vExtra.forEach(function(v){if(C.vDel.indexOf(v.uid)===-1)appendVideo(v);});
+C.files.forEach(function(f){appendFile(f);});
+C.audios.forEach(function(a){appendAudio(a);});
 $$(".g-item,.vid-card").forEach(function(it){
 var uid=it.dataset.uid||uidFor(it);
-var cap=it.querySelector("figcaption");
-if(cap&&C.caps[uid]!=null&&!cap.dataset.capped){cap.dataset.capped="1";cap.textContent=C.caps[uid];}
+var ex=null;
+C.ex.forEach(function(x){if(x.uid===uid)ex=x;});
+C.vExtra.forEach(function(x){if(x.uid===uid)ex=x;});
+var h=it.querySelector(".g-head"),b=it.querySelector(".g-body");
+if(ex){
+if(h&&ex.head!=null&&!h.dataset.capped){h.dataset.capped="1";h.textContent=ex.head;}
+if(b&&ex.body!=null&&!b.dataset.capped){b.dataset.capped="1";b.textContent=ex.body;}}
 });
-if(isAdmin)decorateAdmin();
-}
+if(isAdmin)decorateAdmin();}
 loadRemote().then(function(){applyStored();});
 setTimeout(applyStored,400);
 addEventListener("load",applyStored);
@@ -1364,57 +1869,57 @@ addEventListener("load",applyStored);
 /* ---- admin bar actions ---- */
 $("#abEdit").addEventListener("click",function(){setTextEdit(!editMode);});
 $("#abProfile").addEventListener("click",function(){
-pickFile(function(dataURL,name){
+pickFile(function(dataURL){
 C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;
-save("✅ Profile Picture अपडेट भयो — विश्वभर sync हुँदैछ");
-});
-});
+save("✅ Profile Picture अपडेट भयो — विश्वभर sync हुँदैछ");});});
 $("#abPhoto").addEventListener("click",function(){
-pickFile(function(dataURL,name){
-var ex={uid:"x"+Date.now(),g:"b",img:dataURL,label:name||"नयाँ फोटो"};
-C.ex.push(ex);lastJson=JSON.stringify(C);appendExtra(ex,"b");save("✅ फोटो थपियो — automatic सेभ भयो");
-});});
+pickFile(function(dataURL,file){
+openMeta("✍️ फोटोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var ex={uid:"x"+Date.now(),g:"b",img:dataURL,head:head,label:head,body:body};
+C.ex.push(ex);lastJson=JSON.stringify(C);appendExtra(ex,"b");save("✅ फोटो थपियो — automatic सेभ भयो");});});});
 $("#abVideo").addEventListener("click",function(){
-pickFile(function(dataURL,name){
-var v={uid:"v"+Date.now(),vid:dataURL,title:name||"नयाँ भिडियो",sub:"सूचना प्रविधि"};
-C.vExtra.push(v);lastJson=JSON.stringify(C);appendVideo(v);save("✅ भिडियो थपियो — automatic सेभ भयो");
-},"video/*");
-});
+pickFile(function(dataURL,file){
+openMeta("✍️ भिडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var v={uid:"v"+Date.now(),vid:dataURL,head:head,title:head,body:body};
+C.vExtra.push(v);lastJson=JSON.stringify(C);appendVideo(v);save("✅ भिडियो थपियो — automatic सेभ भयो");});},"video/*");});
+$("#abAudio").addEventListener("click",function(){
+pickFile(function(dataURL,file){
+openMeta("✍️ अडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var it={uid:"a"+Date.now(),url:dataURL,head:head,title:head,body:body};
+C.audios.push(it);lastJson=JSON.stringify(C);appendAudio(it);save("✅ अडियो थपियो — सेभ भयो");});},"audio/*");});
+$("#abFile").addEventListener("click",function(){
+pickFile(function(dataURL,file){
+openMeta("✍️ फाइलको विवरण",file.name,"",function(head,body){
+var it={uid:"f"+Date.now(),name:file.name,size:file.size,url:dataURL,head:head,body:body};
+C.files.push(it);lastJson=JSON.stringify(C);appendFile(it);save("✅ फाइल थपियो — सेभ भयो");});},"*/*");});
 $("#abSpot").addEventListener("click",function(){
-var n=parseInt(prompt("कुन स्लाइडको फोटो बदल्ने? (1–8)","1"),10);
-if(!n||n<1||n>8){toast2("⚠️ 1 देखि 8 भित्रको नम्बर लेख्नुहोस्");return;}
-pickFile(function(dataURL,name){
-var done=function(){
-C.spot[n-1]=SITE_URL+"media/spot"+n+".jpg";
+var n=parseInt(prompt("के गर्ने?\n\n1 = नयाँ slide photo थप्नुहोस् (unlimited)\n2–999 = त्यो नम्बरको slide को headline/विवरण सम्पादन गर्नुहोस्","1"),10);
+if(!n){toast2("⚠️ सही नम्बर लेख्नुहोस्");return;}
+if(n===1){
+pickFile(function(dataURL,file){
+openMeta("✍️ नयाँ slide को विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+C.spot.push({uid:"s"+Date.now(),src:dataURL,head:head,body:body});
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
-applySpotImages();
-save("✅ Slider फोटो "+n+" अपडेट भयो — विश्वभर sync हुँदैछ");
-};
-if(TOKEN){
-pendingSync=true;
-toast2("☁️ Slider फोटो GitHub मा अपलोड हुँदैछ…");
-commitFile("media/spot"+n+".jpg",dataURL.split(",")[1],"upload slider "+n).then(done)
-.catch(function(e){pendingSync=false;toast2("⚠️ Upload फेल: "+e.message);});
+buildSlides();go(C.spot.length-1);resetAuto();
+save("✅ Slider मा नयाँ फोटो थपियो — विश्वभर sync हुँदैछ");});});
 }else{
-C.spot[n-1]=dataURL;
+var i=n-2; /* option 2 = slide 1 */
+if(i<0||i>=C.spot.length){toast2("⚠️ त्यो slide अझै थपिएको छैन (थपिएका: "+C.spot.length+")");return;}
+openMeta("✍️ Slide "+(i+1)+" सम्पादन",C.spot[i].head||"",C.spot[i].body||"",function(head,body){
+C.spot[i].head=head;C.spot[i].body=body;
 lastJson=JSON.stringify(C);
 try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
-applySpotImages();
-toast2("⚠️ Token छैन — लोकल मात्र सेभ भयो, 🔑 बाट Token राख्नुहोस्");
-}
-});
-});
+buildSlides();go(i);resetAuto();
+save("✅ Slide "+(i+1)+" अपडेट भयो");});}});
 $("#abFb").addEventListener("click",function(){
 var u=prompt("आधिकारिक Facebook Page को URL राख्नुहोस्:",C.fbPage);
-if(u&&u.trim()){C.fbPage=u.trim();save("✅ FB Page अपडेट भयो — सबै शेयर बटन अब यहीँ जान्छ");}
-});
+if(u&&u.trim()){C.fbPage=u.trim();save("✅ FB Page अपडेट भयो");}});
 $("#abExport").addEventListener("click",function(){
 var blob=new Blob([JSON.stringify(C,null,1)],{type:"application/json"});
 var a=document.createElement("a");a.href=URL.createObjectURL(blob);
 a.download="parshu-site-backup-"+new Date().toISOString().slice(0,10)+".json";
-a.click();toast2("⬇️ ब्याकअप सफलतापूर्वक डाउनलोड भयो",true);
-});
+a.click();toast2("⬇️ ब्याकअप सफलतापूर्वक डाउनलोड भयो",true);});
 $("#abImport").addEventListener("click",function(){
 var inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";
 inp.onchange=function(){var f=inp.files[0];if(!f)return;
@@ -1424,20 +1929,18 @@ localStorage.setItem(CMSKEY,lastJson);
 toast2("✅ रिस्टोर सफल — GitHub मा पनि push हुँदैछ, reload …",true);
 save("restore backup").then(function(){setTimeout(function(){location.reload()},900)});
 setTimeout(function(){location.reload()},4000);}
-catch(e){toast2("⚠️ फाइल मिलेन — सही ब्याकअप छान्नुहोस्");}
-};r.readAsText(f);};
-inp.click();
-});
+catch(e){toast2("⚠️ फाइल मिलेन — सही ब्याकअप छान्नुहोस्");}};
+r.readAsText(f);};
+inp.click();});
 $("#abLogout").addEventListener("click",function(){
 try{sessionStorage.removeItem(SESSKEY)}catch(e){}
 if(editMode)setTextEdit(false);
 isAdmin=false;$("#adminBar").classList.remove("on");
 $$(".adm-del,.adm-add").forEach(function(x){x.remove()});
-var pi=$(".portrait");if(pi){pi.style.cursor="";pi.removeAttribute("title");}
+var pi=$(".portrait");if(pi){pi.style.cursor="";pi.removeAttribute("title");delete pi.dataset.adm;}
 var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔐";
 toast2("🚪 लगआउट भयो — तपाईंका सबै परिवर्तन GitHub मा सेभ भइसकेका छन्",true);
-setTimeout(pollRemote,800);
-});
+setTimeout(pollRemote,800);});
 $("#abToken").addEventListener("click",function(){tokBk.style.display="grid";$("#tokInput").value=TOKEN;});
 $("#tokCancel").addEventListener("click",function(){tokBk.style.display="none";});
 tokBk.addEventListener("click",function(e){if(e.target===tokBk)tokBk.style.display="none";});
@@ -1445,21 +1948,18 @@ $("#tokCopy").addEventListener("click",function(){
 var t=$("#tokInput").value.trim();if(!t){toast2("Token बकस खाली छ");return;}
 var done=function(){toast2("📋 Token कपी भयो",true);};
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done);}
-else{$("#tokInput").select();document.execCommand("copy");done();}
-});
+else{$("#tokInput").select();document.execCommand("copy");done();}});
 $("#tokClear").addEventListener("click",function(){$("#tokInput").value="";$("#tokInput").focus();toast2("खाली भयो — नयाँ token paste गर्नुहोस्");});
 $("#tokSave").addEventListener("click",function(){
 TOKEN=$("#tokInput").value.trim();
 try{localStorage.setItem("pn-ghtoken",TOKEN)}catch(e){}
 tokBk.style.display="none";
 toast2(TOKEN?"✅ Token सेभ भयो — pending सबै परिवर्तन GitHub मा पठाइँदैछ":"Token हटाइयो",!!TOKEN);
-if(TOKEN){pendingSync=false;save("token set — sync pending changes").then(function(){setTimeout(function(){location.reload()},1200)});}
-});
+if(TOKEN){pendingSync=false;save("token set — sync pending changes").then(function(){setTimeout(function(){location.reload()},1200)});}});
 function enableAdmin(){
 isAdmin=true;$("#adminBar").classList.add("on");
 var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔓";
-decorateAdmin();setTextEdit(true);
-}
+decorateAdmin();setTextEdit(true);}
 try{if(sessionStorage.getItem(SESSKEY)==="1")enableAdmin();}catch(e){}
 setTimeout(applyOvr,50);
 })();
@@ -1477,14 +1977,8 @@ $("#year").textContent=new Date().getFullYear();
 function imgCandidates(base){return [base+".jpg",base+".jpeg",base+".jfif",base+".png"];}
 const A_IMGS = Array.from({length:19},(_,i)=>({base:"a"+(i+1),label:"व्यक्तिगत क्षण "+(i+1)+" / 19"}));
 const B_IMGS = Array.from({length:93},(_,i)=>({base:"b"+(i+1),label:"नगरका विकासका काम · फोटो "+(i+1)+" / 93"}));
-const SPOT = B_IMGS.slice(0,8);
-const CAPS = ["सडक उद्घाटन — वडा जोड्ने अभियान","खानेपानी आयोजनाको साइट अवलोकन","छात्रवृत्ति वितरण दिवस",
-"कृषक तालिम र बजार विस्तार","वडा अवलोकन भ्रमण","सार्वजनिक सुनुवाइ","पूर्वाधार प्रगति समीक्षा","सांस्कृतिक मेला, धनकुटा"];
 
-function makeMissing(msg){
-const d=document.createElement("div");d.className="img-missing";
-d.innerHTML="🖼️<br><small>"+msg+"</small>";return d;
-}
+function makeMissing(msg){return window.__pnMakeMissing(msg);}
 function makeImg(base,alt,lazy){
 const list=imgCandidates(base);let i=0;
 const im=document.createElement("img");
@@ -1493,98 +1987,28 @@ im.className="fadein";im.onload=()=>im.classList.add("loaded");
 im.onerror=()=>{
 i++;
 if(i<list.length){im.src=list[i];}
-else im.replaceWith(makeMissing("फोटो फेला परेन — <b>"+base+".jpg / .jpeg</b> यो फाइलसँगै राख्नुहोस्"));
-};
+else im.replaceWith(makeMissing("फोटो फेला परेन — <b>"+base+".jpg / .jpeg</b> यो फाइलसँगै राख्नुहोस्"));};
 im.src=list[0];
-return im;
-}
+return im;}
 
 /* ---- i18n ---- */
-const LANGS=["ne","en","hi","zh","ja","ko"];
-const LANG_LABEL={ne:"ने",en:"EN",hi:"हि",zh:"中",ja:"あ",ko:"한"};
+const LANGS=["ne","en"];
+const LANG_LABEL={ne:"ने",en:"EN"};
 const T={
 ne:{pre:"लोड हुँदैछ",brandSub:"महालक्ष्मी नगरपालिका · धनकुटा",
-navWork:"कामहरू",navStory:"मेरो कथा",navMoments:"व्यक्तिगत क्षण",navDev:"विकासका काम",navServices:"जोडिने बाटाहरू",navContact:"सम्पर्क",
+navWork:"कामहरू",navStory:"मेरो कथा",navMoments:"व्यक्तिगत क्षण",navDev:"विकासका काम",navPol:"राजनीतिक जीवनी",navCv:"बायोडाटा",navFiles:"फाइलहरू",navServices:"जोडिने बाटाहरू",navContact:"सम्पर्क",
 heroChip:"महालक्ष्मी · धनकुटाका जनताको सेवामा",
 heroTitle:'धनकुटाको <span class="grad">भविष्य निर्माण</span> गर्दै, एक–एक वडा गरेर।',
-heroTag:"नमस्ते! म पर्शु नेपाल — महालक्ष्मी नगरपालिकाका मेयर। पारदर्शी शासन, सुधारिएको सडक र खानेपानी, गुणस्तरीय शिक्षा, र हाम्रा युवालाई आफ्नो डाँडापाखामै रोज्ने अवसरका लागि म काम गर्छु।",
 ctaWork:"मेरो काम हेर्नुहोस्",ctaTouch:"सम्पर्क गर्नुहोस्",
-factWards:"वडाहरू",factResidents:"नागरिक",factBorn:"धनकुटामा जन्म",factPublic:"सार्वजनिक जीवन सुरु",
-phBadge:"मेयर · महालक्ष्मी नगरपालिका",tag1:"स्थानीय विकास",tag2:"हरित धनकुटा",
-spotKicker:"झलक",spotTitle:"हाम्रा कामका मुख्य उपलब्धिहरू",spotDesc:"स्वतः चल्ने स्लाइडसो — एरो, डट, स्वाइप र किबोर्ड सबै चल्छ।",
-workKicker:"प्राथमिकता र प्रगति",workTitle:"महालक्ष्मीका लागि हामी के काम गर्दैछौँ",workDesc:"पूर्वाधार, शिक्षा, कृषि र पारदर्शी शासन — नगरपालिकाका मुख्य क्षेत्रहरूको ताजा तस्बिर।",
-b1t:"सडक र जोडाजोड मिशन",b1d:"हरेक वडालाई बजारसँग जोड्ने ग्रामीण सडक सञ्जालको स्तरोन्नति। सुरक्षित बाटा, गाडी चल्ने पुल, र वर्षैभरि चल्ने ढुवानी।",b1m:"कि.मि. सडक सुधार",
-b2t:"हरेक घरधुरीमा सफा खानेपानी",b2d:"पहाडी बस्तीहरूमा खानेपानी आयोजना र स्रोत संरक्षण विस्तार — कोही परिवारलाई पानीका लागि घण्टौँ हिँड्नु नपरोस्।",b2m:"घरधुरी आवरण",
-b3t:"शिक्षा सबैभन्दा अगाडि",b3d:"छात्रवृत्ति, पुस्तकालय र ICT ल्याबमार्फत धनकुटा बहुमुखी क्याम्पस र सामुदायिक विद्यालयको सहयोग।",
-b4t:"कृषक र स्थानीय अर्थतन्त्र",b4d:"अलैँची, कीवी र दुग्ध उत्पादनमा अनुदान, तालिम र बजार विस्तार।",
-b5t:"पारदर्शी शासन",b5d:"खुला बजेट, वडास्तरीय सार्वजनिक सुनुवाइ, र साँच्चै जवाफ दिने गुनासो डेस्क।",
-storyKicker:"मेरो यात्रा",storyTitle:"धनकुटाका कक्षाकोठादेखि मेयरको कुर्सीसम्म",storyDesc:"म वि.सं. २०३९ (२२ डिसेम्बर १९८२) मा यहीँ जन्मेँ। मेरो यात्राका हरेक पाइला यस सहर र यहाँका मान्छेले बनाएका हुन्।",
-tl1t:"बाल्यकाल · जितपुर, धनकुटा",tl1h:"श्री जनता माध्यमिक विद्यालय",tl1d:"सबै थालनी यहीँबाट — जितपुरका कक्षाकोठामा मेहनत र समुदायको महत्त्व सिक्दै।",
-tl2t:"विद्यार्थी राजनीति",tl2h:"धनकुटा बहुमुखी क्याम्पस",tl2d:"उच्च अध्ययन र विद्यार्थीको हक तथा क्याम्पस विकासका लागि संगठित हुने पहिलो अनुभव।",
-tl3t:"सन् २०११ देखि",tl3h:"सार्वजनिक सेवाको जीवन",tl3d:"धनकुटाभर वर्षौँको तल्लो तहको राजनीतिक काम — सुन्दै, मिलाउँदै, साना उपलब्धिले ठूलो विश्वास बनाउँदै।",
-tl4t:"आज",tl4h:"मेयर, महालक्ष्मी नगरपालिका",tl4d:"महालक्ष्मीलाई कोशी प्रदेशको नमुना नगरपालिका बनाउने टिमको नेतृत्व — सफा, जोडिएको र आत्मविश्वासी।",
-pmKicker:"व्यक्तिगत क्षण",pmTitle:"जमिनमा, जनतासँग",pmDesc:"कुनै पनि फोटोमा क्लिक गर्नुहोस् — फुल-स्क्रिन भ्यूअरमा एरो कि वा स्वाइप गरेर हेर्न सकिन्छ।",
-dwKicker:"नगरमा गरिएका काम",dwTitle:"हाम्रो नगरपालिकाको विकासका कामहरू",dwDesc:"प्रगतिका ९३ क्षणहरू — सडक, खानेपानी, विद्यालय र महोत्सव। भ्यूअर खोलेर स्वाइप गर्दै जानुहोस्।",
-itKicker:"सूचना प्रविधिका काम",itTitle:"डिजिटल कामका झलकहरू — भिडियोमा",itDesc:"होभर गर्नुहोस् — भिडियो मौन आफैँ चल्छ। क्लिक गर्दा मात्र आवाजसहित फुल-स्क्रिनमा हेर्न सकिन्छ।",
-itNote:"📷 भिडियो फाइलहरू (it1.mp4, it2.mp4, it3.mp4) यो HTML फाइलसँगै राख्नुहोस् — .mp4 र .webm दुवै चल्छ।",
-svcKicker:"जोडिने बाटाहरू",svcTitle:"हामी कसरी सँगै काम गर्न सक्छौँ",svcDesc:"नागरिक, लगानीकर्ता, पत्रकार वा विकास साझेदार — तपाईंका लागि स्पष्ट ढोका छ।",
-s1t:"नागरिक सेवा र गुनासो",s1a:"वडास्तरमा समस्या दर्ता",s1b:"शासन सम्बन्धी जिज्ञासा",s1c:"[X] कार्यदिनभित्र जवाफ",s1btn:"समस्या पठाउनुहोस्",
-s2t:"लगानी र साझेदारी",s2a:"पर्यटन र कृषि-व्यापार अवसर",s2b:"PPP आयोजना प्रस्ताव",s2c:"विकास साझेदार समन्वय",s2btn:"आयोजना प्रस्ताव गर्नुहोस्",
-s3t:"मिडिया र भाषण",s3a:"पत्रकारिता सम्बन्धी",s3b:"अन्तर्वार्ता र पोडकास्ट",s3c:"कार्यक्रम निमन्त्रणा",s3btn:"अनुरोध पठाउनुहोस्",
-qKicker:"जनआवाज",qTitle:"मान्छेहरू के भन्छन्",
-q1:'"[नमूना भनाइ — नयाँ सडक वा खानेपानीले दैनिकी कसरी सजिलो भयो भन्ने वडावासीको अनुभव।]"',q1n:"[नाम]",q1s:"वडा [X], महालक्ष्मी",
-q2:'"[नमूना भनाइ — छात्रवृत्ति र विद्यालय सहयोगबारे शिक्षक वा प्रधानाध्यापकको भनाइ।]"',q2n:"[नाम]",q2s:"प्रधानाध्यापक, [विद्यालयको नाम]",
-q3:'"[नमूना भनाइ — कृषि अनुदान र बजार विस्तारबारे कृषक वा उद्यमीको भनाइ।]"',q3n:"[नाम]",q3s:"[पेसा], धनकुटा",
-ctaTitle:"आउनुहोस्, महालक्ष्मी सँगै बनाऔँ।",ctaDesc:"कुनै विचार, समस्या वा निमन्त्रणा छ? हरेक सन्देश हामी पढ्छौँ। पठाउनुहोस् — कुरा गरौँ।",ctaCall:"फोन गर्नुहोस्",
-lblName:"तपाईंको नाम",phName:"जस्तै: सीता शर्मा",lblContact:"फोन",lblMsg:"सन्देश",phMsg:"कसरी सहयोग गर्न सक्छौँ?",
-btnWa:"💬 WhatsApp मा पठाउनुहोस्",
-errName:"कृपया आफ्नो नाम लेख्नुहोस्।",errEmail:"कृपया सही १० अंकको फोन नम्बर दिनुहोस्।",errMsg:"कृपया छोटो सन्देश लेख्नुहोस्।",
-ciOffice:"कार्यालय",ciOfficeV:"मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",ciPhone:"फोन",ciFb1:"आधिकारिक पेज",
-ciEdu:"शिक्षा",ciEduV:"धनकुटा बहुमुखी क्याम्पस · श्री जनता माध्यमिक विद्यालय, जितपुर",
-footSub:"पूर्व मेयर · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल",
-devTag:"प्रोफेसनल आईटी कम्पनी",devNote:"© पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटामा गर्वका साथ निर्मित 🇳🇵",
-copied:"कपी भयो!",toastCopy:"📱 नम्बर कपी भयो: ",toastWa:"✅ WhatsApp खुल्दैछ — सन्देश तयार छ।"},
+copied:"कपी भयो!",toastCopy:"📱 नम्बर कपी भयो: ",toastWa:"✅ WhatsApp खुल्दैछ — सन्देश तयार छ।",
+btnWa:"💬 WhatsApp मा पठाउनुहोस्"},
 en:{pre:"Loading",brandSub:"Mahalaxmi Municipality · Dhankuta",
-navWork:"Work",navStory:"My Story",navMoments:"Moments",navDev:"Development",navServices:"Ways to Connect",navContact:"Contact",
+navWork:"Work",navStory:"My Story",navMoments:"Moments",navDev:"Development",navPol:"Political Journey",navCv:"CV / Bio-data",navFiles:"Files",navServices:"Ways to Connect",navContact:"Contact",
 heroChip:"Serving the people of Mahalaxmi · Dhankuta",
 heroTitle:'Building <span class="grad">Dhankuta\u2019s future</span>, one ward at a time.',
-heroTag:"Namaste! I'm Parshu Nepal — Mayor of Mahalaxmi Municipality. I work for transparent governance, better roads and water, quality education, and opportunities that keep our young people rooted in the hills they love.",
 ctaWork:"Explore My Work",ctaTouch:"Get in Touch",
-factWards:"Wards Served",factResidents:"Residents",factBorn:"Born in Dhankuta",factPublic:"Public Life Began",
-phBadge:"Mayor · Mahalaxmi Municipality",tag1:"Local Development",tag2:"Green Dhankuta",
-spotKicker:"Spotlight",spotTitle:"Highlights of our work",spotDesc:"An auto-playing showcase — arrows, dots, swipe and keyboard all work.",
-workKicker:"Priorities & Progress",workTitle:"What we're working on for Mahalaxmi",workDesc:"A live snapshot of the municipality's key focus areas — infrastructure, education, agriculture and transparent governance.",
-b1t:"Road & Connectivity Mission",b1d:"Upgrading the rural road network that links every ward to the bazaar. Safer trails, motorable bridges and year-round access.",b1m:"km of roads upgraded",
-b2t:"Clean Water for Every Household",b2d:"Expanding drinking-water schemes and spring protection, so no family walks hours for water.",b2m:"household coverage",
-b3t:"Education First",b3d:"Supporting Dhankuta Multiple Campus and community schools with scholarships, libraries and ICT labs.",
-b4t:"Farmers & Local Economy",b4d:"Cardamom, kiwi and dairy programs with subsidies, training and market linkages.",
-b5t:"Transparent Governance",b5d:"Open budgets, ward-level public hearings, and a grievance desk that actually responds.",
-storyKicker:"My Journey",storyTitle:"From Dhankuta's classrooms to the mayor's chair",storyDesc:"I was born here on 22 December 1982. Every step of my journey has been shaped by this town and its people.",
-tl1t:"Early years · Jitpur, Dhankuta",tl1h:"Shree Janata Higher Secondary School",tl1d:"Where it all began — learning the value of hard work and community.",
-tl2t:"Student politics",tl2h:"Dhankuta Multiple Campus",tl2d:"Higher studies and my first taste of organizing for students' rights.",
-tl3t:"2011 onwards",tl3h:"A life in public service",tl3d:"Years of grassroots work across Dhankuta — listening, mediating, building trust.",
-tl4t:"Today",tl4h:"Mayor, Mahalaxmi Municipality",tl4d:"Leading a team making Mahalaxmi a model municipality of Koshi Province.",
-pmKicker:"Personal Moments",pmTitle:"On the ground, with the people",pmDesc:"Click any photo to open the full-screen viewer — arrows or swipe to browse.",
-dwKicker:"Work in our municipality",dwTitle:"Development work in Mahalaxmi",dwDesc:"93 moments of progress — roads, water, schools and festivals. Open the viewer and keep swiping.",
-itKicker:"IT & Digital",itTitle:"Digital work in video",itDesc:"Hover to play muted; click for full screen with sound.",
-itNote:"📷 Keep it1.mp4, it2.mp4, it3.mp4 next to this HTML file — .mp4 and .webm both work.",
-svcKicker:"Ways to Connect",svcTitle:"How we can work together",svcDesc:"Resident, investor, journalist or development partner — there's a clear door for you.",
-s1t:"Citizen Services & Grievances",s1a:"Ward-level issue registration",s1b:"Governance queries",s1c:"Response within [X] working days",s1btn:"Raise an issue",
-s2t:"Investment & Partnerships",s2a:"Tourism & agri-business opportunities",s2b:"PPP project proposals",s2c:"Development partner coordination",s2btn:"Propose a project",
-s3t:"Media & Speaking",s3a:"Press inquiries",s3b:"Interviews & podcasts",s3c:"Event invitations",s3btn:"Send a request",
-qKicker:"Voices",qTitle:"What people say",
-q1:'"[Placeholder — a ward resident on how the new road or water scheme changed daily life.]"',q1n:"[Name]",q1s:"Ward [X], Mahalaxmi",
-q2:'"[Placeholder — a teacher or principal on scholarship and school support programs.]"',q2n:"[Name]",q2s:"Principal, [School Name]",
-q3:'"[Placeholder — a farmer or entrepreneur on subsidies and market linkage.]"',q3n:"[Name]",q3s:"[Occupation], Dhankuta",
-ctaTitle:"Let's build Mahalaxmi together.",ctaDesc:"Have an idea, an issue, or an invitation? My office and I read every message. Let's talk.",ctaCall:"Call",
-lblName:"Your name",phName:"e.g. Sita Sharma",lblContact:"Phone",lblMsg:"Message",phMsg:"How can we help?",
-btnWa:"💬 Send via WhatsApp",
-errName:"Please enter your name.",errEmail:"Please enter a valid 10-digit phone number.",errMsg:"Please write a short message.",
-ciOffice:"Office",ciOfficeV:"Mayor's Office, Mahalaxmi Municipality, Dhankuta, Koshi Province, Nepal",ciPhone:"Phone",ciFb1:"Official page",
-ciEdu:"Education",ciEduV:"Dhankuta Multiple Campus · Shree Janata Higher Secondary School, Jitpur",
-footSub:"Mayor · Mahalaxmi Municipality, Dhankuta, Koshi Province, Nepal",
-devTag:"Professional IT Company",devNote:"© Parshu Nepal. All rights reserved. · Built with pride in Dhankuta 🇳🇵",
-copied:"Copied!",toastCopy:"📱 Number copied: ",toastWa:"✅ Opening WhatsApp — your message is ready."}
+copied:"Copied!",toastCopy:"📱 Number copied: ",toastWa:"✅ Opening WhatsApp — your message is ready.",
+btnWa:"💬 Send via WhatsApp"}
 };
 let lang="ne";
 function applyLang(l){
@@ -1620,42 +2044,7 @@ setTimeout(()=>pre.classList.add("done"),350);}
 setTimeout(finishPre,2500);
 addEventListener("load",finishPre);
 
-/* ============ AUTO SPOTLIGHT SLIDER ============ */
-const slidesBox=$("#slides"),dotsBox=$("#sDots"),DUR=5000;
-let idx=0,timer;
-SPOT.forEach((it,i)=>{
-const f=document.createElement("figure");f.className="slide";f.setAttribute("role","group");
-f.setAttribute("aria-label","Slide "+(i+1)+" of "+SPOT.length);
-const cap=document.createElement("div");cap.className="slide-cap";
-cap.textContent="📸 "+(CAPS[i]||it.label);f.appendChild(cap);
-f.appendChild(makeImg(it.base,CAPS[i]||it.label,true));
-const fc=document.createElement("figcaption");fc.textContent=CAPS[i]||it.label;f.appendChild(fc);
-slidesBox.appendChild(f);
-const d=document.createElement("button");d.setAttribute("role","tab");
-d.setAttribute("aria-label","Go to slide "+(i+1));
-d.addEventListener("click",()=>{go(i);resetAuto();});
-dotsBox.appendChild(d);
-});
-function go(i){idx=(i%SPOT.length+SPOT.length)%SPOT.length;
-slidesBox.style.transform="translateX(-"+idx*100+"%)";
-$$("#sDots button").forEach((d,j)=>{d.classList.toggle("on",j===idx);d.setAttribute("aria-selected",j===idx)});
-$$(".slide",slidesBox).forEach((s,j)=>s.classList.toggle("on",j===idx));}
-function resetAuto(){clearInterval(timer);timer=setInterval(()=>go(idx+1),DUR);}
-$("#sPrev").addEventListener("click",()=>{go(idx-1);resetAuto();});
-$("#sNext").addEventListener("click",()=>{go(idx+1);resetAuto();});
-const sliderEl=$("#slider");
-sliderEl.addEventListener("mouseenter",()=>clearInterval(timer));
-sliderEl.addEventListener("mouseleave",resetAuto);
-sliderEl.addEventListener("focusin",()=>clearInterval(timer));
-sliderEl.addEventListener("focusout",resetAuto);
-document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(timer):resetAuto());
-let sx=0;
-sliderEl.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;clearInterval(timer);},{passive:true});
-sliderEl.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;
-if(Math.abs(dx)>40)dx<0?go(idx+1):go(idx-1);resetAuto();},{passive:true});
-go(0);resetAuto();
-
-/* ============ GALLERIES ============ */
+/* ============ GALLERIES (static base photos + CMS extras) ============ */
 const A_NODES=[],B_NODES=[];
 function addShareBtn(fig,label){
 const s=document.createElement("button");s.className="fb-share";s.textContent="📘";s.title="Share on Facebook";
@@ -1663,6 +2052,8 @@ s.addEventListener("click",ev=>{ev.stopPropagation();
 window.__pnFbShare(label,window.__pnImgSrcOf?window.__pnImgSrcOf(fig):null);});
 fig.appendChild(s);
 }
+function capWrap(head,body){
+return window.__pnCapWrap(head,body);}
 function buildGallery(list,boxId,arr){
 const box=$(boxId);
 list.forEach((it,i)=>{
@@ -1671,7 +2062,7 @@ f.setAttribute("role","button");f.setAttribute("aria-label",it.label);
 f.dataset.base=it.base;
 f.appendChild(makeImg(it.base,it.label,true));
 const z=document.createElement("span");z.className="zoom";z.textContent="⤢";f.appendChild(z);
-const fc=document.createElement("figcaption");fc.textContent=it.label;f.appendChild(fc);
+f.appendChild(capWrap(it.label,""));
 addShareBtn(f,it.label);
 const open=()=>openLightbox(arr,i);
 f.addEventListener("click",open);
@@ -1682,7 +2073,7 @@ box.appendChild(f);arr.push(f);
 buildGallery(A_IMGS,"#aGallery",A_NODES);
 buildGallery(B_IMGS,"#bGallery",B_NODES);
 
-/* ============ VIDEO SHOWCASE — hover: muted autoplay, click: full sound ============ */
+/* ============ VIDEO SHOWCASE — auto muted loop, click sound toggle ============ */
 const VIDS=[
 {base:"it1",tag:"🖥️ डिजिटल सेवा",title:"नगर डिजिटल सेवा प्रणाली",sub:"सूचना प्रविधिको प्रयोग — अनलाइन सेवा"},
 {base:"it2",tag:"📱 मोबाइल एप",title:"नागरिक एप र वेब प्रणाली",sub:"CODEPLAY IT SOLUTION"},
@@ -1691,30 +2082,46 @@ const VIDS=[
 function makeVideoCard(v){
 const card=document.createElement("figure");card.className="vid-card reveal";
 card.setAttribute("role","button");card.tabIndex=0;card.setAttribute("aria-label",v.title);
-const vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;
+const vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;vid.autoplay=true;
 vid.preload="metadata";vid.setAttribute("aria-hidden","true");
-let vi=0;const vs=[v.base+".mp4",v.base+".webm"];
+let vi=0;const vs=[v.base+".mp4",v.base+".webm",v.base+".ogg",v.base+".mov",v.base+".m4v",v.base+".mkv"];
 vid.onerror=()=>{vi++;if(vi<vs.length)vid.src=vs[vi];
 else{vid.replaceWith(makeMissing("भिडियो फेला परेन — <b>"+v.base+".mp4</b> राख्नुहोस्"));}};
 vid.src=vs[0];card.appendChild(vid);
+/* auto loop as soon as it enters view */
+const autoIO=new IntersectionObserver(es=>es.forEach(en=>{
+if(en.isIntersecting){vid.muted=true;vid.play().catch(()=>{});}
+else{vid.pause();}
+}),{threshold:.25});
+autoIO.observe(card);
 const tag=document.createElement("span");tag.className="vid-tag";
 tag.innerHTML='<span class="rec"></span>'+v.tag;card.appendChild(tag);
 const play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";
 card.appendChild(play);
-const cap=document.createElement("figcaption");cap.className="vid-cap";
-cap.innerHTML=v.title+"<small>"+v.sub+"</small>";card.appendChild(cap);
-addShareBtn(card,v.title);
-/* HOVER = muted autoplay (awaz hundaina) */
-card.addEventListener("mouseenter",()=>{vid.muted=true;vid.play().catch(()=>{});});
+const mute=document.createElement("span");mute.className="mute-badge";mute.textContent="🔇 Muted — click for sound";
+card.appendChild(mute);
+const capAbs=document.createElement("div");capAbs.className="cap-wrap";
+const h=document.createElement("div");h.className="g-head";h.textContent=v.title;capAbs.appendChild(h);
+const b=document.createElement("div");b.className="g-body";b.textContent=v.sub||"";capAbs.appendChild(b);
+card.appendChild(capAbs);
+/* CLICK = sound on/off (loop chalirahanchha) */
+let muted=true;
+const toggle=()=>{
+muted=!muted;vid.muted=muted;vid.volume=1;
+mute.classList.toggle("soundon",!muted);
+mute.textContent=muted?"🔇 Muted — click for sound":"🔊 Sound On — click to mute";
+vid.play().catch(()=>{});};
+card.addEventListener("click",ev=>{
+if(ev.target.closest(".fb-share")||ev.target.closest(".adm-del")||ev.target.closest(".zoom"))return;
+toggle();});
+card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+card.addEventListener("mouseenter",()=>{vid.muted=muted;vid.play().catch(()=>{});});
 card.addEventListener("mouseleave",()=>{vid.pause();vid.currentTime=0;});
-/* CLICK = full awaz + fullscreen */
-const open=()=>{
-vid.muted=false;vid.volume=1;vid.controls=true;
-if(vid.requestFullscreen)vid.requestFullscreen().catch(()=>{});
-vid.play().catch(()=>{});
-};
-card.addEventListener("click",open);
-card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+const fs=document.createElement("span");fs.className="zoom";fs.textContent="⤢";fs.title="Fullscreen";fs.style.left=".7rem";fs.style.right="auto";
+fs.addEventListener("click",ev=>{ev.stopPropagation();
+if(vid.requestFullscreen)vid.requestFullscreen().catch(()=>{});});
+card.appendChild(fs);
+addShareBtn(card,v.title);
 return card;
 }
 const vg=$("#vidGrid");
@@ -1729,9 +2136,12 @@ const fig=lbList[lbIdx],media=$("#lbMedia");
 media.replaceChildren();
 const mi=makeImg(fig.dataset.base,fig.getAttribute("aria-label"),false);
 media.appendChild(mi);
-media.dataset.imgSrc=mi.getAttribute("src")||""; /* FIX: share garda yehi image janchha */
-const cap=$("#lbCap");
-cap.textContent=fig.querySelector("figcaption").textContent;
+media.dataset.imgSrc=mi.getAttribute("src")||"";
+const cw=fig.querySelector(".cap-wrap");
+const cap=$("#lbCap"),body=$("#lbBody");
+cap.textContent=cw?cw.querySelector(".g-head").textContent:"";
+body.textContent=cw?cw.querySelector(".g-body").textContent:"";
+body.style.display=(body.textContent)?"":"none";
 cap.style.animation="none";void cap.offsetWidth;cap.style.animation="";
 $("#lbCount").textContent=(lbIdx+1)+" / "+lbList.length;
 }
@@ -1796,7 +2206,7 @@ clearTimeout(tTimer);tTimer=setTimeout(()=>toast.classList.remove("show"),2600);
 
 /* ============ RIPPLE ============ */
 document.addEventListener("pointerdown",e=>{
-const b=e.target.closest(".btn,.slider-btn,.icon-btn,.q-nav button,.lb-btn,.lb-close,.dots button,.dev-chip");
+const b=e.target.closest(".btn,.slider-btn,.icon-btn,.q-nav button,.lb-btn,.lb-close,.dots button,.dev-chip,.sthumb");
 if(!b)return;
 const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.4;
 const rip=document.createElement("span");rip.className="ripple";
