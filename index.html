@@ -1309,7 +1309,7 @@ var API="https://api.github.com/repos/"+GH.user+"/"+GH.repo;
 var RAW_URL="https://raw.githubusercontent.com/"+GH.user+"/"+GH.repo+"/"+GH.branch+"/";
 var SITE_URL="https://parshunepalofficial.github.io/";
 var TOKEN="";try{TOKEN=localStorage.getItem("pn-ghtoken")||""}catch(e){}
-var saveQ=Promise.resolve();
+var saveQ=Promise.resolve(),pendingSync=false;
 function ghHeaders(extra){var h={"Accept":"application/vnd.github+json","Authorization":"Bearer "+TOKEN};
 return Object.assign(h,extra||{});}
 
@@ -1721,6 +1721,12 @@ var ch=document.createElement("div");ch.className="g-head";ch.textContent=v.titl
 var cb=document.createElement("div");cb.className="g-body";cb.textContent=v.body||"";capAbs.appendChild(cb);
 card.appendChild(capAbs);
 var muted=true;
+/* v6: viewport ma aaida auto muted loop — video site ma dekhinai parchha */
+var autoIO=new IntersectionObserver(function(es){es.forEach(function(en){
+if(en.isIntersecting){vid.muted=true;vid.play().catch(function(){});}
+else{vid.pause();}
+});},{threshold:.25});
+autoIO.observe(card);
 card.addEventListener("mouseenter",function(){vid.muted=muted;vid.play().catch(function(){});});
 card.addEventListener("mouseleave",function(){vid.pause();vid.currentTime=0;});
 card.addEventListener("click",function(ev){
@@ -2111,6 +2117,7 @@ function makeImg(base,alt,lazy){
 const list=imgCandidates(base);let i=0;
 const im=document.createElement("img");
 im.alt=alt;if(lazy)im.loading="lazy";
+im.decoding="async";im.fetchPriority="low";
 im.className="fadein";im.onload=()=>im.classList.add("loaded");
 im.onerror=()=>{
 i++;
@@ -2156,21 +2163,27 @@ applyLang(LANGS[(LANGS.indexOf(lang)+1)%LANGS.length]);
 let savedLang=null;try{savedLang=localStorage.getItem("pn-lang")}catch(e){}
 applyLang(savedLang&&T[savedLang]?savedLang:"ne");
 
-/* ============ PRELOADER ============ */
+/* ============ PRELOADER — v6: FAST, non-blocking ============
+पहिले 112 फोटो एकैपटक probe गरेर पर्खन्थ्यो → site hang।
+अब कुनै image probe छैन: fake progress 600ms मा पूरा, अनि preloader हट्छ।
+फोटोहरू पछि lazy-load हुन्छन् (scroll garda aaunda) — page turantai khulcha। */
 const preBar=$("#preBar"),prePct=$("#prePct"),pre=$("#preloader");
-const totalAssets=A_IMGS.length+B_IMGS.length;let loadedAssets=0,preDone=false;
-function bumpPre(){loadedAssets++;
-const p=Math.min(100,Math.round(loadedAssets/totalAssets*100));
-prePct.textContent=p+"%";preBar.style.strokeDashoffset=314-314*p/100;}
-A_IMGS.concat(B_IMGS).forEach(it=>{
-const im=new Image();im.onload=bumpPre;im.onerror=bumpPre;
-im.src=it.base+".jpg";
-});
+let preDone=false;
 function finishPre(){if(preDone)return;preDone=true;
 prePct.textContent="100%";preBar.style.strokeDashoffset=0;
-setTimeout(()=>pre.classList.add("done"),350);}
-setTimeout(finishPre,2500);
+setTimeout(()=>pre.classList.add("done"),150);
+setTimeout(()=>{if(pre&&pre.parentNode)pre.parentNode.removeChild(pre);},1200);}
+/* smooth fake progress 0→100 within ~600ms */
+(function(){
+const start=performance.now(),DUR=600;
+(function tick(){
+const p=Math.min(100,Math.round((performance.now()-start)/DUR*100));
+prePct.textContent=p+"%";preBar.style.strokeDashoffset=314-314*p/100;
+if(p<100)requestAnimationFrame(tick);else finishPre();
+})();
+})();
 addEventListener("load",finishPre);
+setTimeout(finishPre,900); /* hard cap — kahile pani rokinna */
 
 /* ============ GALLERIES (static base photos + CMS extras) ============ */
 const A_NODES=[],B_NODES=[];
@@ -2182,9 +2195,15 @@ fig.appendChild(s);
 }
 function capWrap(head,body){
 return window.__pnCapWrap(head,body);}
+/* v6: gallery DOM defer — pahilo 6 matra banaucha, baki scroll garda batch mai
+(112 nodes ekai patak ma banaudaina → startup fast) */
 function buildGallery(list,boxId,arr){
-const box=$(boxId);
-list.forEach((it,i)=>{
+const box=$(boxId);let built=0;
+const BATCH=8;
+function buildBatch(){
+const end=Math.min(built+BATCH,list.length);
+for(let i=built;i<end;i++){
+const it=list[i];
 const f=document.createElement("figure");f.className="g-item reveal";f.tabIndex=0;
 f.setAttribute("role","button");f.setAttribute("aria-label",it.label);
 f.dataset.base=it.base;
@@ -2196,7 +2215,20 @@ const open=()=>openLightbox(arr,i);
 f.addEventListener("click",open);
 f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
 box.appendChild(f);arr.push(f);
-});
+}
+built=end;
+if(built<list.length)queueMore();
+}
+function queueMore(){
+if("requestIdleCallback" in window)requestIdleCallback(buildBatch,{timeout:800});
+else setTimeout(buildBatch,120);
+}
+const sec=box.closest("section")||box;
+const gio=new IntersectionObserver(es=>es.forEach(en=>{
+if(en.isIntersecting){gio.disconnect();buildBatch();}
+}),{rootMargin:"500px"});
+gio.observe(sec);
+setTimeout(()=>{if(!built)buildBatch();},1500); /* fallback */
 }
 buildGallery(A_IMGS,"#aGallery",A_NODES);
 buildGallery(B_IMGS,"#bGallery",B_NODES);
