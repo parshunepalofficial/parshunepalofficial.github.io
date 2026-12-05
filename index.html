@@ -1213,7 +1213,7 @@ img{-webkit-user-drag:none}
 <div class="row"><div class="ico">💬</div><div><b>WhatsApp</b><span>+977 985-2050280</span></div></div>
 <div class="row"><div class="ico">📘</div><div><b>Facebook</b><span><a href="https://www.facebook.com/share/1A3EKb4W7d/" target="_blank" rel="noopener" data-i18n="ciFb1">आधिकारिक पेज</a></span></div></div>
 <div class="row"><div class="ico">🎓</div><div><b data-i18n="ciEdu">शिक्षा</b><span data-i18n="ciEduV">धनकुटा बहुमुखी क्याम्पस · श्री जनता माध्यमिक विद्यालय, जितपुर</span></div></div>
-<div class="map-embed">महालक्ष्मी नगरपालिका, धनकुटा — Google Map यहाँ embed गर्न सकिन्छ (iframe src थप्नुहोस्)</div>
+<div class="map-embed">📍 महालक्ष्मी नगरपालिका, धनकुटा — Google Map यहाँ embed गर्न सकिन्छ (iframe src थप्नुहोस्)</div>
 </aside>
 </div>
 </div>
@@ -2185,6 +2185,9 @@ const im=document.createElement("img");
 im.alt=alt;if(lazy)im.loading="lazy";
 im.decoding="async";
 im.className="fadein";im.onload=()=>im.classList.add("loaded");
+/* v7.1 safety: image that loaded before listener (cache) or any missed onload
+   must still become visible — force after 2.5s, never stay faded */
+setTimeout(()=>im.classList.add("loaded"),2500);
 im.onerror=()=>{
 i++;
 if(i<list.length){im.src=list[i];}
@@ -2285,7 +2288,7 @@ function buildBatch(){
 const end=Math.min(built+BATCH,list.length);
 for(let i=built;i<end;i++){
 const it=list[i];
-const f=document.createElement("figure");f.className="g-item reveal";f.tabIndex=0;
+const f=document.createElement("figure");f.className="g-item reveal in";f.tabIndex=0;
 f.setAttribute("role","button");f.setAttribute("aria-label",it.label);
 f.dataset.base=it.base;
 f.appendChild(makeImg(it.base,it.label,true));
@@ -2321,7 +2324,7 @@ const VIDS=[
 {base:"it3",tag:"💻 प्राविधिक तालिम",title:"आईटी तालिम र कार्यक्रम",sub:"युवाहरूका लागि डिजिटल सीप"}
 ];
 function makeVideoCard(v){
-const card=document.createElement("figure");card.className="vid-card reveal";
+const card=document.createElement("figure");card.className="vid-card reveal in";
 card.setAttribute("role","button");card.tabIndex=0;card.setAttribute("aria-label",v.title);
 const vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;
 vid.preload="metadata";vid.setAttribute("aria-hidden","true");
@@ -2468,6 +2471,11 @@ counters.forEach(el=>cio.observe(el));
 
 /* ============ TOAST ============ */
 const toast=$("#toast");let tTimer;
+/* v7.1 global image-visibility safety: any .fadein that missed its load event
+   (cached, race) becomes visible after 3s — photos ALWAYS show automatically */
+setInterval(()=>{$$(".fadein:not(.loaded)").forEach(im=>{
+if(im.complete&&im.naturalWidth>0)im.classList.add("loaded");
+if(im.src&&im.src.startsWith("data:"))im.classList.add("loaded");});},1500);
 function showToast(msg){toast.textContent=msg;toast.classList.add("show");
 clearTimeout(tTimer);tTimer=setTimeout(()=>toast.classList.remove("show"),2600);}
 
