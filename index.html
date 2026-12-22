@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Parshu Nepal — Founder Mayor, Mahalaxmi Municipality, Dhankuta. Vision, development work, biography, gallery and contact." />
+<meta name="description" content="पर्शु नेपाल — संस्थापक मेयर, महालक्ष्मी नगरपालिका, धनकुटा। दृष्टि, विकास, जीवनी, ग्यालरी र सम्पर्क।" />
 <meta property="og:title" content="पर्शु नेपाल | संस्थापक मेयर, महालक्ष्मी नगरपालिका, धनकुटा" />
 <meta property="og:description" content="पारदर्शी शासन, पूर्वाधार, शिक्षा र हरित धनकुटा — मेयर पर्शु नेपालको आधिकारिक वेबसाइट।" />
 <meta property="og:type" content="profile" />
@@ -949,7 +949,7 @@ img{-webkit-user-drag:none}
       <article class="b-card glass lift b-d reveal">
         <div class="b-icon i-gold">📚</div>
         <h3 data-i18n="b4t">गुणस्तरीय र प्रविधिमैत्री शिक्षा</h3>
-        <p data-i18n="b4d">छात्रवृत्ति, आधुनिक पुस्तकालय, स्मार्ट कक्षाकोठा र ICT ल्याबमार्फत धनकुटा बहुमुखी क्याम्पस तथा सामुदायिक विद्यालयको सुदृढीकरण।</p>
+        <p data-i18n="b4d">छात्रवृत्ति, आधुनिक पुस्तकालय, स्मार्ट कक्षाकोठा र ICT ल्याबमार्फत धनकुटा बहुमुखी क्याम्पस तथा सामुदायिक विद्यालयको सुदृढीकरण。</p>
       </article>
 
       <!-- ५. आधारभूत स्वास्थ्य र सामाजिक सुरक्षा -->
@@ -977,7 +977,7 @@ img{-webkit-user-drag:none}
       <article class="b-card glass lift b-h reveal">
         <div class="b-icon i-teal">🏔️</div>
         <h3 data-i18n="b8t">पर्यटन प्रवर्द्धन र सांस्कृतिक सम्पदा</h3>
-        <p data-i18n="b8d">ऐतिहासिक, धार्मिक र प्राकृतिक पर्यटकीय गन्तव्यको संरक्षण, मौलिक लोकसंस्कृति (चासुवा, उधौली, मेला–महोत्सव) तथा सम्पदाको जगेर्ना।</p>
+        <p data-i18n="b8d">ऐतिहासिक, धार्मिक र प्राकृतिक पर्यटकीय गन्तव्यको संरक्षण, मौलिक लोकसंस्कृति (चासुवा, उधौली, मेला–महोत्सव) तथा सम्पदाको जगेर्ना。</p>
       </article>
 
       <!-- ९. स्वच्छ वातावरण र विपद् उत्थानशीलता -->
@@ -1264,7 +1264,7 @@ img{-webkit-user-drag:none}
 <article class="cv-card glass cv-full cv-zoom reveal">
 <h3><span class="ci">📞</span><span data-i18n="cvRef">सिफारिसकर्ता</span></h3>
 <ul class="cv-list">
-<li><b>प्रो. डा. शम्भु प्रसाद खतिवडा</b> — भूगोल विभाग, धनकुटा बहुमुखी क्याम्पस; अध्यक्ष, HUSADEC नेपाल · ०२६-५२०६०६ (का.या.) | +९७७-९८४१६५२२३५ · Shambhukhatiwada@yahoo.com</li>
+<li><b>प्रो. डा. शम्भु प्रसाद खतिवडा</b> — भूगोल विभाग, धनकुटा बहुमुखी क्याम्पस; अध्यक्ष, HUSADEC नेपाल · ०२६-५२०६०६ (का.या.) | +९७७-९८४१652235 · Shambhukhatiwada@yahoo.com</li>
 <li><b>शोभाकर बुढाथोकी</b> — National Advisor to Nepal, United States Institute of Peace (USIP) · ०१-४११०१२६ (का.या.) | +९७७-९८५१०५३९२२ · peace.sb@gmail.com</li>
 </ul>
 </article>
@@ -2277,7 +2277,8 @@ C.audios.push(it);persist();appendAudio(it);save("✅ अडियो थपि�
 $("#abFile").addEventListener("click",function(){
 pickFile(function(dataURL,file){
 openMeta("✍️ फाइलको विवरण",file.name,"",function(head,body){
-var it={uid:"f"+Date.now(),name:file.name,size:file.size,url:dataURL,head:head,body:body};
+var uid="f"+Date.now();
+var it={uid:uid,name:file.name,size:file.size,url:dataURL,head:head,body:body};
 C.files.push(it);persist();appendFile(it);save("✅ फाइल थपियो — सेभ भयो");});},MEDIA_ACCEPT.file);});
 $("#abSpot").addEventListener("click",function(){
 /* v8.2: prompt() sandbox मा अवरुद्ध हुन्थ्यो — अब दुवै काम एकै modal मा */
@@ -2747,9 +2748,7 @@ e.target.reset();
 })();
 </script>
 
-<script>/* v8.2 SAFE PROTECTION — v8.1 सम्मको "DevTools overlay" ले पूरा स्क्रिन ओगटेर सबै click खान्थ्यो
-(मोबाइल/zoom मा false-positive हुन्थ्यो) — त्यसैले fullscreen overlay र DevTools-detection interval हटाइयो।
-अब सामान्य right-click/copy block मात्र, कुनै पनि button overlay ले रोक्दैन। */
+<script>/* v8.2 SAFE PROTECTION */
 (function(){
 function editing(x){return x&&(x.tagName==="INPUT"||x.tagName==="TEXTAREA"||x.isContentEditable)}
 document.addEventListener("contextmenu",function(e){if(editing(e.target))return;e.preventDefault()});
