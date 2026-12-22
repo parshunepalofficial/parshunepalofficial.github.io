@@ -1,1 +1,1617 @@
-hi
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="पर्शु नेपाल — संस्थापक मेयर, महालक्ष्मी नगरपालिका, धनकुटा। दृष्टि, विकास, जीवनी, ग्यालरी र सम्पर्क।" />
+<meta property="og:title" content="पर्शु नेपाल | संस्थापक मेयर, महालक्ष्मी नगरपालिका, धनकुटा" />
+<meta property="og:description" content="पारदर्शी शासन, पूर्वाधार, शिक्षा र हरित धनकुटा — मेयर पर्शु नेपालको आधिकारिक वेबसाइट।" />
+<meta property="og:type" content="profile" />
+<meta property="og:image" content="a1.jpg" />
+<title>पर्शु नेपाल | संस्थापक मेयर, महालक्ष्मी नगरपालिका, धनकुटा</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Parshu Nepal (Parshuram Nepal)","alternateName":"पर्शु नेपाल","jobTitle":"Founder Mayor, Mahalaxmi Municipality","address":{"@type":"PostalAddress","addressLocality":"Dhankuta","addressRegion":"Koshi Province","addressCountry":"NP"},"email":"parkenp790@gmail.com","telephone":"+9779852050280","affiliation":"Nepal Communist Party (UML)"}
+</script>
+<script>
+/* GLOBAL HELPERS — MUST BE AVAILABLE BEFORE ANY DOM RENDERING */
+window.__pnMakeMissing = function(msg) {
+  var d = document.createElement("div");
+  d.style.cssText = "width:100%;height:100%;display:grid;place-items:center;background:#2A1B6E;color:#fff;padding:1rem;font-weight:700;text-align:center;";
+  d.innerHTML = "🖼️<br><small>" + msg + "</small>";
+  return d;
+};
+window.__pnToast = function(m, ok) {
+  var t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = m;
+  t.classList.toggle("ok", !!ok);
+  t.classList.add("show");
+  clearTimeout(window.__pnToast._t);
+  window.__pnToast._t = setTimeout(function() { t.classList.remove("show"); }, 3400);
+};
+window.__pnFbShare = function(quote, imgSrc) {
+  var q = quote ? quote + " — " : "";
+  var u = "https://parshunepalofficial.github.io/";
+  if (imgSrc && imgSrc.indexOf("data:") !== 0) {
+    u = imgSrc.indexOf("http") === 0 ? imgSrc : u + imgSrc;
+  }
+  window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(u) +
+    "&quote=" + encodeURIComponent(q + document.title), "_blank", "noopener");
+};
+window.__pnCapWrap = function(head, body, withRM) {
+  var w = document.createElement("div");
+  w.className = "cap-wrap";
+  var h = document.createElement("div");
+  h.className = "g-head";
+  h.textContent = head || "";
+  w.appendChild(h);
+  var b = document.createElement("div");
+  b.className = "g-body";
+  b.textContent = body || "";
+  w.appendChild(b);
+  if (withRM && body && body.length > 90) {
+    var rm = document.createElement("button");
+    rm.className = "readmore";
+    rm.type = "button";
+    rm.textContent = "थप पढ्नुहोस् ▾";
+    rm.addEventListener("click", function(ev) {
+      ev.stopPropagation();
+      var host = w.closest(".g-item,.vid-card");
+      if (host) {
+        host.classList.toggle("expanded");
+        rm.textContent = host.classList.contains("expanded") ? "समेट्नुहोस् ▴" : "थप पढ्नुहोस् ▾";
+      }
+    });
+    w.appendChild(rm);
+  }
+  return w;
+};
+</script>
+<style>
+/* ============================================================
+   PARSHU NEPAL — DESIGN SYSTEM v10.1 "ULTIMATE STATESMAN"
+   Crimson #C8102E · Indigo #2A1B6E · Gold #F4A300
+   Emerald #0E7C66 · Cyan #00C2FF · Charcoal #0F0F1A · Ivory #FAF7F2
+   ============================================================ */
+:root{
+  --crimson:#C8102E; --indigo:#2A1B6E; --gold:#F4A300; --emerald:#0E7C66;
+  --cyan:#00C2FF; --charcoal:#0F0F1A; --ivory:#FAF7F2;
+  --bg:#FAF7F2; --surface:rgba(255,255,255,.62); --surface-solid:#ffffff;
+  --ink:#14121f; --ink-2:#4a4658; --ink-3:#807a92;
+  --line:rgba(42,27,110,.12);
+  --grad-hero:linear-gradient(135deg,#C8102E 0%,#F4A300 45%,#00C2FF 100%);
+  --grad-brand:linear-gradient(120deg,#2A1B6E,#C8102E 60%,#F4A300);
+  --grad-cta:linear-gradient(135deg,#C8102E,#2A1B6E);
+  --grad-em:linear-gradient(135deg,#0E7C66,#00C2FF);
+  --shadow:0 10px 30px rgba(42,27,110,.10), 0 2px 8px rgba(42,27,110,.06);
+  --shadow-lg:0 24px 60px -18px rgba(42,27,110,.35);
+  --shadow-glow:0 18px 50px -12px rgba(200,16,46,.35);
+  --r-lg:24px; --r-md:18px;
+  --ease:cubic-bezier(.22,.9,.28,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --nav-bg:rgba(250,247,242,.78);
+  --glass:rgba(255,255,255,.6);
+  --head:"Baloo 2","Mukta","Plus Jakarta Sans",system-ui,sans-serif;
+  --body:"Mukta","Plus Jakarta Sans",system-ui,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0F0F1A; --surface:rgba(30,28,48,.66); --surface-solid:#1a1830;
+  --ink:#f5f2fb; --ink-2:#c3bdd8; --ink-3:#8f88ab;
+  --line:rgba(255,255,255,.12); --glass:rgba(30,28,48,.6);
+  --shadow:0 10px 30px rgba(0,0,0,.45); --shadow-lg:0 24px 60px rgba(0,0,0,.6);
+  --nav-bg:rgba(15,15,26,.78);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.7;
+  overflow-x:hidden;transition:background .4s var(--ease),color .4s var(--ease)}
+::selection{background:var(--crimson);color:#fff}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:6px}
+.container{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+section[id]{scroll-margin-top:90px}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+
+.g-head{background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head{margin-bottom:2.6rem;max-width:720px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,3rem);position:relative;display:inline-block;padding-bottom:.6rem}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:76px;border-radius:5px;
+  background:var(--grad-hero);animation:gradSlide 4s linear infinite;background-size:200% auto}
+@keyframes gradSlide{to{background-position:200% center}}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--crimson);background:rgba(200,16,46,.09);
+  padding:.4rem 1rem;border-radius:999px;border:1px solid rgba(200,16,46,.2)}
+.sec-head p{color:var(--ink-2);margin-top:.7rem;font-size:1.02rem}
+
+#preloader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 20%,#2A1B6E,#0F0F1A 70%);transition:opacity .6s,visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+.pre-inner{text-align:center;color:#fff}
+.pre-ring{position:relative;width:110px;height:110px;margin:0 auto 1.2rem}
+.pre-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pre-ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.pre-ring .track{stroke:rgba(255,255,255,.12)}
+.pre-ring .bar{stroke:url(#preGrad);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset .3s}
+.pre-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--head);
+  font-weight:800;font-size:1.3rem}
+.pre-inner p{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:1500;background:var(--grad-hero)}
+#glow{position:fixed;width:480px;height:480px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(200,16,46,.14),transparent 60%);filter:blur(70px);
+  transform:translate(-50%,-50%)}
+
+header.nav{position:fixed;top:0;left:0;right:0;z-index:900;backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);background:var(--nav-bg);border-bottom:1px solid transparent;transition:.3s}
+header.nav.scrolled{border-color:var(--line);box-shadow:0 10px 34px rgba(42,27,110,.12)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;font-family:var(--head);font-weight:800;
+  text-decoration:none;color:var(--ink);font-size:1.08rem}
+.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;
+  font-size:1rem;background:var(--grad-brand);box-shadow:0 6px 18px rgba(200,16,46,.4)}
+.brand small{display:block;font-size:.66rem;font-weight:700;color:var(--ink-3);letter-spacing:.05em}
+nav.links{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+nav.links a{text-decoration:none;font-size:.87rem;font-weight:700;color:var(--ink-2);
+  padding:.45rem .15rem;position:relative}
+nav.links a::after{content:"";position:absolute;left:0;bottom:0;height:2.5px;width:0;border-radius:2px;
+  background:var(--grad-hero);transition:width .25s var(--ease)}
+nav.links a:hover,nav.links a.active{color:var(--ink)}
+nav.links a:hover::after,nav.links a.active::after{width:100%}
+.nav-actions{display:flex;gap:.45rem;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--glass);
+  cursor:pointer;display:grid;place-items:center;font-size:1rem;color:var(--ink);
+  transition:transform .2s var(--ease),box-shadow .2s}
+.icon-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+#menuBtn{display:none}
+.mobile-menu{display:none;flex-direction:column;padding:0;gap:.1rem;max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.mobile-menu.open{max-height:760px;display:flex}
+.mobile-menu a{text-decoration:none;font-weight:700;padding:.85rem .6rem;border-radius:12px;color:var(--ink-2)}
+.mobile-menu a:hover{background:rgba(200,16,46,.07);color:var(--ink)}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.95rem 1.8rem;border-radius:16px;font-family:var(--head);font-weight:700;font-size:.95rem;
+  text-decoration:none;border:none;cursor:pointer;overflow:hidden;min-height:46px;
+  transition:transform .2s var(--ease),box-shadow .25s,opacity .2s;will-change:transform}
+.btn:active{transform:scale(.96)}
+.btn-primary{color:#fff;background:var(--grad-cta);box-shadow:var(--shadow-glow)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 50px -12px rgba(200,16,46,.5)}
+.btn-ghost{background:var(--glass);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(8px)}
+.btn-ghost:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn-wa{color:#fff;background:var(--grad-em);box-shadow:0 8px 24px rgba(14,124,102,.4)}
+.btn-wa:hover{transform:translateY(-3px)}
+.btn-light{background:#fff;color:var(--indigo)}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;
+  padding:8.5rem 0 4.5rem;overflow:hidden}
+.mesh{position:absolute;inset:0;pointer-events:none;z-index:0}
+.mesh::before,.mesh::after,.mesh .orb{content:"";position:absolute;border-radius:50%;filter:blur(90px)}
+.mesh::before{width:56vw;height:56vw;max-width:700px;max-height:700px;top:-16%;right:-8%;
+  background:radial-gradient(circle,rgba(200,16,46,.22),transparent 65%);
+  animation:drift1 16s ease-in-out infinite}
+.mesh::after{width:48vw;height:48vw;max-width:600px;max-height:600px;bottom:-22%;left:-10%;
+  background:radial-gradient(circle,rgba(42,27,110,.22),transparent 65%);
+  animation:drift2 20s ease-in-out infinite}
+.mesh .orb{width:34vw;height:34vw;max-width:420px;max-height:420px;top:38%;left:44%;
+  background:radial-gradient(circle,rgba(0,194,255,.18),transparent 65%);
+  animation:drift3 24s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-30px) scale(1.1)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}33%{transform:translate(-50px,40px)}66%{transform:translate(30px,-50px)}}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem 1.1rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);
+  font-size:.82rem;font-weight:800}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,124,102,.45)}70%{box-shadow:0 0 0 11px rgba(14,124,102,0)}100%{box-shadow:0 0 0 0 rgba(14,124,102,0)}}
+.hero h1{font-size:clamp(2.4rem,6.2vw,4.6rem);margin:1.2rem 0 .6rem;font-weight:800}
+.grad{background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tagline{font-size:clamp(1.02rem,2vw,1.22rem);color:var(--ink-2);max-width:54ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero-facts{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.6rem}
+.fact b{display:block;font-family:var(--head);font-size:1.9rem;font-weight:800;
+  background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fact span{font-size:.74rem;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+.portrait-wrap{position:relative;display:grid;place-items:center}
+.portrait{width:min(400px,100%);aspect-ratio:4/5;border-radius:28px;overflow:hidden;position:relative;
+  box-shadow:var(--shadow-lg);transition:transform .5s var(--ease)}
+.portrait::before{content:"";position:absolute;inset:-3px;border-radius:31px;z-index:-1;
+  background:conic-gradient(from var(--ang,0deg),#C8102E,#F4A300,#00C2FF,#2A1B6E,#C8102E);
+  animation:spinBorder 6s linear infinite}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spinBorder{to{--ang:360deg}}
+.portrait:hover{transform:rotate(-1.4deg) scale(1.02)}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:28px}
+.portrait .badge{position:absolute;bottom:1rem;left:1rem;right:1rem;padding:.85rem 1.1rem;border-radius:16px;
+  background:rgba(15,15,26,.62);backdrop-filter:blur(12px);color:#fff;font-size:.86rem;font-weight:700;
+  display:flex;align-items:center;gap:.6rem}
+
+.marquee{overflow:hidden;background:var(--grad-brand);color:#fff;padding:.9rem 0;position:relative}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,#2A1B6E,transparent)}
+.marquee::after{right:0;background:linear-gradient(-90deg,#C8102E,transparent)}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:mq 34s linear infinite;white-space:nowrap}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marquee-track span{font-family:var(--head);font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:.6rem}
+.marquee-track b{color:var(--gold)}
+
+.glass{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);position:relative}
+.lift{transition:transform .35s var(--ease),box-shadow .35s}
+.lift:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg),0 0 0 1px rgba(200,16,46,.25)}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem}
+.b-card{padding:2rem;border-radius:var(--r-lg);overflow:hidden}
+.b-a{grid-column:span 4}.b-b{grid-column:span 2}.b-c{grid-column:span 2}.b-d{grid-column:span 2}.b-e{grid-column:span 2}
+.b-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;
+  margin-bottom:1.1rem;color:#fff;box-shadow:0 10px 24px -8px rgba(42,27,110,.5)}
+.i-crimson{background:linear-gradient(135deg,#C8102E,#8f0b20)}
+.i-indigo{background:linear-gradient(135deg,#2A1B6E,#4b36b8)}
+.i-gold{background:linear-gradient(135deg,#F4A300,#c77e00)}
+.i-emerald{background:linear-gradient(135deg,#0E7C66,#00C2FF)}
+.i-violet{background:linear-gradient(135deg,#6d28d9,#C8102E)}
+.b-card h3{font-size:1.25rem;margin-bottom:.5rem}
+.b-card p{color:var(--ink-2);font-size:.95rem}
+
+.stats{background:linear-gradient(135deg,#0F0F1A,#2A1B6E 60%,#C8102E 130%);color:#fff;
+  padding:4.2rem 0;position:relative;overflow:hidden}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;text-align:center}
+.stat b{display:block;font-family:var(--head);font-size:clamp(2rem,4vw,3rem);font-weight:800;
+  background:linear-gradient(90deg,#F4A300,#fff 45%,#00C2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75;font-weight:700}
+
+.slider{position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);
+  aspect-ratio:16/8;background:var(--surface-solid);touch-action:pan-y;border:1px solid var(--line)}
+.slides{display:flex;height:100%;transition:transform .6s var(--ease)}
+.slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;margin:0}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s var(--ease)}
+.slide.on img{transform:scale(1)}
+.slide::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;
+  background:linear-gradient(transparent,rgba(15,15,26,.8));pointer-events:none}
+.slide-text{position:absolute;inset:auto 0 0 0;z-index:2;padding:1.2rem 1.4rem 2.6rem;text-align:center}
+.slide-text .g-head{font-family:var(--head);font-weight:800;font-size:clamp(1.15rem,2.8vw,1.9rem);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.9))}
+.slide-text .g-body{font-size:clamp(.85rem,1.6vw,1rem);color:rgba(255,255,255,.92);
+  max-height:0;opacity:0;overflow:hidden;transition:max-height .55s var(--ease),opacity .4s,margin .4s}
+.slide:hover .slide-text .g-body,.slide.on .slide-text .g-body{max-height:170px;opacity:1;margin-top:.5rem}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;
+  border:none;cursor:pointer;background:rgba(15,15,26,.55);backdrop-filter:blur(6px);color:#fff;font-size:1.2rem;
+  display:grid;place-items:center;transition:.2s;z-index:3;overflow:hidden}
+.slider-btn:hover{background:rgba(200,16,46,.8)}
+.slider-btn.prev{left:.8rem}.slider-btn.next{right:.8rem}
+.dots{position:absolute;bottom:.9rem;left:50%;transform:translateX(-50%);display:flex;gap:.4rem;z-index:3}
+.dots button{width:24px;height:22px;border:none;cursor:pointer;background:none;position:relative;padding:0}
+.dots button::after{content:"";position:absolute;top:50%;left:0;transform:translateY(-50%);
+  width:100%;height:4px;border-radius:4px;background:rgba(255,255,255,.4)}
+.dots button.on::before{content:"";position:absolute;top:50%;left:0;height:4px;border-radius:4px;
+  background:#fff;width:100%;transform-origin:left;transform:translateY(-50%) scaleX(0);
+  animation:dotFill 5s linear forwards}
+@keyframes dotFill{to{transform:translateY(-50%) scaleX(1)}}
+.thumbs{display:flex;gap:.55rem;overflow-x:auto;padding:.7rem .2rem}
+.sthumb{flex:0 0 auto;width:106px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;cursor:pointer;
+  position:relative;border:2px solid transparent;opacity:.55;transition:.3s var(--ease);background:var(--surface-solid)}
+.sthumb img{width:100%;height:100%;object-fit:cover}
+.sthumb:hover{opacity:.9;transform:translateY(-3px)}
+.sthumb.on{opacity:1;border-color:var(--gold);transform:scale(1.06)}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem}
+.g-item{border-radius:var(--r-md);overflow:hidden;position:relative;aspect-ratio:4/3;cursor:pointer;
+  box-shadow:var(--shadow);background:var(--surface-solid);margin:0;border:1px solid var(--line);
+  transition:transform .3s var(--ease),box-shadow .3s;will-change:transform}
+.g-item:hover{transform:translateY(-6px) scale(1.01);box-shadow:var(--shadow-lg),0 0 0 1px rgba(200,16,46,.3)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.g-item:hover img{transform:scale(1.08)}
+.g-item .zoom{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border-radius:10px;z-index:2;
+  background:rgba(15,15,26,.55);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;
+  font-size:.85rem;opacity:0;transform:scale(.7);transition:.3s var(--spring)}
+.g-item:hover .zoom{opacity:1;transform:scale(1)}
+.cap-wrap{position:absolute;inset:auto 0 0 0;z-index:2;padding:.75rem .95rem .85rem;text-align:center;
+  background:linear-gradient(transparent,rgba(15,15,26,.9) 45%)}
+.cap-wrap .g-head{font-family:var(--head);font-weight:800;font-size:.98rem;word-break:break-word;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
+.cap-wrap .g-body{font-size:.8rem;line-height:1.55;text-align:center;justify-content:center;
+  white-space:pre-wrap;word-break:break-word;max-height:0;opacity:0;overflow:hidden;
+  transition:max-height .5s var(--ease),opacity .4s,margin .4s;
+  background:linear-gradient(90deg,#ffe9c2 0%,#ffffff 45%,#bfefff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.g-item:hover .cap-wrap .g-body,.g-item:focus-within .cap-wrap .g-body,
+.g-item.expanded .cap-wrap .g-body,
+.vid-card:hover .cap-wrap .g-body,.vid-card.expanded .cap-wrap .g-body,
+.slide:hover .slide-text .g-body,.slide.on .slide-text .g-body{
+  max-height:320px;opacity:1;overflow-y:auto;margin-top:.35rem}
+.g-item.expanded .cap-wrap .g-body,.vid-card.expanded .cap-wrap .g-body{max-height:560px}
+.readmore{display:inline-block;margin-top:.4rem;padding:.22rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.45);
+  background:rgba(15,15,26,.55);color:#fff;font-size:.7rem;font-weight:800;cursor:pointer;z-index:3;
+  font-family:var(--head);letter-spacing:.04em;transition:.2s;backdrop-filter:blur(4px)}
+.readmore:hover{background:var(--grad-cta);border-color:transparent}
+.fb-share{position:absolute;bottom:.6rem;right:.6rem;z-index:3;width:36px;height:36px;border-radius:11px;
+  border:none;cursor:pointer;display:grid;place-items:center;font-weight:900;font-size:.9rem;color:#fff;
+  background:linear-gradient(135deg,#1877f2,#0b5fce);box-shadow:0 4px 12px rgba(24,119,242,.45);
+  transition:transform .25s var(--spring);text-decoration:none}
+.fb-share:hover{transform:scale(1.15)}
+
+.lightbox{position:fixed;inset:0;background:rgba(10,10,20,.94);backdrop-filter:blur(10px);
+  z-index:1300;display:none;place-items:center;padding:1rem}
+.lightbox.open{display:grid}
+.lb-frame{max-width:min(1000px,94vw);width:100%;position:relative;animation:pop .35s var(--spring)}
+#lbMedia img{width:100%;max-height:66vh;object-fit:contain;border-radius:18px}
+#lbMedia video{width:100%;max-height:66vh;border-radius:18px}
+.lb-cap{font-family:var(--head);font-weight:800;text-align:center;margin-top:1rem;font-size:1.3rem;
+  white-space:pre-wrap;max-width:76ch;margin-inline:auto;
+  background:linear-gradient(90deg,#F4A300,#fff 30%,#00C2FF 55%,#F4A300);background-size:250% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
+.lb-body{color:rgba(255,255,255,.92);text-align:center;margin-top:.5rem;font-size:.95rem;
+  white-space:pre-wrap;max-width:76ch;margin-inline:auto}
+@keyframes pop{from{transform:scale(.92) translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
+  border:none;cursor:pointer;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;
+  font-size:1.3rem;display:grid;place-items:center;transition:.2s}
+.lb-btn:hover{background:rgba(255,255,255,.3)}
+.lb-btn.prev{left:0}.lb-btn.next{right:0}
+.lb-close{position:absolute;top:0;right:0;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;font-size:1rem;transition:.2s;z-index:2}
+.lb-close:hover{background:rgba(200,16,46,.8)}
+.lb-share{position:absolute;top:.6rem;right:3.6rem;z-index:3;padding:.5rem 1rem;border-radius:999px;border:none;
+  cursor:pointer;color:#fff;font-family:var(--head);font-weight:800;font-size:.82rem;
+  background:linear-gradient(135deg,#1877f2,#0b5fce)}
+
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:"";position:absolute;left:.55rem;top:.5rem;bottom:.5rem;width:3px;border-radius:3px;
+  background:linear-gradient(180deg,#C8102E,#F4A300,#00C2FF,#2A1B6E)}
+.tl-item{position:relative;padding:0 0 2rem 1.4rem}
+.tl-item::before{content:"";position:absolute;left:-1.72rem;top:.45rem;width:15px;height:15px;border-radius:50%;
+  background:var(--bg);border:4px solid var(--crimson);z-index:1}
+.tl-item time{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--crimson);background:rgba(200,16,46,.09);padding:.25rem .8rem;border-radius:999px;margin-bottom:.5rem}
+.tl-item h3{font-size:1.2rem;margin-bottom:.35rem}
+.tl-item p{color:var(--ink-2);font-size:.95rem;max-width:64ch}
+
+.pol-hero{border-radius:28px;padding:clamp(2rem,5vw,3.6rem);color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0F0F1A,#2A1B6E 50%,#C8102E 115%);box-shadow:var(--shadow-lg)}
+.pol-hero .g-head{font-family:var(--head);font-size:clamp(1.5rem,3.6vw,2.4rem);
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.pol-hero .pol-lead{margin-top:1rem;font-size:1rem;line-height:1.8;color:rgba(255,255,255,.94);white-space:pre-wrap}
+
+.cv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.cv-card{padding:2rem;overflow:hidden}
+.cv-card h3{font-size:1.15rem;margin-bottom:1rem;display:flex;align-items:center;gap:.65rem}
+.cv-card h3 .ci{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:1.1rem;
+  color:#fff;background:var(--grad-brand)}
+.cv-full{grid-column:1/-1}
+.cv-list{list-style:none;font-size:.92rem}
+.cv-list li{padding:.5rem .2rem .5rem 1.7rem;position:relative;color:var(--ink-2);
+  border-bottom:1px dashed var(--line);transition:.25s}
+.cv-list li::before{content:"◆";position:absolute;left:.2rem;top:.55rem;font-size:.6rem;color:var(--crimson)}
+.cv-job{border:1px solid var(--line);border-radius:var(--r-md);padding:1.2rem 1.4rem;margin-bottom:1rem;
+  background:var(--surface-solid)}
+.cv-job h4{font-family:var(--head);font-size:1rem;color:var(--ink)}
+.cv-job .jorg{font-size:.82rem;color:var(--crimson);font-weight:800}
+.cv-job .jdate{font-size:.78rem;color:var(--ink-3);font-style:italic}
+.cv-job ul{margin-top:.5rem;padding-left:1.1rem;color:var(--ink-2);font-size:.88rem}
+.cv-table-wrap{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--line)}
+table.cv-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:640px;background:var(--surface-solid)}
+.cv-table th{background:var(--grad-brand);color:#fff;padding:.7rem .8rem;text-align:left;font-weight:800;position:sticky;top:0}
+.cv-table td{padding:.6rem .8rem;border-bottom:1px solid var(--line);color:var(--ink-2)}
+
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem}
+.file-card{padding:1.4rem;overflow:hidden;cursor:pointer}
+.file-card .fx{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;font-family:var(--head);
+  font-weight:800;font-size:.78rem;color:#fff;margin-bottom:.9rem}
+.file-card .fname{font-weight:800;font-size:.92rem;word-break:break-all;line-height:1.35}
+.file-card .fcap{font-size:.8rem;color:var(--ink-2);margin-top:.4rem;white-space:pre-wrap}
+.file-card .factions{display:flex;gap:.5rem;margin-top:.9rem}
+.file-card .factions a{flex:1;text-align:center;padding:.5rem .4rem;border-radius:11px;font-size:.78rem;
+  font-weight:800;text-decoration:none;min-height:40px}
+.fa-open{background:var(--grad-cta);color:#fff}
+.fa-dl{background:rgba(200,16,46,.1);color:var(--crimson)}
+.fx-pdf{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+
+.audio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem;margin-top:1.4rem}
+.audio-card{padding:1.3rem}
+.audio-card .g-head{font-family:var(--head);font-weight:800;font-size:1rem;margin-bottom:.2rem}
+.audio-card .g-body{color:var(--ink-2);font-size:.85rem;margin-bottom:.6rem}
+.audio-card audio{width:100%;height:44px}
+
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.vid-card{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/10;cursor:pointer;
+  box-shadow:var(--shadow);background:var(--surface-solid);margin:0;border:1px solid var(--line)}
+.vid-card video{width:100%;height:100%;object-fit:cover}
+.vid-play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
+.vid-play span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;color:#fff;
+  background:rgba(15,15,26,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35)}
+.vid-tag{position:absolute;top:.8rem;left:.8rem;z-index:2;padding:.35rem .85rem;border-radius:999px;
+  background:rgba(15,15,26,.6);backdrop-filter:blur(6px);color:#fff;font-size:.72rem;font-weight:800}
+.mute-badge{position:absolute;top:.8rem;right:.8rem;z-index:3;padding:.3rem .7rem;border-radius:999px;
+  font-size:.68rem;font-weight:800;color:#fff;background:rgba(15,15,26,.68);backdrop-filter:blur(6px)}
+.mute-badge.soundon{background:linear-gradient(135deg,#0E7C66,#00C2FF)}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.svc{padding:2rem}
+.svc .num{font-family:var(--head);font-size:.78rem;font-weight:800;letter-spacing:.14em;
+  background:var(--grad-hero);-webkit-background-clip:text;background-clip:text;color:transparent}
+.svc h3{margin:.45rem 0 .55rem;font-size:1.2rem}
+.svc ul{margin:.8rem 0 1.2rem;padding-left:1.15rem;color:var(--ink-2);font-size:.92rem}
+.svc li{margin-bottom:.35rem}
+
+.quote{padding:2.2rem;max-width:720px;margin-inline:auto;text-align:center}
+.q-slide{display:none}
+.q-slide.on{display:block}
+.quote p{font-size:1.06rem;color:var(--ink-2)}
+.quote footer{margin-top:1.1rem;font-family:var(--head);font-weight:800;font-size:.92rem}
+.stars{color:var(--gold);letter-spacing:.15em;margin-bottom:.7rem}
+.q-nav{display:flex;justify-content:center;gap:.6rem;margin-top:1.3rem}
+.q-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--glass);
+  cursor:pointer;font-size:1rem;color:var(--ink)}
+
+.cta{border-radius:28px;padding:clamp(2rem,5vw,4rem);text-align:center;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#2A1B6E,#C8102E 55%,#F4A300 130%);box-shadow:var(--shadow-lg)}
+.cta h2{font-size:clamp(1.7rem,4vw,2.6rem)}
+.cta p{opacity:.92;max-width:58ch;margin:.8rem auto 1.7rem}
+.copy-row{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;padding:.7rem 1.1rem;border-radius:13px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);
+  font-family:ui-monospace,Menlo,monospace;font-size:.92rem}
+.copy-row button{background:none;border:none;color:#fff;cursor:pointer;font-size:1rem}
+.copy-badge{font-size:.72rem;font-weight:800;background:#34d399;color:#06281e;padding:.15rem .5rem;border-radius:6px;display:none}
+.copy-badge.show{display:inline-block}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+form .field{margin-bottom:1rem}
+form label{display:block;font-size:.82rem;font-weight:800;margin-bottom:.35rem;color:var(--ink-2)}
+form input,form textarea{width:100%;padding:.9rem 1rem;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface-solid);color:var(--ink);font:inherit;min-height:46px}
+form textarea{min-height:120px;resize:vertical}
+.contact-info{padding:1.8rem}
+.contact-info .row{display:flex;gap:.95rem;align-items:flex-start;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.contact-info .ico{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;
+  color:#fff;background:var(--grad-brand)}
+.map-embed{margin-top:1.4rem;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);min-height:220px;
+  display:grid;place-items:center;text-align:center;color:var(--ink-3);font-weight:700;font-size:.9rem;
+  background:linear-gradient(135deg,rgba(200,16,46,.06),rgba(0,194,255,.06));padding:2rem}
+
+footer.site{border-top:none;padding:3.4rem 0 2rem;margin-top:2rem;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,transparent,var(--surface-solid))}
+footer.site::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--grad-hero)}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem}
+.foot-brand{max-width:360px}
+.foot-grid nav{display:flex;flex-direction:column;gap:.6rem}
+.foot-grid a{text-decoration:none;color:var(--ink-2);font-size:.9rem;font-weight:700}
+.newsletter{display:flex;gap:.5rem;margin-top:.9rem;max-width:320px}
+.newsletter input{flex:1;min-width:0;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface-solid);color:var(--ink);font:inherit}
+.newsletter button{border:none;border-radius:12px;padding:.7rem 1rem;cursor:pointer;color:#fff;
+  font-family:var(--head);font-weight:800;background:var(--grad-cta)}
+.socials{display:flex;gap:.6rem;margin-top:1rem}
+.socials a{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;
+  text-decoration:none;font-size:1.1rem;background:var(--grad-brand);box-shadow:var(--shadow)}
+
+.dev-credit{margin-top:2.2rem;display:flex;justify-content:center}
+.dev-card{position:relative;width:min(580px,100%);border-radius:22px;padding:1.7rem 1.9rem;color:#fff;
+  background:linear-gradient(135deg,#0F0F1A,#2A1B6E 55%,#0E7C66);box-shadow:0 20px 50px rgba(15,15,26,.45)}
+.dev-head{display:flex;align-items:center;gap:.9rem}
+.dev-logo{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#fff,#dbe4ff);color:#2A1B6E;font-weight:900;font-size:1rem}
+.dev-name{font-family:var(--head);font-size:1.15rem;font-weight:800}
+.dev-name small{display:block;font-size:.72rem;font-weight:700;opacity:.85;letter-spacing:.14em;text-transform:uppercase}
+.dev-line{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.dev-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 1rem;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);
+  font-size:.85rem;font-weight:700;text-decoration:none;color:#fff}
+.dev-note{text-align:center;margin-top:.9rem;font-size:.75rem;color:var(--ink-3)}
+
+#toast{position:fixed;bottom:1.4rem;left:50%;transform:translate(-50%,20px);z-index:1400;
+  background:var(--charcoal);color:#fff;padding:.8rem 1.5rem;border-radius:14px;font-weight:700;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.35s var(--ease);box-shadow:var(--shadow-lg);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.ok{background:linear-gradient(135deg,#0E7C66,#16a34a);color:#fff}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+[contenteditable="true"]{outline:2px dashed rgba(200,16,46,.55);outline-offset:3px;border-radius:6px;cursor:text}
+[contenteditable="true"]:hover{background:rgba(200,16,46,.06)}
+[contenteditable="true"]:focus{outline:3px solid #34d399;background:rgba(52,211,153,.08)}
+.adm-del{position:absolute;top:.5rem;left:.5rem;z-index:4;width:32px;height:32px;border-radius:10px;border:none;
+  cursor:pointer;background:rgba(239,68,68,.9);color:#fff;font-size:.85rem;display:grid;place-items:center;
+  transition:transform .2s}
+.adm-del:hover{transform:scale(1.15)}
+.adm-add{display:grid;place-items:center;aspect-ratio:4/3;border-radius:18px;cursor:pointer;
+  border:2px dashed var(--crimson);color:var(--crimson);font-family:var(--head);font-weight:800;font-size:.9rem;
+  background:transparent;transition:.3s var(--spring);width:100%}
+.adm-add:hover{background:rgba(200,16,46,.07);transform:scale(1.02)}
+
+#loginBk,#metaBk,#delConfirm{position:fixed;inset:0;z-index:1600;display:none;place-items:center;padding:1rem;
+  background:rgba(10,10,20,.72);backdrop-filter:blur(10px)}
+#loginBk.open,#metaBk.open,#delConfirm.open{display:grid}
+.login-card{position:relative;width:min(420px,100%);border-radius:26px;padding:2.4rem 2.2rem;color:#fff;overflow:hidden;
+  background:linear-gradient(140deg,#0F0F1A,#2A1B6E 60%,#C8102E);box-shadow:0 30px 80px rgba(15,15,26,.6)}
+.login-card h2{font-family:var(--head);font-size:1.5rem;margin-bottom:.3rem}
+.login-card p.sub{font-size:.85rem;opacity:.85;margin-bottom:1.6rem}
+.login-logo{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin:0 auto 1.2rem;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);font-size:1.6rem}
+.lg-field{margin-bottom:1rem;text-align:left}
+.lg-field label{display:block;font-size:.82rem;font-weight:700;margin-bottom:.35rem}
+.lg-field input,.lg-field textarea{width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.1);color:#fff;font:inherit}
+.lg-err{color:#fca5a5;font-size:.78rem;margin-top:.4rem;display:none}
+.lg-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(255,255,255,.15);color:#fff;font-size:.9rem}
+
+.del-card{width:min(420px,100%);border-radius:22px;padding:2rem;background:#1a1830;color:#fff;text-align:center;border:1px solid rgba(255,255,255,.15)}
+.del-ico{font-size:2.5rem;margin-bottom:.8rem}
+.del-card h3{font-size:1.3rem;margin-bottom:.5rem}
+.del-card p{color:#c3bdd8;font-size:.9rem;margin-bottom:1.4rem}
+.del-actions{display:flex;gap:.8rem;justify-content:center}
+.del-actions button{flex:1;padding:.8rem;border-radius:12px;border:none;font-weight:800;cursor:pointer}
+#delYes{background:#ef4444;color:#fff}
+#delNo{background:rgba(255,255,255,.15);color:#fff}
+.del-prev{margin-bottom:1rem;border-radius:12px;overflow:hidden;max-height:140px}
+.del-prev img{width:100%;height:140px;object-fit:cover}
+
+#adminBar{position:fixed;bottom:0;left:0;right:0;z-index:1200;background:rgba(15,15,26,.94);backdrop-filter:blur(16px);
+  border-top:1px solid rgba(255,255,255,.15);padding:.7rem 1rem;display:none;align-items:center;gap:.6rem;flex-wrap:wrap;color:#fff}
+#adminBar.on{display:flex}
+#adminBar button{padding:.5rem .9rem;border-radius:10px;border:none;background:rgba(255,255,255,.12);color:#fff;
+  font-weight:700;font-size:.82rem;cursor:pointer;transition:.2s}
+#adminBar button:hover{background:var(--crimson)}
+#adminBar .hint{font-size:.74rem;opacity:.75;margin-left:auto}
+
+@media(max-width:1023px){
+  nav.links{display:none}
+  #menuBtn{display:grid}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-cta{justify-content:center}
+  .hero-facts{justify-content:center}
+  .b-a,.b-b,.b-c,.b-d,.b-e{grid-column:span 6}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .vid-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .cv-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="preloader"><div class="pre-inner"><div class="pre-ring"><svg viewBox="0 0 110 110"><defs><linearGradient id="preGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C8102E"/><stop offset="100%" stop-color="#00C2FF"/></linearGradient></defs><circle class="track" cx="55" cy="55" r="50"></circle><circle class="bar" cx="55" cy="55" r="50" id="preBar"></circle></svg><div class="pre-pct" id="prePct">0%</div></div><p>पर्शु नेपाल — आधिकारिक पोर्टल</p></div></div>
+<div id="progress"></div>
+<div id="glow"></div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <div class="brand-mark">प</div>
+      <div>पर्शु नेपाल<small data-i18n="navSub">संस्थापक मेयर, महालक्ष्मी</small></div>
+    </a>
+    <nav class="links" aria-label="Desktop">
+      <a href="#work" data-i18n="navWork">कामहरू</a>
+      <a href="#biography" data-i18n="navBio">जीवनी</a>
+      <a href="#politics" data-i18n="navPol">राजनीतिक जीवनी</a>
+      <a href="#cv" data-i18n="navCv">बायोडाटा</a>
+      <a href="#files" data-i18n="navFiles">फाइलहरू</a>
+      <a href="#contact" data-i18n="navContact">सम्पर्क</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" title="Theme">🌙</button>
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="container mobile-menu" id="mobileMenu">
+    <a href="#work" data-i18n="navWork">कामहरू</a>
+    <a href="#biography" data-i18n="navBio">जीवनी</a>
+    <a href="#politics" data-i18n="navPol">राजनीतिक जीवनी</a>
+    <a href="#cv" data-i18n="navCv">बायोडाटा</a>
+    <a href="#files" data-i18n="navFiles">फाइलहरू</a>
+    <a href="#contact" data-i18n="navContact">सम्पर्क</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="mesh"><div class="orb"></div></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="chip"><span class="dot"></span><span data-i18n="heroChip">संस्थापक मेयर · महालक्ष्मी नगरपालिका, धनकुटा</span></div>
+      <h1 data-i18n="heroTitle">पारदर्शी नेतृत्व, समृद्ध <span class="grad">धनकुटा</span></h1>
+      <p class="tagline" data-i18n="heroDesc">धनकुटाको पहिलो नगरप्रमुखका रूपमा सुशासन, खानेपानी, पूर्वाधार र हरित विकासलाई आफ्नो जीवनको मुख्य संकल्प बनाएका पर्शु नेपालको आधिकारिक डिजिटल घरमा स्वागत छ।</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#work" data-i18n="btnWork">विकास कार्यहरू हेर्नुहोस् <span>↓</span></a>
+        <a class="btn btn-ghost" href="#biography" data-i18n="btnBio">जीवनी पढ्नुहोस्</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b data-i18n="f1n">२०७४</b><span data-i18n="f1l">स्थापक मेयर निर्वाचित</span></div>
+        <div class="fact"><b data-i18n="f2n">३०+ वर्ष</b><span data-i18n="f2l">सामाजिक तथा राजनीतिक सेवा</span></div>
+        <div class="fact"><b data-i18n="f3n">९ वटा</b><span data-i18n="f3l">समग्र वडा विकास</span></div>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <div class="portrait">
+        <img src="a1.jpg" alt="Parshu Nepal" onerror="this.replaceWith(window.__pnMakeMissing('फोटो उपलब्ध छैन'))" />
+        <div class="badge"><span class="dot"></span><span data-i18n="badgeText">पर्शु नेपाल — जनसेवामा समर्पित</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<section id="work">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="workKicker">उपलब्धि तथा ग्यालरी</span>
+      <h2 data-i18n="workTitle">विकास कार्य र झलकहरू</h2>
+      <p data-i18n="workDesc">महालaxmi नगरपालिकामा भएका पूर्वाधार निर्माण, खानेपानी, वृक्षरोपण र सामाजिक अभियानका तस्बिरहरू।</p>
+    </div>
+    <div class="gallery" id="aGallery"></div>
+  </div>
+</section>
+
+<section id="sliderSec" style="padding:2rem 0">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="slideKicker">मुख्य झलकहरू</span>
+      <h2 data-i18n="slideTitle">विशेष विकास तस्बिर</h2>
+    </div>
+    <div class="slider" id="mainSlider">
+      <div class="slides" id="slides"></div>
+      <button class="slider-btn prev" id="sPrev">‹</button>
+      <button class="slider-btn next" id="sNext">›</button>
+      <div class="dots" id="sDots"></div>
+    </div>
+    <div class="thumbs" id="sThumbs"></div>
+  </div>
+</section>
+
+<section id="biography">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="bioKicker">जीवन यात्रा</span>
+      <h2 data-i18n="bioTitle">बाल्यकालदेखि नगर प्रमुखसम्म</h2>
+      <p data-i18n="bioDesc">संघर्ष, शिक्षा, मानव अधिकार र स्थानीय शासनको लामो यात्राको संक्षिप्त झलक।</p>
+    </div>
+    <div class="bento">
+      <article class="b-card glass b-a lift reveal">
+        <div class="b-icon i-crimson">🌱</div>
+        <h3 data-i18n="b1t">जितपुरको माटोमा बाल्यकाल र शिक्षा</h3>
+        <p data-i18n="b1d">धनकुटा जिल्लाको जितपुरमा जन्मिएर स्थानीय विद्यालयबाट शिक्षा सुरु गर्नुभएका पर्शु नेपालले बाल्यकालदेखिनै समाजका दुःखी, गरिब र सीमान्तकृत वर्गको पीडा नजिकबाट देख्नुभयो। धनकुटा बहुमुखी क्याम्पसबाट नेपाली विषयमा स्नातक र शिक्षाशास्त्रमा स्नातकोत्तर अध्ययन गर्दै विद्यार्थी आन्दोलनमा सक्रिय हुनुभयो।</p>
+      </article>
+      <article class="b-card glass b-b lift reveal">
+        <div class="b-icon i-indigo">✊</div>
+        <h3 data-i18n="b2t">मानव अधिकार र सामाजिक न्याय</h3>
+        <p data-i18n="b2d">INSEC र HUSADEC नेपालमार्फत मानव अधिकार अनुगमन, द्वन्द्व रूपान्तरण र शान्ति स्थापनामा अग्रपंक्तिमा रहेर काम गर्नुभयो।</p>
+      </article>
+      <article class="b-card glass b-c lift reveal">
+        <div class="b-icon i-gold">💧</div>
+        <h3 data-i18n="b3t">खानेपानी र सरसफाइ अभियान</h3>
+        <p data-i18n="b3d">ग्रामीण खानेपानी तथा सरसफाइ कोष विकास बोर्ड (RWSSFDB) अन्तर्गत समुदायमा आधारित योजनाहरूको नेतृत्व गर्नुभयो।</p>
+      </article>
+      <article class="b-card glass b-d lift reveal">
+        <div class="b-icon i-emerald">🏛️</div>
+        <h3 data-i18n="b4t">महालक्ष्मीको पहिलो मेयर</h3>
+        <p data-i18n="b4d">वि.सं. २०७४ को स्थानीय निर्वाचनमा महालक्ष्मी नगरपालिकाको संस्थापक नगरप्रमुखमा निर्वाचित भई ऐतिहासिक विकासको थालनी गर्नुभयो।</p>
+      </article>
+      <article class="b-card glass b-e lift reveal">
+        <div class="b-icon i-violet">💻</div>
+        <h3 data-i18n="b5t">डिजिटल सुशासन र पारदर्शिता</h3>
+        <p data-i18n="b5d">सार्वजनिक लेखापरीक्षण, खुला बजेट र प्रविधिमैत्री सेवा प्रवाहमा जोड दिँदै पारदर्शी स्थानीय सरकारको बलियो आधार तयार गर्नुभयो।</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><b data-i18n="st1">१२०+ किमी</b><span data-i18n="st1l">ग्रामीण सडक निर्माण</span></div>
+    <div class="stat"><b data-i18n="st2">८५%</b><span data-i18n="st2l">खानेपानी आवरण</span></div>
+    <div class="stat"><b data-i18n="st3">९ वटै वडा</b><span data-i18n="st3l">समान विकास पहुँच</span></div>
+    <div class="stat"><b data-i18n="st4">३०+ वर्ष</b><span data-i18n="st4l">निस्वार्थ जनसेवा</span></div>
+  </div>
+</section>
+
+<section id="gallery2" style="padding:4rem 0">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="gal2Kicker">विस्तृत ग्यालरी</span>
+      <h2 data-i18n="gal2Title">अभियान र कार्यक्रमहरू</h2>
+    </div>
+    <div class="gallery" id="bGallery"></div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="vidKicker">भिडियो ग्यालरी</span>
+      <h2 data-i18n="vidTitle">भाषण र विकास भिडियोहरू</h2>
+      <p data-i18n="vidDesc">महालक्ष्मी नगरपालिकाका विकास कार्य, मन्तव्य र जनसंवादका भिडियो झलकहरू।</p>
+    </div>
+    <div class="vid-grid" id="vidGrid"></div>
+  </div>
+</section>
+
+<section id="politics">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="polKicker">राजनीतिक जीवन</span>
+      <h2 data-i18n="polTitle">राजनीतिक तथा वैचारिक यात्रा</h2>
+    </div>
+    <div class="pol-hero reveal">
+      <h3 class="g-head" data-i18n="polH">जनताको सेवा नै सर्वोपरी धर्म</h3>
+      <p class="pol-lead" data-i18n="polD">नेपाल कम्युनिष्ट पार्टी (एमाले) सँग आबद्ध रही धनकुटा जिल्लामा कम्युनिष्ट आन्दोलन, लोकतान्त्रिक मूल्यमान्यता र सामाजिक न्यायको पक्षमा निरन्तर क्रियाशील रहनुभएका पर्शु नेपालले जनताको कालाइमा कहिल्यै सम्झौता गर्नुभएन। स्थानीय तहको निर्वाचन २०७४ मा महालक्ष्मी नगरपालिकाको मेयर पदमा विजयी भएपछि उहाँले दलीय सीमाभन्दा माथि उठ्दै सम्पूर्ण नगरवासीको साझा अभिभावकको भूमिका निर्वाह गर्नुभयो।</p>
+    </div>
+    <div class="timeline" style="margin-top:2.6rem">
+      <div class="tl-item reveal"><time>२०५० को दशक</time><h3 data-i18n="t1t">विद्यार्थी राजनीति र सङ्गठन</h3><p data-i18n="t1d">अनेरास्ववियुमा आबद्ध भई धनकुटा क्याम्पसमा शैक्षिक अधिकार र सुशासनका लागि सङ्घर्ष।</p></div>
+      <div class="tl-item reveal"><time>२०६० को दशक</time><h3 data-i18n="t2t">मानव अधिकार र नागरिक आन्दोलन</h3><p data-i18n="t2d">INSEC र HUSADEC मार्फत द्वन्द्वपीडितको पक्षमा वकालत र सामुदायिक गतिशीलता।</p></div>
+      <div class="tl-item reveal"><time>२०७४–२०७९</time><h3 data-i18n="t3t">संस्थापक नगरप्रमुख, महालक्ष्मी नगरपालिका</h3><p data-i18n="t3d">सडक, खानेपानी, शिक्षा र स्वास्थ्य क्षेत्रमा ऐतिहासिक फड्को मार्दै नमुना स्थानीय सरकारको नेतृत्व।</p></div>
+      <div class="tl-item reveal"><time>हालसम्म</time><h3 data-i18n="t4t">निष्ठावान राजनीतिक तथा सामाजिक अगुवा</h3><p data-i18n="t4d">पार्टी नीति, जनताको सुखदुःख र विकासका नयाँ योजनाहरूमा निरन्तर सक्रिय।</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="cvKicker">आधिकारिक बायोडाटा</span>
+      <h2 data-i18n="cvTitle">व्यावसायिक परिचय (CV / Bio-Data)</h2>
+    </div>
+    <div class="cv-grid">
+      <article class="cv-card glass cv-zoom reveal">
+        <h3><span class="ci">👤</span><span data-i18n="cvPers">व्यक्तिगत विवरण</span></h3>
+        <dl>
+          <dt data-i18n="cvName">पूरा नाम:</dt><dd>पर्शुराम नेपाल (पर्शु नेपाल)</dd>
+          <dt data-i18n="cvLit">साहित्यिक नाम:</dt><dd>पी.आर. पार्के</dd>
+          <dt data-i18n="cvDob">स्थायी ठेगाना:</dt><dd>महालक्ष्मी नगरपालिका-७ (साविक जितपुर गा.वि.स.), धनकुटा, कोशी प्रदेश</dd>
+          <dt data-i18n="cvEmail">इमेल:</dt><dd>parkenp790@gmail.com</dd>
+          <dt data-i18n="cvPhone">सम्पर्क फोन:</dt><dd>+977 985-2050280</dd>
+          <dt data-i18n="cvPolSt">राजनीतिक आवद्धता:</dt><dd>नेकपा (एमाले)</dd>
+        </dl>
+      </article>
+
+      <article class="cv-card glass cv-zoom reveal">
+        <h3><span class="ci">💼</span><span data-i18n="cvExp">मुख्य कार्य अनुभव</span></h3>
+        <div class="cv-job">
+          <h4 data-i18n="j1t">नगर प्रमुख (Mayor)</h4>
+          <div class="jorg" data-i18n="j1o">महालक्ष्मी नगरपालिका, धनकुटा</div>
+          <div class="jdate">२०७४ – २०७९</div>
+          <ul><li>नगरपालिकाको समग्र नीतिनिर्माण, बजेट तथा कार्यक्रम कार्यान्वयनको नेतृत्व।</li><li>सडक, खानेपानी, शिक्षा, स्वास्थ्य र कृषिमा ऐतिहासिक विकास।</li></ul>
+        </div>
+        <div class="cv-job">
+          <h4 data-i18n="j2t">टिम लिडर / WASH अधिकृत</h4>
+          <div class="jorg" data-i18n="j2o">HUSADEC नेपाल (फण्ड डेभलपमेन्ट बोर्ड सहयोग)</div>
+          <div class="jdate">जुन २०१६ – हालसम्म</div>
+          <ul><li>खानेपानी योजना तथा ODF / Post-ODF गतिविधिहरूको व्यवस्थापन र कार्यान्वयन।</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="files" style="padding:4rem 0">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="fileKicker">डाउनलोड फाइलहरू</span>
+      <h2 data-i18n="fileTitle">योजना, प्रतिवेदन तथा कागजातहरू</h2>
+      <p data-i18n="fileDesc">महालक्ष्मी नगरपालिकाका विकास प्रतिवेदन, बजेट विवरण र नीतिगत कागजातहरू डाउनलोड गर्नुहोस्।</p>
+    </div>
+    <div class="file-grid" id="fileGrid"></div>
+    <div class="audio-grid" id="audioGrid"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="cta reveal">
+      <h2 data-i18n="ctaTitle">आउनुहोस्, महालक्ष्मी सँगै बनाऔँ।</h2>
+      <p data-i18n="ctaDesc">कुनै विचार, समस्या वा निमन्त्रणा छ? हरेक सन्देश हामी पढ्छौँ। पठाउनुहोस् — कुरा गरौँ।</p>
+      <a class="btn btn-light" href="tel:+9779852050280">📞 <span data-i18n="ctaCall">फोन गर्नुहोस्</span> +977 985-2050280</a>
+      <div class="copy-row">
+        <span id="phoneText">+977 985-2050280</span>
+        <span class="copy-badge" id="copyBadge" data-i18n="copied">कपी भयो!</span>
+        <button id="copyPhone" aria-label="Copy phone number">📋</button>
+      </div>
+    </div>
+    <div class="contact-grid" style="margin-top:3rem">
+      <form id="contactForm" novalidate class="reveal glass" style="padding:2rem">
+        <div class="field"><label for="fName" data-i18n="lblName">तपाईंको नाम</label>
+        <input id="fName" name="name" type="text" placeholder="जस्तै: सीता शर्मा" required /></div>
+        <div class="field"><label for="fEmail" data-i18n="lblContact">फोन</label>
+        <input id="fEmail" name="contact" type="text" value="985-2050280" /></div>
+        <div class="field"><label for="fMsg" data-i18n="lblMsg">सन्देश</label>
+        <textarea id="fMsg" name="message" placeholder="कसरी सहयोग गर्न सक्छौँ?" required></textarea></div>
+        <button class="btn btn-wa" type="submit" id="submitBtn"><span data-i18n="btnWa">💬 WhatsApp मा पठाउनुहोस्</span></button>
+      </form>
+      <aside class="contact-info glass reveal">
+        <div class="row"><div class="ico">🏛️</div><div><b data-i18n="ciOffice">कार्यालय</b><span data-i18n="ciOfficeV">मेयर कार्यालय, महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</span></div></div>
+        <div class="row"><div class="ico">📞</div><div><b data-i18n="ciPhone">फोन</b><span>+977 985-2050280</span></div></div>
+        <div class="row"><div class="ico">💬</div><div><b>WhatsApp</b><span>+977 985-2050280</span></div></div>
+        <div class="row"><div class="ico">📘</div><div><b>Facebook</b><span><a href="https://www.facebook.com/share/1A3EKb4W7d/" target="_blank" rel="noopener">आधिकारिक पेज</a></span></div></div>
+        <div class="map-embed">🏛️ महालक्ष्मी नगरपालिका, धनकुटा — Google Map स्थान</div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="container foot-grid">
+    <div class="foot-brand">
+      <strong style="font-family:var(--head);font-size:1.15rem">पर्शु नेपाल</strong>
+      <p style="color:var(--ink-3);font-size:.88rem;margin-top:.4rem">नगर प्रमुख · महालक्ष्मी नगरपालिका, धनकुटा, कोशी प्रदेश, नेपाल</p>
+      <div class="socials">
+        <a href="https://www.facebook.com/share/1A3EKb4W7d/" target="_blank" rel="noopener">📘</a>
+        <a href="https://wa.me/9779852050280" target="_blank" rel="noopener">💬</a>
+        <a href="tel:+9779852050280">📞</a>
+      </div>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#work" data-i18n="navWork">कामहरू</a>
+      <a href="#biography" data-i18n="navBio">जीवनी</a>
+      <a href="#politics" data-i18n="navPol">राजनीतिक जीवनी</a>
+      <a href="#cv" data-i18n="navCv">बायोडाटा</a>
+      <a href="#files" data-i18n="navFiles">फाइलहरू</a>
+      <a href="#contact" data-i18n="navContact">सम्पर्क</a>
+    </nav>
+  </div>
+  <div class="dev-credit">
+    <div class="dev-card">
+      <div class="dev-head">
+        <span class="dev-logo">&lt;/&gt;</span>
+        <div class="dev-name">CODEPLAY IT SOLUTION<small>Professional IT Company</small></div>
+      </div>
+      <div class="dev-line">
+        <span class="dev-chip">Developed by: <strong>&nbsp;CODEPLAY IT SOLUTION</strong></span>
+        <a class="dev-chip" href="tel:+9779842147661">📞 9842147661</a>
+        <a class="dev-chip" href="https://wa.me/9779842147661" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <p class="dev-note">© <span id="year"></span> पर्शु नेपाल। सर्वाधिकार सुरक्षित। · धनकुटामा निर्मित 🇳🇵</p>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lb-frame">
+    <button class="lb-close" id="lbClose">✕</button>
+    <div id="lbMedia"></div>
+    <p class="lb-cap" id="lbCap"></p>
+    <p class="lb-body" id="lbBody"></p>
+    <button class="lb-btn prev" id="lbPrev">‹</button>
+    <button class="lb-btn next" id="lbNext">›</button>
+    <button class="lb-share" id="lbShare">📘 Facebook शेयर</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="delConfirm" role="dialog" aria-modal="true">
+  <div class="del-card">
+    <div class="del-ico">🗑️</div>
+    <h3>हटाउने निश्चित गर्नुहोस् / Delete?</h3>
+    <div class="del-prev" id="delPreview" style="display:none"><img id="delPrevImg" alt="" /><div id="delPrevHead" style="font-weight:800;margin-top:.4rem"></div></div>
+    <p>के तपाईं यो हटाउन चाहनुहुन्छ? यो क्रिया फिर्ता हुँदैन।</p>
+    <div class="del-actions">
+      <button id="delYes">हो, हटाउनुहोस्</button>
+      <button id="delNo">रद्द</button>
+    </div>
+  </div>
+</div>
+
+<div id="metaBk" role="dialog" aria-modal="true">
+  <div class="login-card" style="width:min(520px,100%);text-align:left">
+    <button class="lg-close" id="mmClose">✕</button>
+    <div class="login-logo">✍️</div>
+    <h2 id="mmTitle" style="text-align:center">विवरण राख्नुहोस्</h2>
+    <p class="sub" style="text-align:center">शीर्षक (Headline) र विस्तृत बडी टेक्स्ट (unlimited paragraphs) लेख्नुहोस्।</p>
+    <div class="lg-field"><label for="mmHead">✨ Headline / शीर्षक</label><input id="mmHead" type="text" placeholder="जस्तै: नयाँ सडक उद्घाटन" /></div>
+    <div class="lg-field"><label for="mmBody">📝 विवरण / बडी टेक्स्ट (Unlimited)</label><textarea id="mmBody" rows="6" placeholder="विस्तृत विवरण यहाँ लेख्नुहोस्..."></textarea></div>
+    <div class="del-actions" style="margin-top:1rem">
+      <button id="mmOk" style="background:linear-gradient(135deg,#0E7C66,#16a34a);color:#fff">✅ सेभ गर्नुहोस्</button>
+      <button id="mmCancel" style="background:rgba(255,255,255,.2);color:#fff">रद्द</button>
+    </div>
+  </div>
+</div>
+
+<div id="loginBk" role="dialog" aria-modal="true">
+  <div class="login-card">
+    <button class="lg-close" id="lgClose">✕</button>
+    <div class="login-logo">🔐</div>
+    <h2>एडमिन लगइन</h2>
+    <p class="sub">साइट व्यवस्थापनका लागि लगइन गर्नुहोस् · Admin Login</p>
+    <form id="loginForm" novalidate>
+      <div class="lg-field"><label for="lgUser">प्रयोगकर्ता नाम / Username</label><input id="lgUser" type="text" placeholder="admin" autocomplete="username" /></div>
+      <div class="lg-field"><label for="lgPass">पासवर्ड / Password</label><input id="lgPass" type="password" placeholder="••••••••" autocomplete="current-password" /></div>
+      <p class="lg-err" id="lgErr">गलत प्रयोगकर्ता नाम वा पासवर्ड / Wrong username or password</p>
+      <button class="btn btn-wa" type="submit" style="width:100%;margin-top:.6rem"><span>🔓 लगइन गर्नुहोस्</span></button>
+    </form>
+  </div>
+</div>
+
+<div id="adminBar">
+  <button id="abEdit">✏️ टेक्स्ट सम्पादन</button>
+  <button id="abProfile">🖼️ Profile Photo</button>
+  <button id="abPhoto">📷 फोटो थप्नुहोस्</button>
+  <button id="abSpot">🎞️ Slider थप्नुहोस्</button>
+  <button id="abVideo">🎬 भिडियो थप्नुहोस्</button>
+  <button id="abAudio">🎵 अडियो थप्नुहोस्</button>
+  <button id="abFile">📁 फाइल थप्नुहोस्</button>
+  <button id="abToken">🔑 GitHub Token</button>
+  <button id="abExport">⬇️ ब्याकअप</button>
+  <button id="abImport">⬆️ रिस्टोर</button>
+  <button id="abLogout" style="background:rgba(239,68,68,.4)">🚪 लगआउट</button>
+  <span class="hint">लाइभ सिंक सक्रिय 🌍 — Token सेभ गरेपछि सबै device मा देखिन्छ</span>
+</div>
+
+<script>
+/* ============================================================
+   PARSHU NEPAL CMS ENGINE v10.1 — BULLETPROOF PERSISTENCE
+   ============================================================ */
+(function(){
+"use strict";
+var $=function(s,c){return (c||document.querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+var ADMIN_HASH="8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
+var PASS_HASH ="84002f7230b9917fc854737621b875ca060b46abdaeaa6e2d42c2d1e031707ec";
+async function sha256Hex(str){
+var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+return Array.prototype.map.call(new Uint8Array(buf),function(x){return ("0"+x.toString(16)).slice(-2)}).join("");
+}
+var CMSKEY="pn-cms-v10.1",SESSKEY="pn-admin";
+var GH={user:"parshunepalofficial",repo:"parshunepalofficial.github.io",branch:"main",contentPath:"content.json",mediaDir:"media"};
+var API="https://api.github.com/repos/"+GH.user+"/"+GH.repo;
+var RAW_URL="https://raw.githubusercontent.com/"+GH.user+"/"+GH.repo+"/"+GH.branch+"/";
+var SITE_URL="https://parshunepalofficial.github.io/";
+var TOKEN="";try{TOKEN=localStorage.getItem("pn-ghtoken")||""}catch(e){}
+var saveQ=Promise.resolve(),pendingSync=false;
+function ghHeaders(extra){var h={"Accept":"application/vnd.github+json","Authorization":"Bearer "+TOKEN};return Object.assign(h,extra||{});}
+function defaults(s){
+s=s||{};s.ovr=s.ovr||{};s.gDel=s.gDel||[];s.ex=s.ex||[];s.vDel=s.vDel||[];s.vExtra=s.vExtra||[];s.caps=s.caps||{};s.files=s.files||[];s.audios=s.audios||[];s.spot=s.spot||[];s.spotDel=s.spotDel||[];s.spotDelB=s.spotDelB||[];s.portrait=s.portrait||null;
+return s;}
+function absUrl(u){
+if(typeof u!=="string"||!u)return u;
+if(u.indexOf("http")===0||u.indexOf("data:")===0)return u;
+if(u.indexOf("/")===0)return SITE_URL.slice(0,-1)+u;
+return SITE_URL+u;}
+function normalizeState(s){
+s=defaults(s);
+s.ex.forEach(function(x){if(x.img)x.img=absUrl(x.img);});
+s.vExtra.forEach(function(v){if(v.vid)v.vid=absUrl(v.vid);});
+s.files.forEach(function(f){if(f.url)f.url=absUrl(f.url);});
+s.audios.forEach(function(a){if(a.url)a.url=absUrl(a.url);});
+if(s.portrait)s.portrait=absUrl(s.portrait);
+return s;}
+
+var C=defaults();try{C=normalizeState(JSON.parse(localStorage.getItem(CMSKEY)))}catch(e){}
+var lastJson=JSON.stringify(C);
+var toast2=window.__pnToast;
+var editMode=false,isAdmin=false;
+
+function persist(){
+lastJson=JSON.stringify(C);
+try{localStorage.setItem(CMSKEY,lastJson)}catch(e){}
+}
+
+function fnMergeState(remote){
+var r=defaults(remote);
+["ex","vExtra","files","audios","spot"].forEach(function(k){
+var localArr=C[k]||[],remoteArr=r[k]||[];
+localArr.forEach(function(item){
+var uid=item.uid||item.src||item.url;
+var found=remoteArr.some(function(ri){return (ri.uid||ri.src||ri.url)===uid;});
+if(!found&&(item.img||item.vid||item.url||item.src))remoteArr.push(item);
+});
+r[k]=remoteArr;
+});
+if(C.caps){
+r.caps=r.caps||{};
+Object.keys(C.caps).forEach(function(k){if(!r.caps[k])r.caps[k]=C.caps[k];});
+}
+if(C.portrait&&!r.portrait)r.portrait=C.portrait;
+C=normalizeState(r);
+persist();
+}
+window.__pnMergeState=fnMergeState;
+
+function ghB64(str){return btoa(unescape(encodeURIComponent(str)))}
+function ghCreateBlob(b64){
+return fetch(API+"/git/blobs",{method:"POST",headers:ghHeaders(),body:JSON.stringify({content:b64,encoding:"base64"})})
+.then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});return r.json();})
+.then(function(j){if(!j.sha)throw new Error("blob sha missing");return j.sha;});}
+function ghHead(){
+return fetch(API+"/git/ref/heads/"+GH.branch,{headers:ghHeaders()}).then(function(r){
+if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});return r.json();})
+.then(function(j){return j.object.sha;});}
+function ghCommitInfo(sha){
+return fetch(API+"/git/commits/"+sha,{headers:ghHeaders()}).then(function(r){
+if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});return r.json();})
+.then(function(j){return j.tree.sha;});}
+function ghCreateTree(baseTree,entries){
+return fetch(API+"/git/trees",{method:"POST",headers:ghHeaders(),body:JSON.stringify({base_tree:baseTree,tree:entries.map(function(e){
+if(e.content)return {path:e.path,mode:"100644",type:"blob",content:e.content};
+return {path:e.path,mode:"100644",type:"blob",sha:e.sha};})})})
+.then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});return r.json();})
+.then(function(j){return j.sha;});}
+function ghCreateCommit(parent,tree,msg){
+return fetch(API+"/git/commits",{method:"POST",headers:ghHeaders(),body:JSON.stringify({message:msg||"site update",tree:tree,parents:[parent]})})
+.then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});return r.json();});}
+function ghUpdateRef(sha){
+return fetch(API+"/git/refs/heads/"+GH.branch,{method:"PATCH",headers:ghHeaders(),body:JSON.stringify({sha:sha,force:false})})
+.then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});return r.json();});}
+
+function ghPush(msg){
+if(!TOKEN){toast2("⚠️ GitHub Token छैन — 🔑 बटनबाट Token राख्नुहोस्");return Promise.resolve();}
+var entries=[];
+function dataOf(item,kind){
+var d=kind==="video"?item.vid:(kind==="audio"?item.url:(item.img||item.url||item.src));
+if(!d||d.indexOf("data:")!==0)return null;
+var m=d.match(/^data:([^;]+);base64,(.*)$/);if(!m)return null;
+var ext=(m[1].split("/")[1]||"bin").split("+")[0].replace("jpeg","jpg");
+if(kind==="audio"&&ext==="mpeg")ext="mp3";
+if(!item.uid)item.uid=kind.charAt(0)+Date.now()+Math.floor(Math.random()*1e5);
+return {b64:m[2],path:GH.mediaDir+"/"+item.uid+"."+ext,kind:kind,item:item};}
+var tasks=[];
+C.ex.forEach(function(x){var d=dataOf(x,"image");if(d)tasks.push(d);});
+C.vExtra.forEach(function(v){var d=dataOf(v,"video");if(d)tasks.push(d);});
+C.audios.forEach(function(a){var d=dataOf(a,"audio");if(d)tasks.push(d);});
+C.files.forEach(function(f){var d=dataOf(f,"file");if(d)tasks.push(d);});
+C.spot.forEach(function(p){if(p&&p.src&&p.src.indexOf("data:")===0){
+var m=p.src.match(/^data:([^;]+);base64,(.*)$/);if(m){
+if(!p.uid)p.uid="s"+Date.now()+Math.floor(Math.random()*1e5);
+tasks.push({b64:m[2],path:"media/spot-"+p.uid+".jpg",kind:"spot",item:p});}}});
+if(C.portrait&&C.portrait.indexOf("data:")===0){
+var pm=C.portrait.match(/^data:([^;]+);base64,(.*)$/);if(pm)tasks.push({b64:pm[2],path:"media/portrait.jpg",kind:"portrait",item:null});}
+
+var total=tasks.length,done=0;
+var seq=tasks.reduce(function(p,t){
+return p.then(function(){
+toast2("☁️ GitHub मा अपलोड हुँदैछ… "+(done+1)+"/"+total);
+return ghCreateBlob(t.b64).then(function(sha){
+entries.push({path:t.path,sha:sha});
+if(t.kind==="image")t.item.img=SITE_URL+t.path;
+else if(t.kind==="video")t.item.vid=SITE_URL+t.path;
+else if(t.kind==="audio")t.item.url=SITE_URL+t.path;
+else if(t.kind==="file")t.item.url=SITE_URL+t.path;
+else if(t.kind==="spot")t.item.src=SITE_URL+t.path;
+done++;});
+});
+},Promise.resolve());
+pendingSync=true;
+toast2(total?"☁️ GitHub मा अपलोड हुँदैछ…":"☁️ GitHub मा सेभ हुँदैछ…");
+var contentB64=ghB64(JSON.stringify(C));
+return seq.then(function(){
+entries.push({path:GH.contentPath,content:contentB64});
+return ghHead().then(function(head){
+return ghCommitInfo(head).then(function(baseTree){
+return ghCreateTree(baseTree,entries).then(function(tree){
+return ghCreateCommit(head,tree,msg).then(function(cm){
+return ghUpdateRef(cm.sha).then(function(){
+persist();pendingSync=false;toast2("✅ GitHub मा सेभ भयो — सबै device मा देखिन्छ 🌍",true);
+});});});});});})
+.catch(function(e){pendingSync=false;toast2("⚠️ Sync फेल: "+e.message);});
+}
+function save(msg){saveQ=saveQ.then(function(){return ghPush(msg)}).catch(function(){});return saveQ;}
+
+function fetchContent(){
+return fetch(RAW_URL+GH.contentPath+"?cb="+Date.now())
+.then(function(r){return r.ok&&r.status!==404?r.json():Promise.reject()})
+.catch(function(){return fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null});});
+}
+function loadRemote(){return fetchContent().then(function(s){if(s)fnMergeState(s);return C;}).catch(function(){return C;});}
+
+/* LOGIN & MODAL */
+var lbk=$("#loginBk");
+function openLogin(){lbk.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){$("#lgUser").focus()},100);}
+function closeLogin(){lbk.classList.remove("open");document.body.style.overflow="";}
+$("#lgClose").addEventListener("click",closeLogin);
+lbk.addEventListener("click",function(e){if(e.target===lbk)closeLogin();});
+$("#loginForm").addEventListener("submit",function(e){
+e.preventDefault();
+var u=$("#lgUser").value.trim(),p=$("#lgPass").value;
+Promise.all([sha256Hex(u.toLowerCase()),sha256Hex(p)]).then(function(h){
+if(h[0]===ADMIN_HASH&&h[1]===PASS_HASH){
+$("#lgErr").style.display="none";try{localStorage.setItem(SESSKEY,"1")}catch(x){}
+closeLogin();$("#loginForm").reset();enableAdmin();
+toast2("✅ एडमिन लगइन सफल!",true);
+}else{$("#lgErr").style.display="block";}});});
+
+(function(){
+var acts=$(".nav-actions");if(acts&&!$("#loginBtn")){
+var b=document.createElement("button");b.className="icon-btn";b.id="loginBtn";b.textContent="🔐";b.title="Admin Login";
+b.addEventListener("click",function(){if(!isAdmin)openLogin();});acts.insertBefore(b,acts.firstChild);}
+})();
+
+/* META MODAL */
+var metaBk=$("#metaBk"),metaCb=null;
+function openMeta(title,defHead,defBody,cb){
+$("#mmTitle").textContent=title;
+$("#mmHead").value=defHead||"";$("#mmBody").value=defBody||"";
+metaCb=cb;metaBk.classList.add("open");setTimeout(function(){$("#mmHead").focus()},120);}
+function closeMeta(){metaBk.classList.remove("open");metaCb=null;}
+$("#mmClose").addEventListener("click",closeMeta);
+$("#mmCancel").addEventListener("click",closeMeta);
+$("#mmOk").addEventListener("click",function(){
+var h=$("#mmHead").value.trim(),b=$("#mmBody").value.trim();
+closeMeta();if(metaCb)metaCb(h,b);});
+metaBk.addEventListener("click",function(e){if(e.target===metaBk)closeMeta();});
+
+/* DELETE CONFIRM */
+var delBk=$("#delConfirm"),delCb=null;
+function confirmDelete(opts,cb){
+var pv=$("#delPreview"),pi=$("#delPrevImg"),ph=$("#delPrevHead");
+if(opts&&opts.img){pi.src=opts.img;pv.style.display="block";}else pv.style.display="none";
+if(opts&&opts.head){ph.textContent=opts.head;ph.style.display="block";}else ph.style.display="none";
+delCb=cb;delBk.classList.add("open");}
+$("#delYes").addEventListener("click",function(){delBk.classList.remove("open");if(delCb){delCb();delCb=null;}});
+$("#delNo").addEventListener("click",function(){delBk.classList.remove("open");delCb=null;});
+
+/* TEXT EDIT */
+function applyOvr(){
+var l=document.documentElement.lang||"ne";
+var o=(C.ovr&&C.ovr[l])||{};
+$$("[data-i18n]").forEach(function(el){
+if(el.isContentEditable)return;
+var k=el.dataset.i18n;if(o[k]!=null){if(el.dataset.i18nHtml)el.innerHTML=o[k];else el.textContent=o[k];}});
+if(C.portrait){var pi=$(".portrait img");if(pi)pi.src=C.portrait;}}
+
+function setTextEdit(on){
+editMode=on;$("#abEdit").classList.toggle("active",on);
+$$("[data-i18n]").forEach(function(el){if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;}else{el.removeAttribute("contenteditable");}});
+$$(".g-head,.g-body,.fname,.fcap").forEach(function(el){if(on){el.setAttribute("contenteditable","true");el.spellcheck=false;}else{el.removeAttribute("contenteditable");}});
+toast2(on?"✏️ सम्पादन खुल्यो — शीर्षक र विवरणमा क्लिक गरेर बदल्नुहोस्":"✏️ सम्पादन बन्द",on);}
+
+var saveT=null;
+function queueSave(msg){clearTimeout(saveT);saveT=setTimeout(function(){save(msg)},900);}
+
+document.addEventListener("input",function(e){
+if(!editMode)return;
+var el=e.target;if(!el.isContentEditable)return;
+var host=el.closest("[data-i18n]");
+if(host){
+var l=document.documentElement.lang||"ne";C.ovr[l]=C.ovr[l]||{};
+C.ovr[l][host.dataset.i18n]=host.textContent;
+persist();queueSave("✅ टेक्स्ट सेभ भयो");return;
+}
+var card=el.closest(".g-item,.vid-card,.file-card,.audio-card");
+var field=el.classList.contains("g-head")||el.classList.contains("fname")?"head":(el.classList.contains("g-body")||el.classList.contains("fcap")?"body":null);
+if(card&&field){
+var uid=card.dataset.uid||card.dataset.fuid;
+C.ex.forEach(function(x){if(x.uid===uid)x[field]=el.textContent;});
+C.vExtra.forEach(function(x){if(x.uid===uid)x[field]=el.textContent;});
+C.files.forEach(function(x){if(x.uid===uid)x[field]=el.textContent;});
+C.audios.forEach(function(x){if(x.uid===uid)x[field]=el.textContent;});
+C.caps[uid]=C.caps[uid]||{};
+C.caps[uid][field]=el.textContent;
+persist();queueSave("✅ मीडिया क्याप्सन सेभ भयो");
+}
+},true);
+
+var MEDIA_ACCEPT={video:"video/*,.mp4,.webm,.ogv,.ogg,.mov,.mkv",audio:"audio/*,.mp3,.wav,.m4a,.aac",file:"*/*"};
+function pickFile(cb,accept){
+var inp=document.createElement("input");inp.type="file";inp.accept=accept||"image/*";
+inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){cb(r.result,f)};r.readAsDataURL(f);};
+inp.click();}
+
+function addFbShare(node,label,imgSrc){
+var s=document.createElement("button");s.className="fb-share";s.textContent="📘";s.title="Share on Facebook";
+s.addEventListener("click",function(ev){ev.stopPropagation();window.__pnFbShare(label,imgSrc?imgSrc():null);});
+node.appendChild(s);}
+
+function addDelBtn(node,list,extra){
+var d=document.createElement("button");d.className="adm-del";d.textContent="✕";d.setAttribute("aria-label","Delete");
+d.addEventListener("click",function(ev){
+ev.stopPropagation();
+var med=node.querySelector("img,video");var imgSrc=med?med.getAttribute("src"):null;
+var headEl=node.querySelector(".g-head,.fname");
+confirmDelete({img:imgSrc,head:headEl?headEl.textContent:""},function(){
+var uid=node.dataset.uid||node.dataset.fuid;
+if(uid)list.push(uid);
+node.remove();
+if(extra)extra(uid);
+persist();
+save("🗑️ हटाइयो — सेभ भयो");});});
+node.appendChild(d);}
+
+function buildGalleryItem(itemData,boxSel,isExtra){
+var box=$(boxSel);if(!box)return;
+var uid=itemData.uid||itemData.base;
+if(C.gDel.indexOf(uid)>-1)return;
+if(box.querySelector('[data-uid="'+uid+'"]'))return;
+
+var f=document.createElement("figure");f.className="g-item reveal in";f.tabIndex=0;f.dataset.uid=uid;
+var im=document.createElement("img");im.src=itemData.img||itemData.base+".jpg";im.alt=itemData.label||"";im.loading="lazy";
+im.onerror=function(){this.replaceWith(window.__pnMakeMissing("फोटो फेला परेन"))};
+f.appendChild(im);
+
+var z=document.createElement("span");z.className="zoom";z.textContent="⤢";f.appendChild(z);
+
+var hText=itemData.label||itemData.head||"";
+var bText=itemData.body||"";
+if(C.caps[uid]){
+if(C.caps[uid].head!=null)hText=C.caps[uid].head;
+if(C.caps[uid].body!=null)bText=C.caps[uid].body;
+}
+
+var cap=window.__pnCapWrap(hText,bText,true);
+f.appendChild(cap);
+addFbShare(f,hText,function(){return im.src;});
+
+f.addEventListener("click",function(ev){
+if(ev.target.closest(".fb-share")||ev.target.closest(".adm-del")||ev.target.closest(".readmore"))return;
+$("#lbMedia").replaceChildren();
+var big=document.createElement("img");big.src=im.src;$("#lbMedia").appendChild(big);
+$("#lbCap").textContent=hText;$("#lbBody").textContent=bText;
+$("#lbBody").style.display=bText?"":"none";
+$("#lightbox").classList.add("open");document.body.style.overflow="hidden";
+});
+
+var addBtn=box.querySelector(".adm-add");
+if(addBtn)box.insertBefore(f,addBtn);else box.appendChild(f);
+
+if(isAdmin){
+addDelBtn(f,C.gDel,function(u){
+if(isExtra){var idx=C.ex.findIndex(function(x){return x.uid===u});if(idx>-1)C.ex.splice(idx,1);}
+});
+if(editMode){
+cap.querySelector(".g-head").setAttribute("contenteditable","true");
+cap.querySelector(".g-body").setAttribute("contenteditable","true");
+}
+}
+}
+
+function appendVideo(v){
+var vg=$("#vidGrid");if(!vg)return;
+if(C.vDel.indexOf(v.uid)>-1)return;
+if(document.querySelector('[data-uid="'+v.uid+'"]'))return;
+
+var card=document.createElement("figure");card.className="vid-card reveal in";card.dataset.uid=v.uid;
+var vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;vid.src=v.vid;card.appendChild(vid);
+
+var tag=document.createElement("span");tag.className="vid-tag";tag.innerHTML='🎬 भिडियो';card.appendChild(tag);
+var play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";card.appendChild(play);
+var mute=document.createElement("span");mute.className="mute-badge";mute.textContent="🔇 Muted";card.appendChild(mute);
+
+var hText=v.head||v.title||"भिडियो";
+var bText=v.body||"";
+if(C.caps[v.uid]){
+if(C.caps[v.uid].head!=null)hText=C.caps[v.uid].head;
+if(C.caps[v.uid].body!=null)bText=C.caps[v.uid].body;
+}
+
+var capAbs=window.__pnCapWrap(hText,bText,true);
+capAbs.style.position="absolute";
+card.appendChild(capAbs);
+addFbShare(card,hText);
+
+var muted=true;
+card.addEventListener("click",function(ev){
+if(ev.target.closest(".fb-share")||ev.target.closest(".adm-del")||ev.target.closest(".readmore"))return;
+muted=!muted;vid.muted=muted;vid.play().catch(function(){});
+mute.classList.toggle("soundon",!muted);
+mute.textContent=muted?"🔇 Muted":"🔊 Sound";
+});
+
+var add=vg.querySelector(".adm-add");
+if(add)vg.insertBefore(card,add);else vg.appendChild(card);
+
+if(isAdmin){
+addDelBtn(card,C.vDel,function(uid){
+var idx=C.vExtra.findIndex(function(x){return x.uid===uid});if(idx>-1)C.vExtra.splice(idx,1);
+});
+if(editMode){
+capAbs.querySelector(".g-head").setAttribute("contenteditable","true");
+capAbs.querySelector(".g-body").setAttribute("contenteditable","true");
+}
+}
+}
+
+function appendFile(f){
+var box=$("#fileGrid");if(!box)return;
+if(document.querySelector('[data-fuid="'+f.uid+'"]'))return;
+var card=document.createElement("div");card.className="file-card glass reveal in";card.dataset.fuid=f.uid;
+var hText=f.head||f.name||"फाइल";
+var bText=f.body||"";
+if(C.caps[f.uid]){
+if(C.caps[f.uid].head!=null)hText=C.caps[f.uid].head;
+if(C.caps[f.uid].body!=null)bText=C.caps[f.uid].body;
+}
+card.innerHTML='<div class="fx fx-pdf">DOC</div>'+
+'<div class="fname g-head"></div>'+
+'<div class="fcap g-body"></div>'+
+'<div class="factions">'+
+'<a class="fa-open" href="'+f.url+'" target="_blank" rel="noopener">👁️ खोल्नुहोस्</a>'+
+'<a class="fa-dl" href="'+f.url+'" download="'+(f.name||"file")+'">⬇️ डाउनलोड</a></div>';
+card.querySelector(".fname").textContent=hText;
+card.querySelector(".fcap").textContent=bText;
+box.appendChild(card);
+
+if(isAdmin){
+addDelBtn(card,[],function(uid){
+var idx=C.files.findIndex(function(x){return x.uid===uid});if(idx>-1)C.files.splice(idx,1);
+});
+if(editMode){
+card.querySelector(".fname").setAttribute("contenteditable","true");
+card.querySelector(".fcap").setAttribute("contenteditable","true");
+}
+}
+}
+
+function appendAudio(a){
+var box=$("#audioGrid");if(!box)return;
+if(document.querySelector('[data-fuid="'+a.uid+'"]'))return;
+var card=document.createElement("div");card.className="audio-card glass reveal in";card.dataset.fuid=a.uid;
+var hText=a.head||a.title||"अडियो";
+var bText=a.body||"";
+if(C.caps[a.uid]){
+if(C.caps[a.uid].head!=null)hText=C.caps[a.uid].head;
+if(C.caps[a.uid].body!=null)bText=C.caps[a.uid].body;
+}
+var h=document.createElement("div");h.className="g-head";h.textContent=hText;card.appendChild(h);
+var b=document.createElement("div");b.className="g-body";b.textContent=bText;card.appendChild(b);
+var au=document.createElement("audio");au.controls=true;au.src=a.url;card.appendChild(au);
+box.appendChild(card);
+
+if(isAdmin){
+addDelBtn(card,[],function(uid){
+var idx=C.audios.findIndex(function(x){return x.uid===uid});if(idx>-1)C.audios.splice(idx,1);
+});
+if(editMode){
+h.setAttribute("contenteditable","true");
+b.setAttribute("contenteditable","true");
+}
+}
+}
+
+function decorateAdmin(){
+if(!isAdmin)return;
+["#aGallery","#bGallery"].forEach(function(sel,gi){
+var g=$(sel);if(!g||g.querySelector(".adm-add"))return;
+var add=document.createElement("button");add.className="adm-add";add.textContent="＋ फोटो थप्नुहोस् (शीर्षक + बडी टेक्स्ट)";
+add.addEventListener("click",function(){pickFile(function(dataURL,file){
+openMeta("✍️ फोटोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var ex={uid:"x"+Date.now(),g:gi===0?"a":"b",img:dataURL,head:head,label:head,body:body};
+C.ex.push(ex);persist();buildGalleryItem(ex,sel,true);save("✅ फोटो थपियो — सेभ भयो");});});});
+g.appendChild(add);});
+
+var vg=$("#vidGrid");
+if(vg&&!vg.querySelector(".adm-add")){
+var addv=document.createElement("button");addv.className="adm-add";addv.textContent="＋ भिडियो थप्नुहोस् (शीर्षक + बडी टेक्स्ट)";
+addv.addEventListener("click",function(){pickFile(function(dataURL,file){
+openMeta("✍️ भिडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var v={uid:"v"+Date.now(),vid:dataURL,head:head,title:head,body:body};
+C.vExtra.push(v);persist();appendVideo(v);save("✅ भिडियो थपियो — सेभ भयो");});},MEDIA_ACCEPT.video);});
+vg.appendChild(addv);}
+
+var fg=$("#fileGrid");
+if(fg&&!fg.querySelector(".adm-add")){
+var addf=document.createElement("button");addf.className="adm-add";addf.style.aspectRatio="auto";addf.style.padding="2rem";addf.textContent="＋ फाइल थप्नुहोस् (शीर्षक + विवरण)";
+addf.addEventListener("click",function(){pickFile(function(dataURL,file){
+openMeta("✍️ फाइलको विवरण",file.name,"",function(head,body){
+var it={uid:"f"+Date.now(),name:file.name,size:file.size,url:dataURL,head:head,body:body};
+C.files.push(it);persist();appendFile(it);save("✅ फाइल थपियो — सेभ भयो");});},MEDIA_ACCEPT.file);});
+fg.appendChild(addf);}
+
+var ag=$("#audioGrid");
+if(ag&&!ag.querySelector(".adm-add")){
+var ada=document.createElement("button");ada.className="adm-add";ada.style.aspectRatio="auto";ada.style.padding="2rem";ada.textContent="＋ अडियो थप्नुहोस् (शीर्षक + विवरण)";
+ada.addEventListener("click",function(){pickFile(function(dataURL,file){
+openMeta("✍️ अडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var it={uid:"a"+Date.now(),url:dataURL,head:head,title:head,body:body};
+C.audios.push(it);persist();appendAudio(it);save("✅ अडियो थपियो — सेभ भयो");});},MEDIA_ACCEPT.audio);});
+ag.appendChild(ada);}
+}
+
+var A_HEADS=["जितपुरको बाल्यकाल","विद्यार्थी जीवनका क्षण","क्याम्पस आन्दोलनका दिन","सामाजिक अभियानमा","खानेपानी कार्यक्रमको सहभागिता","मानव अधिकार तालिम","गाउँघर भ्रमण","कृषकसँग भेटघाट","सांस्कृतिक कार्यक्रम","परिवारसँगको क्षण","साहित्यिक साँझ","चुनावी प्रचारण","मतदातासँग संवाद","मेयरको शपथ ग्रहण","नगर सभा","विद्यालय भ्रमण","स्वास्थ्य शिविर","पुल उद्घाटन","हरित धनकुटा रोपाइँ"];
+var A_BODIES=["जितपुरका खेतबारी र डाँडापाखाबीच बितेका बाल्यकालका सम्झना।","धनकुटा बहुमुखी क्याम्पसका दिनहरू — संगठन र संघर्ष।","अखिल र अनेरास्ववियुका भेलाहरू — अधिकारको आवाज।","HUSADEC नेपालमार्फत सामुदायिक चेतना र विकासका अभियानहरू।","ग्रामीण खानेपानी कार्यक्रममा टिम लिडरका रूपमा — सफा पानी।","INSEC र USIP सँग मानव अधिकार तालिमहरू।","धनकुटाका दुर्गम गाउँहरूको भ्रमण — जनताको दैनिकी बुझ्ने अवसर।","अलैँची, कीवी र दूध उत्पादनका किसानसँग सिधै कुराकानी।","धनकुटाका जात्रा-मेलाहरू — संस्कृति नै हाम्रो पहिचान।","परिवारसँगका साना क्षणहरू — जीवनको शक्ति।","'पी.आर. पार्के' का रूपमा साहित्यिक साँझहरू।","निर्वाचन प्रचारणका दिनहरू — ढोकाढोकामा प्रतिबद्धता।","वडावासीसँग खुला संवाद — नेतृत्वको पहिलो सीप।","वि.सं. २०७४ — महालक्ष्मी नगरपालिकाको पहिलो मेयर।","नगर सभा र बजेट सार्वजनिकीकरण — पारदर्शी शासन।","सामुदायिक विद्यालयहरूको भ्रमण — शिक्षा नै भविष्य।","स्वास्थ्य शिविरहरू — गाउँघरमै आधारभूत स्वास्थ्य सेवा।","वडा जोड्ने पुलहरूको उद्घाटन।","हरित धनकुटा अभियान — हरेक घरमा रूख।"];
+var B_HEADS=["नयाँ ग्रामीण सडक उद्घाटन","खानेपानी आयोजना शिलान्यास","छात्रवृत्ति वितरण","कृषि अनुदान हस्तान्तरण","वडा अवलोकन भ्रमण","सार्वजनिक सुनुवाइ","स्कूल भवन उद्घाटन","ICT ल्याब स्थापना","पुल निर्माण प्रगति","हरित धनकुटा वृक्षरोपण","स्वास्थ्य शिविर","सांस्कृतिक मेला","किसान तालिम कार्यशाला","स्थानीय पूर्वाधार समीक्षा","युवा रोजगारी","महिला सशक्तीकरण","खेलकुद प्रतियोगिता","विपद् पूर्वतयारी","नगर बजेट प्रस्तुति","सडक स्तरोन्नति"];
+var B_BODIES=["सडक सुधार अन्तर्गत सर्वसाधारणको सहभागिता।","पहाडी बस्तीमा सफा खानेपानी पुर्‍याउने लक्ष्य।","विद्यार्थीलाई शैक्षिक सहयोग तथा छात्रवृत्ति।","किसानलाई अनुदान र तालिम — अर्थतन्त्र बलियो।","वडावासीसँग सिधै कुरा र समस्या समाधान।","खुला बजेट र सार्वजनिक लेखापरीक्षण।","सामुदायिक विद्यालयको पूर्वाधार सुधार।","विद्यार्थीलाई डिजिटल सीप — कम्प्युटर ल्याब।","खोला र खोल्सा जोड्ने पुलहरू।","हरेक वडामा रूखरोपण अभियान।","गाउँघरमै निःशुल्क स्वास्थ्य जाँच।","स्थानीय पहिचान र संस्कृति जगेर्ना।","आधुनिक खेतीको तरिका र बजार प्रवर्द्धन।","विकास आयोजनाको प्रगति समीक्षा।","सीप र स्टार्टअपमा युवालाई प्रोत्साहन।","महिला समूहहरूसँग आजीविका कार्यक्रम।","युवा प्रतिभाका लागि खेलकुद प्रतियोगिता।","विपद् जोखिम न्यूनीकरण तालिम।","वित्तीय वर्षको योजना जनतासामु।","सडक स्तरोन्नतिको गुणस्तर निरीक्षण।"];
+
+function renderAllGalleries(){
+$("#aGallery").replaceChildren();
+$("#bGallery").replaceChildren();
+for(var i=0;i<19;i++){buildGalleryItem({uid:"a_"+i,base:"a"+(i+1),label:A_HEADS[i],body:A_BODIES[i]},"#aGallery",false);}
+for(var j=0;j<94;j++){buildGalleryItem({uid:"b_"+j,base:"b"+(j+1),label:B_HEADS[j%B_HEADS.length]+" · फोटो "+(j+1),body:B_BODIES[j%B_BODIES.length]},"#bGallery",false);}
+C.ex.forEach(function(ex){buildGalleryItem(ex,ex.g==="a"?"#aGallery":"#bGallery",true);});
+if(isAdmin)decorateAdmin();
+}
+
+var BUILTIN_N=8;
+var CAPS_DEFAULT=["प्राथमिकताका आयोजना: सडक र खानेपानी","जनताको माझमा, विकासको साथमा","उत्कृष्ट खेलकुद पूर्वाधारतर्फ एक कदम","आधुनिक सहरी पूर्वाधार विकास","सडक विस्तारसँगै खानेपानी लाइन","विकासको आधार: बाटो र पानी","सुरक्षित र फराकिलो सडक","सांस्कृतिक तथा पर्यटन महोत्सव"];
+function buildSlideList(){
+var list=[];
+for(var bi=1;bi<=BUILTIN_N;bi++){if(C.spotDelB.indexOf(bi-1)<0)list.push({builtin:true,src:"b"+bi,head:CAPS_DEFAULT[bi-1],body:"",bIdx:bi-1});}
+C.spot.forEach(function(p){if(C.spotDel.indexOf(p.uid)<0)list.push({p:p});});
+return list;}
+
+function buildSlides(){
+var slidesBox=$("#slides"),dotsBox=$("#sDots"),thumbsBox=$("#sThumbs");
+slidesBox.replaceChildren();dotsBox.replaceChildren();thumbsBox.replaceChildren();
+var list=buildSlideList();
+for(var i=0;i<list.length;i++){
+var d=list[i];
+var f=document.createElement("figure");f.className="slide";
+var im=document.createElement("img");im.src=d.builtin?(d.src+".jpg"):d.p.src;im.alt="";
+im.onerror=function(){this.replaceWith(window.__pnMakeMissing("फोटो उपलब्ध छैन"))};
+f.appendChild(im);
+var txt=document.createElement("div");txt.className="slide-text";
+var hText=d.p?(d.p.head||""):d.head;var bText=d.p?(d.p.body||""):d.body;
+var h=document.createElement("div");h.className="g-head";h.textContent=hText;txt.appendChild(h);
+var b=document.createElement("div");b.className="g-body";b.textContent=bText;txt.appendChild(b);
+f.appendChild(txt);
+if(isAdmin){
+var sd=document.createElement("button");sd.className="adm-del";sd.textContent="✕";
+sd.addEventListener("click",function(n){return function(ev){ev.stopPropagation();
+var list2=buildSlideList();var ent=list2[n];
+confirmDelete({head:ent.p?ent.p.head:ent.head},function(){
+if(ent.builtin)C.spotDelB.push(ent.bIdx);else C.spotDel.push(ent.p.uid);
+persist();buildSlides();save("🗑️ Slide हटाइयो");});};}(i));
+f.appendChild(sd);
+}
+slidesBox.appendChild(f);
+var dt=document.createElement("button");dt.addEventListener("click",function(n){return function(){go(n);};}(i));dotsBox.appendChild(dt);
+var th=document.createElement("div");th.className="sthumb";var ti=document.createElement("img");ti.src=im.src;th.appendChild(ti);
+th.addEventListener("click",function(n){return function(){go(n);};}(i));thumbsBox.appendChild(th);
+}
+}
+var idx=0;
+function go(i){
+var list=buildSlideList();if(!list.length)return;
+idx=(i%list.length+list.length)%list.length;
+$("#slides").style.transform="translateX(-"+idx*100+"%)";
+$$("#sDots button").forEach(function(d,j){d.classList.toggle("on",j===idx);});
+$$("#slides .slide").forEach(function(s,j){s.classList.toggle("on",j===idx);});
+$$("#sThumbs .sthumb").forEach(function(t,j){t.classList.toggle("on",j===idx);});
+}
+$("#sPrev").addEventListener("click",function(){go(idx-1);});
+$("#sNext").addEventListener("click",function(){go(idx+1);});
+buildSlides();go(0);
+
+const VIDS=[
+{uid:"it1",base:"it1",tag:"🖥️ डिजिटल सेवा",title:"नगर डिजिटल सेवा प्रणाली",vid:"it1.mp4"},
+{uid:"it2",base:"it2",tag:"📱 मोबाइल एप",title:"नागरिक एप र वेब प्रणाली",vid:"it2.mp4"},
+{uid:"it3",base:"it3",tag:"💻 प्राविधिक तालिम",title:"आईटी तालिम र कार्यक्रम",vid:"it3.mp4"}
+];
+
+function applyAllData(){
+renderAllGalleries();
+$("#vidGrid").replaceChildren();
+VIDS.forEach(function(v){appendVideo(v);});
+C.vExtra.forEach(function(v){appendVideo(v);});
+$("#fileGrid").replaceChildren();
+C.files.forEach(function(f){appendFile(f);});
+$("#audioGrid").replaceChildren();
+C.audios.forEach(function(a){appendAudio(a);});
+buildSlides();
+applyOvr();
+}
+
+loadRemote().then(function(){applyAllData();});
+setTimeout(applyAllData,300);
+window.addEventListener("load",applyAllData);
+
+$("#abEdit").addEventListener("click",function(){setTextEdit(!editMode);});
+$("#abProfile").addEventListener("click",function(){
+pickFile(function(dataURL){C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;persist();save("✅ Profile Photo अपडेट भयो");});});
+$("#abPhoto").addEventListener("click",function(){
+pickFile(function(dataURL,file){
+openMeta("✍️ फोटोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var ex={uid:"x"+Date.now(),g:"b",img:dataURL,head:head,label:head,body:body};
+C.ex.push(ex);persist();renderAllGalleries();save("✅ फोटो थपियो");});});});
+$("#abVideo").addEventListener("click",function(){
+pickFile(function(dataURL,file){
+openMeta("✍️ भिडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var v={uid:"v"+Date.now(),vid:dataURL,head:head,title:head,body:body};
+C.vExtra.push(v);persist();appendVideo(v);save("✅ भिडियो थपियो");});},MEDIA_ACCEPT.video);});
+$("#abAudio").addEventListener("click",function(){
+pickFile(function(dataURL,file){
+openMeta("✍️ अडियोको विवरण",file.name.replace(/\.[^.]+$/,""),"",function(head,body){
+var it={uid:"a"+Date.now(),url:dataURL,head:head,title:head,body:body};
+C.audios.push(it);persist();appendAudio(it);save("✅ अडियो थपियो");});},MEDIA_ACCEPT.audio);});
+$("#abFile").addEventListener("click",function(){
+pickFile(function(dataURL,file){
+openMeta("✍️ फाइलको विवरण",file.name,"",function(head,body){
+var it={uid:"f"+Date.now(),name:file.name,size:file.size,url:dataURL,head:head,body:body};
+C.files.push(it);persist();appendFile(it);save("✅ फाइल थपियो");});},MEDIA_ACCEPT.file);});
+$("#abSpot").addEventListener("click",function(){
+openMeta("🎞️ Slide विवरण", "नयाँ स्लाइड", "", function(head,body){
+pickFile(function(dataURL){
+C.spot.push({uid:"s"+Date.now(),src:dataURL,head:head,body:body});
+persist();buildSlides();save("✅ Slide थपियो");},"image/*");});
+});
+$("#abExport").addEventListener("click",function(){
+var blob=new Blob([JSON.stringify(C,null,1)],{type:"application/json"});
+var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup.json";a.click();toast2("⬇️ ब्याकअप डाउनलोड भयो",true);
+});
+$("#abImport").addEventListener("click",function(){
+var inp=document.createElement("input");inp.type="file";inp.accept=".json";
+inp.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(evt){try{C=normalizeState(JSON.parse(evt.target.result));persist();applyAllData();save("restore");toast2("✅ रिस्टोर सफल",true);}catch(err){toast2("⚠️ फाइल मिलेन");}};
+r.readAsText(f);};inp.click();
+});
+$("#abLogout").addEventListener("click",function(){
+try{localStorage.removeItem(SESSKEY)}catch(e){}
+if(editMode)setTextEdit(false);
+isAdmin=false;$("#adminBar").classList.remove("on");
+var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔐";
+applyAllData();
+toast2("🚪 लगआउट भयो — सबै कन्टेन्ट सुरक्षित छन् ✅",true);
+});
+$("#abToken").addEventListener("click",function(){
+var t=prompt("🔑 GitHub Token (Contents: Read & Write) paste गर्नुहोस्:",TOKEN);
+if(t!==null){TOKEN=t.trim();try{localStorage.setItem("pn-ghtoken",TOKEN)}catch(e){}toast2(TOKEN?"✅ Token सेभ भयो":"Token हटाइयो",!!TOKEN);if(TOKEN)save("token update");}
+});
+
+function enableAdmin(){
+isAdmin=true;$("#adminBar").classList.add("on");
+var lbn=$("#loginBtn");if(lbn)lbn.textContent="🔓";
+renderAllGalleries();
+C.vExtra.forEach(function(v){appendVideo(v);});
+C.files.forEach(function(f){appendFile(f);});
+C.audios.forEach(function(a){appendAudio(a);});
+buildSlides();
+setTextEdit(true);
+}
+try{if(localStorage.getItem(SESSKEY)==="1")enableAdmin();}catch(e){}
+})();
+</script>
+
+<script>
+/* GENERAL UI */
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var yr=$("#year");if(yr)yr.textContent=new Date().getFullYear();
+var pre=$("#preloader");
+window.addEventListener("load",function(){if(pre)pre.classList.add("done")});
+setTimeout(function(){if(pre)pre.classList.add("done")},800);
+
+var themeBtn=$("#themeBtn"),root=document.documentElement;
+var setTheme=function(t){root.setAttribute("data-theme",t);if(themeBtn)themeBtn.textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("pn-theme",t)}catch(e){}};
+setTheme(localStorage.getItem("pn-theme")||"light");
+if(themeBtn)themeBtn.addEventListener("click",function(){setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark")});
+
+var menuBtn=$("#menuBtn"),mMenu=$("#mobileMenu");
+if(menuBtn&&mMenu){
+menuBtn.addEventListener("click",function(){var o=mMenu.classList.toggle("open");menuBtn.textContent=o?"✕":"☰";});
+document.querySelectorAll("#mobileMenu a").forEach(function(a){a.addEventListener("click",function(){mMenu.classList.remove("open")})});
+}
+
+var cp=$("#copyPhone");
+if(cp){
+cp.addEventListener("click",async function(){
+try{await navigator.clipboard.writeText("+977 985-2050280");}catch(e){}
+var badge=$("#copyBadge");if(badge)badge.classList.add("show");setTimeout(function(){var b=$("#copyBadge");if(b)b.classList.remove("show")},1600);
+window.__pnToast("📱 नम्बर कपी भयो",true);
+});
+}
+
+var mq=$("#marqueeTrack");
+if(mq){
+var items=["✅ 120+ कि.मि. सडक सुधार","💧 85% खानेपानी आवरण","📚 छात्रवृत्ति र ICT ल्याब","🌾 कृषक अनुदान र बजार विस्तार","🏛️ खुला बजेट र सार्वजनिक सुनुवाइ","🏆 कोशी प्रदेशको नमुना नगरपालिका"];
+mq.innerHTML=items.map(function(t){return "<span>"+t+" <b>•</b></span>"}).join("")+items.map(function(t){return "<span>"+t+" <b>•</b></span>"}).join("");
+}
+
+var cf=$("#contactForm");
+if(cf){
+cf.addEventListener("submit",function(e){
+e.preventDefault();
+var name=$("#fName").value.trim(),msg=$("#fMsg").value.trim();
+if(!name||!msg){window.__pnToast("⚠️ कृपया नाम र सन्देश लेख्नुहोस्");return;}
+window.open("https://wa.me/9779852050280?text="+encodeURIComponent("नाम: "+name+"\nसन्देश: "+msg),"_blank","noopener");
+e.target.reset();
+});
+}
+
+var lightbox=$("#lightbox"),lbClose=$("#lbClose");
+if(lightbox&&lbClose){
+lbClose.addEventListener("click",function(){lightbox.classList.remove("open");document.body.style.overflow="";});
+lightbox.addEventListener("click",function(e){if(e.target===lightbox){lightbox.classList.remove("open");document.body.style.overflow="";}});
+var lbs=$("#lbShare");
+if(lbs)lbs.addEventListener("click",function(){
+var cap=$("#lbCap").textContent;var img=$("#lbMedia img");
+window.__pnFbShare(cap,img?img.src:null);
+});
+}
+})();
+</script>
+</body>
+</html>
