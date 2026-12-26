@@ -1211,7 +1211,7 @@ padding: 1.1rem;
         <video 
           src="Video.Guru_20261227-010837996.mp4" 
           autoplay 
-          muted 
+          
           loop 
           playsinline 
           preload="auto"
@@ -2326,7 +2326,7 @@ function appendVideo(v){
   card.dataset.uid=v.uid;
 
   var vid=document.createElement("video");
-  vid.muted=true;
+  vid.muted=false;
   vid.defaultMuted=true;
   vid.loop=true;
   vid.playsInline=true;
