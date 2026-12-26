@@ -3375,30 +3375,46 @@ document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName=
 })();</script>
   <!-- क्लिक गर्दा आवाज अन/अफ र फुल-स्क्रिन गर्ने स्क्रिप्ट -->
 <script>
-  document.querySelectorAll('#vidGrid .vid-card').forEach(card => {
-    const video = card.querySelector('video');
-    const fsBtn = card.querySelector('.fs-btn');
+  const vidGrid = document.getElementById('vidGrid');
 
-    // भिडियोमा क्लिक गर्दा आवाज खुल्ने वा मौन हुने
-    video.addEventListener('click', () => {
-      video.muted = !video.muted;
-      if (video.paused) video.play();
-    });
+  if (vidGrid) {
+    vidGrid.addEventListener('click', async (e) => {
+      const card = e.target.closest('.vid-card');
+      if (!card) return;
 
-    // ⤢ बटन थिच्दा फुल-स्क्रिन हुने
-    if (fsBtn) {
-      fsBtn.addEventListener('click', (e) => {
-        e.stopPropagation(); // क्लिक गर्दा म्युट/अनम्युट नहोस् भनेर
+      const video = card.querySelector('video');
+      if (!video) return;
+
+      // ⤢ फुल-स्क्रिन बटन थिचेको हो भने
+      if (e.target.closest('.fs-btn')) {
+        e.stopPropagation();
         if (video.requestFullscreen) {
           video.requestFullscreen();
         } else if (video.webkitRequestFullscreen) {
           video.webkitRequestFullscreen();
+        } else if (video.webkitEnterFullscreen) {
+          video.webkitEnterFullscreen(); // iPhone / Safari का लागि
         } else if (video.msRequestFullscreen) {
           video.msRequestFullscreen();
         }
-      });
-    }
-  });
+        return;
+      }
+
+      // भिडियोमा क्लिक गर्दा आवाज अन/अफ
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.volume = 1.0;
+      }
+      if (video.paused) {
+        try {
+          await video.play();
+        } catch (err) {
+          console.log('Play error:', err);
+        }
+      }
+    });
+  }
 </script>
+
 </body>
 </html>
