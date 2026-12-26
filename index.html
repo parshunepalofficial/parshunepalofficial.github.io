@@ -3373,5 +3373,32 @@ document.addEventListener("contextmenu",function(e){if(editing(e.target))return;
 ["copy","cut"].forEach(function(v){document.addEventListener(v,function(e){if(editing(e.target))return;e.preventDefault()})});
 document.addEventListener("dragstart",function(e){if(e.target&&e.target.tagName==="IMG")e.preventDefault()});
 })();</script>
+  <!-- क्लिक गर्दा आवाज अन/अफ र फुल-स्क्रिन गर्ने स्क्रिप्ट -->
+<script>
+  document.querySelectorAll('#vidGrid .vid-card').forEach(card => {
+    const video = card.querySelector('video');
+    const fsBtn = card.querySelector('.fs-btn');
+
+    // भिडियोमा क्लिक गर्दा आवाज खुल्ने वा मौन हुने
+    video.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (video.paused) video.play();
+    });
+
+    // ⤢ बटन थिच्दा फुल-स्क्रिन हुने
+    if (fsBtn) {
+      fsBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // क्लिक गर्दा म्युट/अनम्युट नहोस् भनेर
+        if (video.requestFullscreen) {
+          video.requestFullscreen();
+        } else if (video.webkitRequestFullscreen) {
+          video.webkitRequestFullscreen();
+        } else if (video.msRequestFullscreen) {
+          video.msRequestFullscreen();
+        }
+      });
+    }
+  });
+</script>
 </body>
 </html>
