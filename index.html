@@ -1543,19 +1543,70 @@ if(u.indexOf("http")===0||u.indexOf("data:")===0)return u;
 if(u.indexOf("/")===0)return SITE_URL.slice(0,-1)+u;
 return SITE_URL+u;}
 function normSpot(s){
-s.spot=s.spot.map(function(p){
-if(typeof p==="string")return {uid:"s"+Math.abs(hs(p)),src:absUrl(p),head:"",body:""};
-if(p&&p.src){p.src=absUrl(p.src);p.head=p.head||"";p.body=p.body||"";if(!p.uid)p.uid="s"+Date.now()+Math.floor(Math.random()*1e5);}
-return p;});
-return s;}
+  var list = Array.isArray(s.spot) ? s.spot : [];
+
+  s.spot = list.map(function(p){
+    if (typeof p === "string" && p) {
+      return {
+        uid: "s" + Math.abs(hs(p)),
+        src: absUrl(p),
+        head: "",
+        body: ""
+      };
+    }
+
+    if (p && p.src) {
+      p.src = absUrl(p.src);
+      p.head = p.head || "";
+      p.body = p.body || "";
+
+      if (!p.uid) {
+        p.uid = "s" + Date.now() + Math.floor(Math.random() * 1e5);
+      }
+
+      return p;
+    }
+
+    return null;
+  }).filter(function(p){
+    return p && p.src;
+  });
+
+  return s;
+}
 function hs(str){var h=0;for(var i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h|=0;}return h;}
 function normalizeState(s){
-s.ex.forEach(function(x){if(x.img)x.img=absUrl(x.img);});
-s.vExtra.forEach(function(v){if(v.vid)v.vid=absUrl(v.vid);});
-s.files.forEach(function(f){if(f.url)f.url=absUrl(f.url);});
-s.audios.forEach(function(a){if(a.url)a.url=absUrl(a.url);});
-if(s.portrait)s.portrait=absUrl(s.portrait);
-return normSpot(s);}
+  function objectList(a){
+    return (Array.isArray(a) ? a : []).filter(function(x){
+      return x && typeof x === "object";
+    });
+  }
+
+  s.ex = objectList(s.ex);
+  s.vExtra = objectList(s.vExtra);
+  s.files = objectList(s.files);
+  s.audios = objectList(s.audios);
+
+  s.ex.forEach(function(x){
+    if (x.img) x.img = absUrl(x.img);
+  });
+
+  s.vExtra.forEach(function(v){
+    if (v.vid) v.vid = absUrl(v.vid);
+  });
+
+  s.files.forEach(function(f){
+    if (f.url) f.url = absUrl(f.url);
+  });
+
+  s.audios.forEach(function(a){
+    if (a.url) a.url = absUrl(a.url);
+  });
+
+  if (s.portrait) s.portrait = absUrl(s.portrait);
+
+  return normSpot(s);
+}
 var C=defaults();try{C=normalizeState(defaults(JSON.parse(localStorage.getItem(CMSKEY))))}catch(e){}
 var lastJson=JSON.stringify(C);
 var toast2=window.__pnToast;
