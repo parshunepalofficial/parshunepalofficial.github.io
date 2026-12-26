@@ -1198,29 +1198,16 @@ padding: 1.1rem;
 
 <!-- ================= IT / VIDEOS ================= -->
 <section id="itvideos">
-  <div class="container">
-    <div class="sec-head reveal">
-      <span class="kicker" data-i18n="itKicker">सूचना प्रविधिका काम</span>
-      <h2 data-i18n="itTitle">डिजिटल कामका झलकहरू — भिडियोमा</h2>
-      <p data-i18n="itDesc">भिडियो आफैँ मौन (loop) चल्छ। क्लिक गर्दा आवाज खुल्छ — फेरि क्लिक गर्दा मौन। फुल-स्क्रिनका लागि ⤢ थिच्नुहोस्।</p>
-    </div>
-
-    <div class="vid-grid" id="vidGrid">
-      <!-- भिडियो कार्ड -->
-      <div class="vid-card" style="position: relative; border-radius: 12px; overflow: hidden; cursor: pointer;">
-        
-        
-        <!-- फुल-स्क्रिन बटन (⤢) -->
-        <button type="button" class="fs-btn" title="फुल-स्क्रिन" 
-          style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.6); color: #fff; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 16px;">
-          ⤢
-        </button>
-      </div>
-    </div>
-
-    <div class="audio-grid" id="audioGrid"></div>
-    <p class="vid-note" data-i18n="itNote">🎵 अडियो र भिडियो दुवै अपलोड गर्न मिल्छ — .mp4, .webm, .mov, .mkv, .avi, .3gp, .mp3, .wav, .m4a, .opus, .flac लगायत सबै चल्छ (Git Blobs API — 100MB सम्म)।</p>
-  </div>
+<div class="container">
+<div class="sec-head reveal">
+<span class="kicker" data-i18n="itKicker">सूचना प्रविधिका काम</span>
+<h2 data-i18n="itTitle">डिजिटल कामका झलकहरू — भिडियोमा</h2>
+<p data-i18n="itDesc">भिडियो आफैँ मौन (loop) चल्छ। क्लिक गर्दा आवाज खुल्छ — फेरि क्लिक गर्दा मौन। फुल-स्क्रिनका लागि ⤢ थिच्नुहोस्।</p>
+</div>
+<div class="vid-grid" id="vidGrid"></div>
+<div class="audio-grid" id="audioGrid"></div>
+<p class="vid-note" data-i18n="itNote">🎵 अडियो र भिडियो दुवै अपलोड गर्न मिल्छ — .mp4, .webm, .mov, .mkv, .avi, .3gp, .mp3, .wav, .m4a, .opus, .flac लगायत सबै चल्छ (Git Blobs API — 100MB सम्म)।</p>
+</div>
 </section>
 <!-- ================= FILES ================= -->
 <section id="files">
@@ -2310,150 +2297,52 @@ vid.replaceWith(fb);
 }};
 set(0);}
 function appendVideo(v){
-  var vg=$("#vidGrid");if(!vg)return;
-  if(document.querySelector('[data-uid="'+v.uid+'"]'))return;
-
-  var card=document.createElement("figure");
-  card.className="vid-card reveal in";
-  card.dataset.uid=v.uid;
-
-  var vid=document.createElement("video");
-  vid.muted=true;
-  vid.defaultMuted=true;
-  vid.loop=true;
-  vid.playsInline=true;
-  vid.setAttribute("playsinline","");
-  vid.preload="metadata";
-  vid.controls=false;
-  card.appendChild(vid);
-
-  var vList=[v.vid],vRaw=rawAltOf(v.vid);
-  if(vRaw)vList.push(vRaw);
-  attachVideoWithFallback(vid,vList,"भिडियो अझै deploy हुँदैछ — २ मिनेटपछि refresh गर्नुहोस्");
-
-  var tag=document.createElement("span");
-  tag.className="vid-tag";
-  tag.innerHTML='<span class="rec"></span>🎬 भिडियो';
-  card.appendChild(tag);
-
-  var play=document.createElement("div");
-  play.className="vid-play";
-  play.innerHTML="<span>▶</span>";
-  card.appendChild(play);
-
-  var mute=document.createElement("span");
-  mute.className="mute-badge";
-  mute.textContent="🔇 Muted — click for sound";
-  card.appendChild(mute);
-
-  var capAbs=document.createElement("div");
-  capAbs.className="cap-wrap";
-  capAbs.style.position="absolute";
-
-  var ch=document.createElement("div");
-  ch.className="g-head";
-  ch.textContent=v.title||v.head||"भिडियो";
-  capAbs.appendChild(ch);
-
-  var cb2=document.createElement("div");
-  cb2.className="g-body";
-  cb2.textContent=v.body||"";
-  capAbs.appendChild(cb2);
-
-  if(v.body&&v.body.length>90){
-    var rm=document.createElement("button");
-    rm.className="readmore";
-    rm.type="button";
-    rm.textContent="थप पढ्नुहोस् ▾";
-    rm.addEventListener("click",function(ev){
-      ev.stopPropagation();
-      card.classList.toggle("expanded");
-      rm.textContent=card.classList.contains("expanded")?"समेट्नुहोस् ▴":"थप पढ्नुहोस् ▾";
-    });
-    capAbs.appendChild(rm);
-  }
-  card.appendChild(capAbs);
-
-  var userUnmuted=false;
-
-  var syncMuteUI=function(){
-    var isMuted=vid.muted;
-    mute.classList.toggle("soundon",!isMuted);
-    mute.textContent=isMuted?"🔇 Muted — click for sound":"🔊 Sound On — click to mute";
-  };
-
-  var autoIO=new IntersectionObserver(function(es){
-    es.forEach(function(en){
-      if(en.isIntersecting){
-        // प्रयोगकर्ताले आवाज खोलिसकेको छ भने म्युट नफर्काउने
-        if(!userUnmuted)vid.muted=true;
-        syncMuteUI();
-        vid.play().catch(function(){});
-      }else{
-        vid.pause();
-      }
-    });
-  },{threshold:.25});
-  autoIO.observe(card);
-
-  card.addEventListener("mouseenter",function(){
-    vid.muted=!userUnmuted;
-    syncMuteUI();
-    vid.play().catch(function(){});
-  });
-
-  card.addEventListener("mouseleave",function(){
-    vid.pause();
-    vid.currentTime=0;
-  });
-
-  card.addEventListener("click",function(ev){
-    if(ev.target.closest(".fb-share")||ev.target.closest(".adm-del")||ev.target.closest(".readmore")||ev.target.closest(".zoom"))return;
-    userUnmuted=!userUnmuted;
-    vid.muted=!userUnmuted;
-    if(userUnmuted)vid.volume=1;
-    syncMuteUI();
-    vid.play().catch(function(err){
-      console.warn("Video play/unmute blocked:",err);
-    });
-  });
-
-  var fs=document.createElement("span");
-  fs.className="zoom";
-  fs.textContent="⤢";
-  fs.title="Fullscreen";
-  fs.style.left=".7rem";
-  fs.style.right="auto";
-  fs.style.opacity="1";
-  fs.style.transform="none";
-  fs.addEventListener("click",function(ev){
-    ev.stopPropagation();
-    if(vid.requestFullscreen){
-      vid.requestFullscreen().catch(function(){});
-    }else if(vid.webkitEnterFullscreen){
-      vid.webkitEnterFullscreen();
-    }
-  });
-  card.appendChild(fs);
-
-  addFbShare(card,v.title||v.head||"भिडियो",function(){return v.vid;});
-
-  var add=vg.querySelector(".adm-add");
-  if(add)vg.insertBefore(card,add);
-  else vg.appendChild(card);
-
-  if(isAdmin){
-    addDelBtn(card,C.vDel,function(uid){
-      var j=C.vExtra.map(function(x){return x.uid}).indexOf(uid);
-      if(j>-1)C.vExtra.splice(j,1);
-    });
-    if(editMode){
-      capAbs.querySelector(".g-head").setAttribute("contenteditable","true");
-      capAbs.querySelector(".g-body").setAttribute("contenteditable","true");
-    }
-  }
-}
-
+var vg=$("#vidGrid");if(!vg)return;
+if(document.querySelector('[data-uid="'+v.uid+'"]'))return;
+var card=document.createElement("figure");card.className="vid-card reveal in";card.dataset.uid=v.uid;
+var vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;
+vid.setAttribute("playsinline","");vid.preload="metadata";vid.controls=false;card.appendChild(vid);
+var vList=[v.vid],vRaw=rawAltOf(v.vid);if(vRaw)vList.push(vRaw);
+attachVideoWithFallback(vid,vList,"भिडियो अझै deploy हुँदैछ — २ मिनेटपछि refresh गर्नुहोस्");
+var tag=document.createElement("span");tag.className="vid-tag";tag.innerHTML='<span class="rec"></span>🎬 भिडियो';card.appendChild(tag);
+var play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";card.appendChild(play);
+var mute=document.createElement("span");mute.className="mute-badge";mute.textContent="🔇 Muted — click for sound";
+card.appendChild(mute);
+var capAbs=document.createElement("div");capAbs.className="cap-wrap";capAbs.style.position="absolute";
+var ch=document.createElement("div");ch.className="g-head";ch.textContent=v.title||v.head||"भिडियो";capAbs.appendChild(ch);
+var cb2=document.createElement("div");cb2.className="g-body";cb2.textContent=v.body||"";capAbs.appendChild(cb2);
+if(v.body&&v.body.length>90){
+var rm=document.createElement("button");rm.className="readmore";rm.type="button";rm.textContent="थप पढ्नुहोस् ▾";
+rm.addEventListener("click",function(ev){ev.stopPropagation();
+card.classList.toggle("expanded");
+rm.textContent=card.classList.contains("expanded")?"समेट्नुहोस् ▴":"थप पढ्नुहोस् ▾";});
+capAbs.appendChild(rm);}
+card.appendChild(capAbs);
+var muted=true;
+var autoIO=new IntersectionObserver(function(es){es.forEach(function(en){
+if(en.isIntersecting){vid.muted=true;vid.play().catch(function(){});}
+else{vid.pause();}
+});},{threshold:.25});
+autoIO.observe(card);
+card.addEventListener("mouseenter",function(){vid.muted=muted;vid.play().catch(function(){});});
+card.addEventListener("mouseleave",function(){vid.pause();vid.currentTime=0;});
+card.addEventListener("click",function(ev){
+if(ev.target.closest(".fb-share")||ev.target.closest(".adm-del")||ev.target.closest(".readmore"))return;
+muted=!muted;vid.muted=muted;vid.volume=1;
+mute.classList.toggle("soundon",!muted);
+mute.textContent=muted?"🔇 Muted — click for sound":"🔊 Sound On — click to mute";
+vid.play().catch(function(){});});
+var fs=document.createElement("span");fs.className="zoom";fs.textContent="⤢";fs.title="Fullscreen";fs.style.left=".7rem";fs.style.right="auto";fs.style.opacity="1";fs.style.transform="none";
+fs.addEventListener("click",function(ev){ev.stopPropagation();
+if(vid.requestFullscreen)vid.requestFullscreen().catch(function(){});});
+card.appendChild(fs);
+addFbShare(card,v.title||v.head||"भिडियो",function(){return v.vid;});
+var add=vg.querySelector(".adm-add");
+if(add)vg.insertBefore(card,add);else vg.appendChild(card);
+if(isAdmin){addDelBtn(card,C.vDel,function(uid){
+var j=C.vExtra.map(function(x){return x.uid}).indexOf(uid);if(j>-1)C.vExtra.splice(j,1);});
+if(editMode){capAbs.querySelector(".g-head").setAttribute("contenteditable","true");
+capAbs.querySelector(".g-body").setAttribute("contenteditable","true");}}}
 /* ---- files hub ---- */
 function extOf(name){var m=(name||"").toLowerCase().match(/\.([a-z0-9]+)$/);return m?m[1]:"file";}
 function extBadgeCls(e){
