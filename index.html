@@ -1198,22 +1198,38 @@ padding: 1.1rem;
 
 <!-- ================= IT / VIDEOS ================= -->
 <section id="itvideos">
-<div class="container">
-<div class="sec-head reveal">
-  
-<span class="kicker" data-i18n="itKicker">सूचना प्रविधिका काम</span>
-<h2 data-i18n="itTitle">डिजिटल कामका झलकहरू — भिडियोमा</h2>
-<p data-i18n="itDesc">भिडियो आफैँ मौन (loop) चल्छ। क्लिक गर्दा आवाज खुल्छ — फेरि क्लिक गर्दा मौन। फुल-स्क्रिनका लागि ⤢ थिच्नुहोस्।</p>
-</div>
-<div class="vid-grid" id="vidGrid">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="itKicker">सूचना प्रविधिका काम</span>
+      <h2 data-i18n="itTitle">डिजिटल कामका झलकहरू — भिडियोमा</h2>
+      <p data-i18n="itDesc">भिडियो आफैँ मौन (loop) चल्छ। क्लिक गर्दा आवाज खुल्छ — फेरि क्लिक गर्दा मौन। फुल-स्क्रिनका लागि ⤢ थिच्नुहोस्।</p>
+    </div>
 
-  <video><source src="Video.Guru_20261227-010837996.mp4" type="video/mp4"></video>
-</div>
-<div class="audio-grid" id="audioGrid"></div>
-<p class="vid-note" data-i18n="itNote">🎵 अडियो र भिडियो दुवै अपलोड गर्न मिल्छ — .mp4, .webm, .mov, .mkv, .avi, .3gp, .mp3, .wav, .m4a, .opus, .flac लगायत सबै चल्छ (Git Blobs API — 100MB सम्म)।</p>
-</div>
+    <div class="vid-grid" id="vidGrid">
+      <!-- भिडियो कार्ड -->
+      <div class="vid-card" style="position: relative; border-radius: 12px; overflow: hidden; cursor: pointer;">
+        <video 
+          src="Video.Guru_20261227-010837996.mp4" 
+          autoplay 
+          muted 
+          loop 
+          playsinline 
+          preload="auto"
+          style="width: 100%; height: auto; display: block;">
+        </video>
+        
+        <!-- फुल-स्क्रिन बटन (⤢) -->
+        <button type="button" class="fs-btn" title="फुल-स्क्रिन" 
+          style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.6); color: #fff; border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 16px;">
+          ⤢
+        </button>
+      </div>
+    </div>
+
+    <div class="audio-grid" id="audioGrid"></div>
+    <p class="vid-note" data-i18n="itNote">🎵 अडियो र भिडियो दुवै अपलोड गर्न मिल्छ — .mp4, .webm, .mov, .mkv, .avi, .3gp, .mp3, .wav, .m4a, .opus, .flac लगायत सबै चल्छ (Git Blobs API — 100MB सम्म)।</p>
+  </div>
 </section>
-
 <!-- ================= FILES ================= -->
 <section id="files">
 <div class="container">
