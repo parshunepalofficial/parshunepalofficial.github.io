@@ -74,7 +74,8 @@ padding:.4rem 1rem;border-radius:999px;border:1px solid rgba(200,16,46,.2)}
 
 /* ---- preloader ---- */
 #preloader{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
-background:radial-gradient(circle at 30% 20%,#2A1B6E,#0F0F1A 70%);transition:opacity .6s,visibility .6s}
+background:radial-gradient(circle at 30% 20%,#2A1B6E,#0F0F1A 70%);transition:opacity .6s,visibility .6s;animation:preFailsafe .45s ease 1.8s forwards}
+@keyframes preFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 #preloader.done{opacity:0;visibility:hidden}
 .pre-inner{text-align:center;color:#fff}
 .pre-ring{position:relative;width:110px;height:110px;margin:0 auto 1.2rem}
@@ -233,6 +234,11 @@ margin-bottom:1.1rem;color:#fff;box-shadow:0 10px 24px -8px rgba(42,27,110,.5)}
 .i-gold{background:linear-gradient(135deg,#F4A300,#c77e00)}
 .i-emerald{background:linear-gradient(135deg,#0E7C66,#00C2FF)}
 .i-violet{background:linear-gradient(135deg,#6d28d9,#C8102E)}
+.i-amber{background:linear-gradient(135deg,#F59E0B,#D97706)}
+.i-rose{background:linear-gradient(135deg,#E11D48,#9F1239)}
+.i-orange{background:linear-gradient(135deg,#F97316,#C2410C)}
+.i-teal{background:linear-gradient(135deg,#0D9488,#0284C7)}
+.i-green{background:linear-gradient(135deg,#16A34A,#0E7C66)}
 .b-card h3{font-size:1.25rem;margin-bottom:.5rem}
 .b-card p{color:var(--ink-2);font-size:.95rem}
 .b-metric{font-family:var(--head);font-size:1.6rem;font-weight:800;
@@ -876,7 +882,7 @@ padding: 1.1rem;
 </div>
 <div class="portrait-wrap reveal">
 <div class="portrait">
-<img src="a1.jpg" alt="पर्शु नेपाल, मेयर, महालक्ष्मी नगरपालिका" loading="eager" fetchpriority="high" />
+<img id="portraitImg" src="a1.jpg" alt="पर्शु नेपाल, मेयर, महालक्ष्मी नगरपालिका" loading="eager" fetchpriority="high" />
 <div class="badge"><span class="dot"></span><span data-i18n="phBadge">मेयर · महालक्ष्मी नगरपालिका</span></div>
 </div>
 <span class="float-tag t1">🏘️ <span data-i18n="tag1">स्थानीय विकास</span></span>
@@ -1521,9 +1527,29 @@ window.__pnToast("⚠️ Sync/Error: "+m);});
 /* ---- SECURE credentials: only SHA-256 hashes stored ---- */
 var ADMIN_HASH="8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
 var PASS_HASH ="84002f7230b9917fc854737621b875ca060b46abdaeaa6e2d42c2d1e031707ec";
+function sha256Fallback(ascii){
+function r(v,a){return (v>>>a)|(v<<(32-a));}
+var mp=Math.pow,mw=mp(2,32),res="",words=[],abl=ascii.length*8,hash=[],k=[],pc=0,comp={};
+for(var c=2;pc<64;c++){if(!comp[c]){for(var i=0;i<313;i+=c)comp[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0;}}
+ascii+=String.fromCharCode(128);while(ascii.length%64-56)ascii+=String.fromCharCode(0);
+for(var i2=0;i2<ascii.length;i2++){var j=ascii.charCodeAt(i2);words[i2>>2]|=j<<((3-i2)%4)*8;}
+words[words.length]=((abl/mw)|0);words[words.length]=(abl);
+for(var j2=0;j2<words.length;){var w=words.slice(j2,j2+=16),oh=hash.slice(0);
+for(var i3=0;i3<64;i3++){var w15=w[i3-15],w2=w[i3-2],a=hash[0],e=hash[4];
+var t1=hash[7]+(r(e,6)^r(e,11)^r(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i3]+(w[i3]=(i3<16)?w[i3]:(w[i3-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+w[i3-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0);
+var t2=(r(a,2)^r(a,13)^r(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;hash.pop();}
+for(var i4=0;i4<8;i4++)hash[i4]=(hash[i4]+oh[i4])|0;}
+for(var i5=0;i5<8;i5++){for(var j3=3;j3+1;j3--){var b=(hash[i5]>>(j3*8))&255;res+=((b<16)?0:"")+b.toString(16);}}
+return res;}
 async function sha256Hex(str){
-var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
-return Array.prototype.map.call(new Uint8Array(buf),function(x){return ("0"+x.toString(16)).slice(-2)}).join("");
+var bytes=new TextEncoder().encode(str);
+if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+try{var buf=await crypto.subtle.digest("SHA-256",bytes);
+return Array.prototype.map.call(new Uint8Array(buf),function(x){return ("0"+x.toString(16)).slice(-2)}).join("");}catch(e){}
+}
+var bin="";for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+return sha256Fallback(bin);
 }
 var CMSKEY="pn-cms",SESSKEY="pn-admin";
 var GH={user:"parshunepalofficial",repo:"parshunepalofficial.github.io",branch:"main",contentPath:"content.json",mediaDir:"media"};
@@ -1619,7 +1645,33 @@ window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u
 "&quote="+encodeURIComponent(q+document.title),"_blank","noopener");};
 window.__pnImgSrcOf=function(fig){var im=fig.querySelector("img");return im?im.getAttribute("src"):null;};
 window.__pnFbPage=function(){return C.fbPage||"https://www.facebook.com/share/1A3EKb4W7d/";};
-function persist(){lastJson=JSON.stringify(C);try{localStorage.setItem(CMSKEY,lastJson)}catch(e){/* quota: state stays in memory, GitHub push still works */}}
+var IDB_NAME="pn-cms-idb",IDB_STORE="state";
+function idbOpen(cb){
+if(!window.indexedDB){cb(null);return;}
+try{var req=indexedDB.open(IDB_NAME,1);
+req.onupgradeneeded=function(){try{req.result.createObjectStore(IDB_STORE);}catch(e){}};
+req.onsuccess=function(){cb(req.result);};
+req.onerror=function(){cb(null);};}catch(e){cb(null);}}
+function idbSave(json){
+idbOpen(function(db){if(!db)return;
+try{var tx=db.transaction(IDB_STORE,"readwrite");tx.objectStore(IDB_STORE).put(json,"cms");}catch(e){}});}
+function idbLoad(cb){
+idbOpen(function(db){if(!db){cb(null);return;}
+try{var tx=db.transaction(IDB_STORE,"readonly");var rq=tx.objectStore(IDB_STORE).get("cms");
+rq.onsuccess=function(){cb(rq.result||null);};rq.onerror=function(){cb(null);};}catch(e){cb(null);}});}
+function rawAltOf(url){
+if(typeof url!=="string"||url.indexOf(SITE_URL)!==0)return null;
+var clean=url.slice(SITE_URL.length).split("?")[0];
+return RAW_URL+clean+"?cb="+Date.now();}
+function attachImgWithFallback(im,url,missingMsg){
+var triedRaw=false;
+im.onload=function(){im.classList.add("loaded");};
+im.onerror=function(){
+var alt=rawAltOf(url);
+if(!triedRaw&&alt){triedRaw=true;im.src=alt;}
+else if(missingMsg){im.replaceWith(window.__pnMakeMissing(missingMsg));}};
+im.src=url;}
+function persist(){lastJson=JSON.stringify(C);idbSave(lastJson);try{localStorage.setItem(CMSKEY,lastJson)}catch(e){/* quota: IndexedDB keeps large local uploads */}}
 function uidFor(item){var img=item.querySelector("img,video");var s=img&&img.getAttribute("src");return s||"u"+Math.random();}
 window.__pnUidOf=uidFor;
 
@@ -1634,11 +1686,14 @@ lu.forEach(function(it){
 if(it.uid&&!ru.some(function(x){return x.uid===it.uid}))ru.push(it);
 else if(!it.uid)ru.push(it);});
 });
-if(C.portrait&&C.portrait.indexOf("data:")===0&&!r.portrait)r.portrait=C.portrait;
+if(C.portrait&&C.portrait.indexOf("data:")===0)r.portrait=C.portrait;
 C=normalizeState(r);persist();}
 
 /* ================= GIT BLOBS API UPLOAD (100MB per file) ================= */
-function ghB64(str){return btoa(unescape(encodeURIComponent(str)))}
+function ghB64(str){
+var bytes=new TextEncoder().encode(str),bin="",chunk=0x8000;
+for(var i=0;i<bytes.length;i+=chunk){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));}
+return btoa(bin);}
 function ghCreateBlob(b64){
 return fetch(API+"/git/blobs",{method:"POST",headers:ghHeaders(),
 body:JSON.stringify({content:b64,encoding:"base64"})})
@@ -1668,16 +1723,23 @@ return fetch(API+"/git/refs/heads/"+GH.branch,{method:"PATCH",headers:ghHeaders(
 body:JSON.stringify({sha:sha,force:false})})
 .then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status))});return r.json();});}
 function ghPush(msg){
-if(!TOKEN){toast2("⚠️ GitHub Token छैन — 🔑 बटनबाट Token राख्नुहोस् (पहिले लोकल मात्र सेभ)");return Promise.resolve();}
+if(!TOKEN){persist();toast2("⚠️ GitHub Token छैन — लोकलमा सेभ भयो। सब device मा देखाउन 🔑 बटनबाट Token राख्नुहोस्।");return Promise.resolve();}
 var entries=[];
+function mimeExt(mime,fallback){
+var raw=((mime||"").split("/")[1]||fallback||"bin").split("+")[0].toLowerCase();
+if(raw==="jpeg")return "jpg";
+if(raw==="mpeg")return "mp3";
+if(raw==="quicktime")return "mov";
+if(raw==="x-matroska")return "mkv";
+if(raw==="x-msvideo")return "avi";
+return raw.replace(/[^a-z0-9]/g,"")||fallback||"bin";}
 function dataOf(item,kind){
 var d=kind==="video"?item.vid:(kind==="audio"?item.url:(item.data||item.img||item.url));
 if(!d||d.indexOf("data:")!==0)return null;
 var m=d.match(/^data:([^;]+);base64,(.*)$/);if(!m)return null;
 /* v8: GitHub hard limit guard (~95MB safe) */
 if(m[2].length>95*1024*1024*4/3){toast2("⚠️ फाइल धेरै ठूलो छ (100MB भन्दा माथि) — सानो फाइल प्रयोग गर्नुहोस्");return null;}
-var ext=(m[1].split("/")[1]||"bin").split("+")[0].replace("jpeg","jpg");
-if(kind==="audio"&&ext==="mpeg")ext="mp3";
+var ext=mimeExt(m[1],kind==="image"?"jpg":(kind==="video"?"mp4":(kind==="audio"?"mp3":"bin")));
 if(kind==="file"){var nm=(item.name||"file").toLowerCase().match(/\.([a-z0-9]+)$/);if(nm)ext=nm[1];}
 if(!item.uid)item.uid=kind.charAt(0)+Date.now()+Math.floor(Math.random()*1e5);
 return {b64:m[2],path:GH.mediaDir+"/"+item.uid+"."+ext,kind:kind,item:item};}
@@ -1689,9 +1751,12 @@ C.files.forEach(function(f){var d=dataOf(f,"file");if(d)tasks.push(d);});
 C.spot.forEach(function(p){if(p&&p.src&&p.src.indexOf("data:")===0){
 var m=p.src.match(/^data:([^;]+);base64,(.*)$/);if(m){
 if(!p.uid)p.uid="s"+Date.now()+Math.floor(Math.random()*1e5);
-tasks.push({b64:m[2],path:"media/spot-"+p.uid+".jpg",kind:"spot",item:p});}}});
+var sext=mimeExt(m[1],"jpg");
+tasks.push({b64:m[2],path:GH.mediaDir+"/spot-"+p.uid+"."+sext,kind:"spot",item:p});}}});
 if(C.portrait&&C.portrait.indexOf("data:")===0){
-var pm=C.portrait.match(/^data:([^;]+);base64,(.*)$/);if(pm)tasks.push({b64:pm[2],path:"media/portrait.jpg",kind:"portrait",item:null});}
+var pm=C.portrait.match(/^data:([^;]+);base64,(.*)$/);if(pm){
+var pext=mimeExt(pm[1],"jpg");
+tasks.push({b64:pm[2],path:GH.mediaDir+"/portrait-"+Date.now()+"."+pext,kind:"portrait",item:null});}}
 var total=tasks.length,done=0,failed=[];
 var seq=tasks.reduce(function(p,t){
 return p.then(function(){
@@ -1703,14 +1768,24 @@ else if(t.kind==="video"){t.item.vid=SITE_URL+t.path;delete t.item.data;}
 else if(t.kind==="audio"){t.item.url=SITE_URL+t.path;delete t.item.data;}
 else if(t.kind==="file"){t.item.url=SITE_URL+t.path;delete t.item.data;}
 else if(t.kind==="spot"){t.item.src=SITE_URL+t.path;}
+else if(t.kind==="portrait"){C.portrait=SITE_URL+t.path;}
 done++;});
 }).catch(function(e){failed.push(t.path+" ("+e.message+")");done++;});
 },Promise.resolve());
 pendingSync=true;
 toast2(total?"☁️ GitHub मा अपलोड हुँदैछ… 0/"+total:"☁️ GitHub मा सेभ हुँदैछ…");
-var contentB64=ghB64(JSON.stringify(C));
 return seq.then(function(){
-entries.push({path:GH.contentPath,content:contentB64});
+/* Build clean remote content.json AFTER media URLs are updated — never commit giant failed base64 strings */
+var cleanRemote=JSON.parse(JSON.stringify(C));
+cleanRemote.ex=(cleanRemote.ex||[]).filter(function(x){return !isLocalData(x);});
+cleanRemote.vExtra=(cleanRemote.vExtra||[]).filter(function(x){return !isLocalData(x);});
+cleanRemote.audios=(cleanRemote.audios||[]).filter(function(x){return !isLocalData(x);});
+cleanRemote.files=(cleanRemote.files||[]).filter(function(x){return !isLocalData(x);});
+cleanRemote.spot=(cleanRemote.spot||[]).filter(function(x){return !isLocalData(x);});
+if(cleanRemote.portrait&&cleanRemote.portrait.indexOf("data:")===0)cleanRemote.portrait=null;
+var contentJsonStr=JSON.stringify(cleanRemote);
+return ghCreateBlob(ghB64(contentJsonStr)).then(function(contentSha){
+entries.push({path:GH.contentPath,sha:contentSha});
 return ghHead().then(function(head){
 return ghCommitInfo(head).then(function(baseTree){
 return ghCreateTree(baseTree,entries).then(function(tree){
@@ -1720,14 +1795,19 @@ persist();
 pendingSync=false;
 var ok="✅ GitHub मा सेभ भयो · commit "+cm.sha.slice(0,7)+" — सबै device मा आफैँ देखिन्छ 🌍";
 if(failed.length)ok="⚠️ सेभ भयो, तर "+failed.length+" फाइल फेल: "+failed[0];
-toast2(ok,!failed.length);});});});});});})
-.catch(function(e){pendingSync=false;toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस् (Contents: Read and Write चाहिन्छ)");});}
+toast2(ok,!failed.length);});});});});});});})
+.catch(function(e){pendingSync=false;persist();toast2("⚠️ Sync फेल: "+e.message+" — 🔑 Token जाँच्नुहोस् (Contents: Read and Write चाहिन्छ)");});}
 function save(msg){saveQ=saveQ.then(function(){return ghPush(msg)}).catch(function(){});return saveQ;}
 function fetchContent(){
+function parseJsonResp(r){
+if(!r||!r.ok||r.status===404)return Promise.reject();
+var ct=(r.headers&&r.headers.get("content-type"))||"";
+if(ct.indexOf("html")>-1)return Promise.reject();
+return r.json();}
 return fetch(RAW_URL+GH.contentPath+"?cb="+Date.now())
-.then(function(r){return r.ok&&r.status!==404?r.json():Promise.reject()})
+.then(parseJsonResp)
 .catch(function(){
-return fetch(GH.contentPath+"?cb="+Date.now()).then(function(r){return r.ok?r.json():null});});}
+return fetch(GH.contentPath+"?cb="+Date.now()).then(parseJsonResp).catch(function(){return null;});});}
 /* v8: loadRemote merges instead of overwriting — uploads never disappear */
 function loadRemote(){
 return fetchContent().then(function(s){
@@ -1758,10 +1838,10 @@ if(ex){
 if(h&&ex.head!=null&&h.textContent!==ex.head)h.textContent=ex.head;
 if(b&&ex.body!=null&&b.textContent!==ex.body)b.textContent=ex.body;}
 var cap=it.querySelector(".vid-cap");
-if(cap&&C.caps[uid]!=null)cap.childNodes[0].nodeValue=C.caps[uid];
+if(cap&&cap.childNodes[0]&&C.caps[uid]!=null)cap.childNodes[0].nodeValue=C.caps[uid];
 });
-$$(".g-item").forEach(function(it){if(C.gDel.indexOf(uidFor(it))>-1)it.remove();});
-$$(".vid-card").forEach(function(it){if(C.vDel.indexOf(uidFor(it))>-1)it.remove();});
+$(".g-item").forEach(function(it){if(C.gDel.indexOf(it.dataset.uid||uidFor(it))>-1)it.remove();});
+$(".vid-card").forEach(function(it){if(C.vDel.indexOf(it.dataset.uid||uidFor(it))>-1)it.remove();});
 if(isAdmin)decorateAdmin();
 window.__pnLiveApplied=Date.now();}
 function pollRemote(){
@@ -1824,9 +1904,10 @@ b.addEventListener("click",function(){if(!isAdmin)openLogin();});acts.insertBefo
 
 /* ---- media detail (headline + body) modal ---- */
 var metaBk=$("#metaBk"),metaCb=null;
-function openMeta(title,defHead,defBody,cb){
+function openMeta(title,defHead,defBody,cb,headPh){
 $("#mmTitle").textContent=title;
 $("#mmHead").value=defHead||"";$("#mmBody").value=defBody||"";
+$("#mmHead").placeholder=headPh||"जस्तै: नयाँ सडक उद्घाटन";
 metaCb=cb;metaBk.classList.add("open");
 setTimeout(function(){$("#mmHead").focus()},120);}
 function closeMeta(){metaBk.classList.remove("open");metaCb=null;}
@@ -1836,6 +1917,7 @@ $("#mmOk").addEventListener("click",function(){
 var h=$("#mmHead").value.trim(),b=$("#mmBody").value.trim();
 closeMeta();if(metaCb)metaCb(h,b);});
 metaBk.addEventListener("click",function(e){if(e.target===metaBk)closeMeta();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&metaBk.classList.contains("open"))closeMeta();});
 
 /* ---- delete confirmation WITH image preview ---- */
 var delBk=$("#delConfirm"),delCb=null;
@@ -1867,7 +1949,7 @@ $$("[data-i18n]").forEach(function(el){
 if(el.isContentEditable)return;
 var k=el.dataset.i18n;
 if(o[k]!=null){if(el.dataset.i18nHtml)el.innerHTML=o[k];else el.textContent=o[k];}});
-if(C.portrait){var pi=$(".portrait img");if(pi)pi.src=C.portrait;}}
+if(C.portrait){var pi=$(".portrait img");if(pi&&pi.src!==C.portrait){pi.dataset.customPortrait="1";var pTried=false;pi.onerror=function(){var alt=rawAltOf(C.portrait);if(!pTried&&alt){pTried=true;pi.src=alt;}};pi.src=C.portrait;}}}
 applyOvr();
 new MutationObserver(applyOvr).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
@@ -1913,14 +1995,15 @@ persist();
 queueSave("✅ अपडेट सफल — सेभ भयो");return;}
 var slide=(el.closest)?el.closest(".slide"):null;
 if(slide&&field!=null){
-var idx=$$("#slides .slide").indexOf(slide);
-if(idx>-1&&C.spot[idx]){
-C.spot[idx][field==="head"?"head":"body"]=el.textContent;
+var suid=slide.dataset.spotUid;
+if(suid){
+C.spot.forEach(function(p){if(p&&p.uid===suid)p[field==="head"?"head":"body"]=el.textContent;});
 persist();
 queueSave("✅ Slide टेक्स्ट सेभ भयो");}return;}
 var fc=(el.closest)?el.closest(".file-card"):null;
 if(fc&&fc.dataset.fuid){
-C.files.forEach(function(f){if(f.uid===fc.dataset.fuid){f.head=el.textContent;}});
+var isCap=el.classList&&el.classList.contains("fcap");
+C.files.forEach(function(f){if(f.uid===fc.dataset.fuid){f[isCap?"body":"head"]=el.textContent;}});
 persist();
 queueSave("✅ फाइल क्याप्सन सेभ भयो");}}
 document.addEventListener("input",function(e){
@@ -1935,9 +2018,17 @@ audio:"audio/*,.mp3,.wav,.m4a,.aac,.flac,.opus,.ogg",file:"*/*"};
 var MAX_BYTES=100*1024*1024; /* GitHub hard limit */
 function pickFile(cb,accept){
 var inp=document.createElement("input");inp.type="file";inp.accept=accept||"image/*";
-inp.onchange=function(){var f=inp.files[0];if(!f)return;
-if(f.size>MAX_BYTES){toast2("⚠️ ফাইল "+(Math.round(f.size/1048576))+"MB छ — GitHub को सीमा 100MB हो। सानो फाइल रोज्नुहोस्।");return;}
-var r=new FileReader();r.onload=function(){cb(r.result,f)};r.readAsDataURL(f);};
+inp.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0";
+document.body.appendChild(inp);
+function cleanup(){if(inp.parentNode)inp.parentNode.removeChild(inp);}
+inp.onchange=function(){
+var f=inp.files&&inp.files[0];cleanup();if(!f)return;
+if(f.size>MAX_BYTES){toast2("⚠️ फाइल "+(Math.round(f.size/1048576))+"MB छ — GitHub को सीमा 100MB हो। सानो फाइल रोज्नुहोस्।");return;}
+var r=new FileReader();
+r.onerror=function(){toast2("⚠️ फाइल पढ्न सकिएन — फेरि प्रयास गर्नुहोस्।");};
+r.onload=function(){cb(r.result,f);};
+r.readAsDataURL(f);};
+inp.addEventListener("cancel",cleanup);
 inp.click();}
 function addFbShare(node,label,imgGetter){
 var s=document.createElement("button");s.className="fb-share";s.textContent="📘";s.title="Share on Facebook";
@@ -1947,14 +2038,17 @@ node.appendChild(s);}
 function buildItem(src,label,body,uid){
 var f=document.createElement("figure");f.className="g-item reveal in";f.tabIndex=0;f.dataset.uid=uid;
 f.setAttribute("role","button");f.setAttribute("aria-label",label||"फोटो");
-var im=document.createElement("img");im.src=src;im.alt=label||"फोटो";im.loading="lazy";f.appendChild(im);
+var im=document.createElement("img");im.alt=label||"फोटो";im.loading="lazy";im.className="fadein";
+attachImgWithFallback(im,src,"फोटो deploy हुँदैछ — छिट्टै आउनेछ");f.appendChild(im);
 var z=document.createElement("span");z.className="zoom";z.textContent="⤢";f.appendChild(z);
 var cap=window.__pnCapWrap(label,body,true);f.appendChild(cap);
 addFbShare(f,label,function(){return window.__pnImgSrcOf(f);});
 f.addEventListener("click",function(){
-$("#lbMedia").replaceChildren();var big=document.createElement("img");big.src=src;big.alt=label||"";
+if(window.__pnClearLbList)window.__pnClearLbList();
+$("#lbMedia").replaceChildren();var big=document.createElement("img");big.alt=label||"";
+attachImgWithFallback(big,im.currentSrc||src,"फोटो लोड हुन सकेन");
 $("#lbMedia").appendChild(big);
-$("#lbMedia").dataset.imgSrc=src;
+$("#lbMedia").dataset.imgSrc=im.currentSrc||src;
 $("#lbCap").textContent=label||"";
 $("#lbBody").textContent=body||"";
 $("#lbBody").style.display=body?"":"none";
@@ -2004,7 +2098,8 @@ if(document.querySelector('[data-uid="'+v.uid+'"]'))return;
 var card=document.createElement("figure");card.className="vid-card reveal in";card.dataset.uid=v.uid;
 var vid=document.createElement("video");vid.muted=true;vid.loop=true;vid.playsInline=true;
 vid.setAttribute("playsinline","");vid.preload="metadata";vid.controls=false;card.appendChild(vid);
-attachVideoWithFallback(vid,[v.vid],"भिडियो अझै deploy हुँदैछ — २ मिनेटपछि refresh गर्नुहोस्");
+var vList=[v.vid],vRaw=rawAltOf(v.vid);if(vRaw)vList.push(vRaw);
+attachVideoWithFallback(vid,vList,"भिडियो अझै deploy हुँदैछ — २ मिनेटपछि refresh गर्नुहोस्");
 var tag=document.createElement("span");tag.className="vid-tag";tag.innerHTML='<span class="rec"></span>🎬 भिडियो';card.appendChild(tag);
 var play=document.createElement("div");play.className="vid-play";play.innerHTML="<span>▶</span>";card.appendChild(play);
 var mute=document.createElement("span");mute.className="mute-badge";mute.textContent="🔇 Muted — click for sound";
@@ -2062,18 +2157,19 @@ var box=$("#fileGrid");if(!box)return;
 if(document.querySelector('[data-fuid="'+f.uid+'"]'))return;
 var e=extOf(f.name);
 var card=document.createElement("div");card.className="file-card glass reveal in";card.dataset.fuid=f.uid;
-card.innerHTML='<div class="fx '+extBadgeCls(e)+'">'+e.toUpperCase().slice(0,4)+'</div>'+
-'<div class="fname"></div>'+
-'<div class="fsize">'+(f.size?fmtSize(f.size)+" · ":"")+"."+(e)+'</div>'+
-'<div class="fcap"></div>'+
-'<div class="factions">'+
-'<a class="fa-open" href="'+f.url+'" target="_blank" rel="noopener">👁️ खोल्नुहोस्</a>'+
-'<a class="fa-dl" href="'+f.url+'" download="'+(f.name||"file")+'">⬇️ डाउनलोड</a></div>';
-card.querySelector(".fname").textContent=f.head||f.name;
-card.querySelector(".fcap").textContent=f.body||"";
+var fxEl=document.createElement("div");fxEl.className="fx "+extBadgeCls(e);fxEl.textContent=e.toUpperCase().slice(0,4);
+var fnEl=document.createElement("div");fnEl.className="fname";fnEl.textContent=f.head||f.name;
+var fsEl=document.createElement("div");fsEl.className="fsize";fsEl.textContent=(f.size?fmtSize(f.size)+" · ":"")+"."+e;
+var fcEl=document.createElement("div");fcEl.className="fcap";fcEl.textContent=f.body||"";
+var faEl=document.createElement("div");faEl.className="factions";
+var aOpen=document.createElement("a");aOpen.className="fa-open";aOpen.href=f.url;aOpen.target="_blank";aOpen.rel="noopener";aOpen.textContent="👁️ खोल्नुहोस्";
+var aDl=document.createElement("a");aDl.className="fa-dl";aDl.href=f.url;aDl.setAttribute("download",f.name||"file");aDl.textContent="⬇️ डाउनलोड";
+faEl.appendChild(aOpen);faEl.appendChild(aDl);
+card.appendChild(fxEl);card.appendChild(fnEl);card.appendChild(fsEl);card.appendChild(fcEl);card.appendChild(faEl);
 card.addEventListener("click",function(ev){
 if(ev.target.closest("a")||ev.target.closest(".adm-del"))return;
 if(e==="pdf"){
+if(window.__pnClearLbList)window.__pnClearLbList();
 $("#lbMedia").replaceChildren();
 var fr=document.createElement("iframe");fr.src=f.url;$("#lbMedia").appendChild(fr);
 $("#lbCap").textContent=f.head||f.name;$("#lbBody").textContent=f.body||"";
@@ -2154,8 +2250,14 @@ ag.appendChild(ada);}
 var pi=$(".portrait");
 if(pi&&!pi.dataset.adm){
 pi.dataset.adm="1";pi.style.cursor="pointer";pi.title="क्लिक गरेर फोटो बदल्नुहोस्";
-pi.addEventListener("click",function(){pickFile(function(dataURL){
-C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;save("✅ प्रोफाइल फोटो बदलियो — सेभ भयो");});});}}
+pi.addEventListener("click",function(){if(!isAdmin)return;pickFile(function(dataURL){
+C.portrait=dataURL;var im=$(".portrait img");if(im){im.src=dataURL;im.dataset.customPortrait="1";}persist();save("✅ प्रोफाइल फोटो बदलियो — सेभ भयो");});});}}
+window.__pnDecorateNew=function(it){
+if(!isAdmin||!it)return;
+if(!it.querySelector(".adm-del"))addDelBtn(it,it.classList.contains("vid-card")?C.vDel:C.gDel,function(uid){
+var i=C.ex.map(function(x){return x.uid}).indexOf(uid);if(i>-1)C.ex.splice(i,1);
+var j=C.vExtra.map(function(x){return x.uid}).indexOf(uid);if(j>-1)C.vExtra.splice(j,1);});
+if(editMode){it.querySelectorAll(".g-head,.g-body").forEach(function(el){el.setAttribute("contenteditable","true");el.spellcheck=false;el.lang="ne";});}};
 
 /* ---- slider: unlimited photos, per-slide head/body, thumbnail preview strip ----
 v8: admin delete cross on ALL slides (built-in too, tracked in C.spotDelB) ---- */
@@ -2196,9 +2298,9 @@ im.onerror=function(){ci++;if(ci<srcList.length)this.src=d.src+srcList[ci];
 else this.replaceWith(window.__pnMakeMissing("फोटो फेला परेन — "+d.src+".jpg राख्नुहोस्"));};
 im.src=d.src+srcList[0];f.appendChild(im);
 }else{
-var im2=document.createElement("img");im2.src=d.p.src;im2.alt=d.p.head||d.head;im2.loading="lazy";
-im2.className="fadein";im2.onload=function(){this.classList.add("loaded")};
-im2.onerror=function(){this.replaceWith(window.__pnMakeMissing("स्लाइड फोटो deploy हुँदैछ — छिट्टै आउनेछ"))};
+f.dataset.spotUid=d.p.uid||"";
+var im2=document.createElement("img");im2.alt=d.p.head||d.head;im2.loading="lazy";im2.className="fadein";
+attachImgWithFallback(im2,d.p.src,"स्लाइड फोटो deploy हुँदैछ — छिट्टै आउनेछ");
 f.appendChild(im2);}
 var txt=document.createElement("div");txt.className="slide-text";
 var h=document.createElement("div");h.className="g-head";h.textContent=d.p?(d.p.head||d.head):d.head;txt.appendChild(h);
@@ -2223,8 +2325,9 @@ var tlist=[".jpg",".jpeg",".jfif",".png"],tci=0;
 ti.onerror=function(){tci++;if(tci<tlist.length)ti.src=d.src+tlist[tci];else ti.style.display="none";};
 ti.src=d.src+tlist[0];
 }else{
-ti.src=d.p.src;
-ti.onerror=function(){this.style.display="none"};}
+var tTriedRaw=false;
+ti.onerror=function(){var alt=rawAltOf(d.p.src);if(!tTriedRaw&&alt){tTriedRaw=true;this.src=alt;}else this.style.display="none";};
+ti.src=d.p.src;}
 th.appendChild(ti);
 var tn=document.createElement("span");tn.className="tnum";tn.textContent=(i+1);th.appendChild(tn);
 var ar=document.createElement("span");ar.className="arrow-ind";ar.textContent="▶";th.appendChild(ar);
@@ -2239,6 +2342,7 @@ thumbsBox.appendChild(th);}}
 var DUR=5000,idx=0,timer;
 function go(i){
 var n=slideCount();
+if(!n){idx=0;return;}
 idx=(i%n+n)%n;
 slidesBox.style.transform="translateX(-"+idx*100+"%)";
 $$("#sDots button").forEach(function(d,j){d.classList.toggle("on",j===idx);d.setAttribute("aria-selected",j===idx)});
@@ -2300,7 +2404,27 @@ if(h&&ex.head!=null&&!h.dataset.capped){h.dataset.capped="1";h.textContent=ex.he
 if(b&&ex.body!=null&&!b.dataset.capped){b.dataset.capped="1";b.textContent=ex.body;}}
 });
 if(isAdmin)decorateAdmin();}
+idbLoad(function(savedStr){
+if(savedStr){
+try{
+var idbState=normalizeState(defaults(JSON.parse(savedStr)));
+var hasLocalUploads=(idbState.ex||[]).some(isLocalData)||(idbState.vExtra||[]).some(isLocalData)||(idbState.files||[]).some(isLocalData)||(idbState.audios||[]).some(isLocalData)||(idbState.spot||[]).some(isLocalData)||(idbState.portrait&&idbState.portrait.indexOf("data:")===0);
+if(hasLocalUploads||savedStr.length>lastJson.length){
+["ex","vExtra","files","audios","spot"].forEach(function(k){
+var lu=(idbState[k]||[]).filter(isLocalData);
+var cur=C[k]||[];
+lu.forEach(function(it){if(!it.uid||!cur.some(function(x){return x.uid===it.uid}))cur.push(it);});
+C[k]=cur;
+});
+if(idbState.portrait&&idbState.portrait.indexOf("data:")===0)C.portrait=idbState.portrait;
+if(savedStr.length>lastJson.length&&!hasLocalUploads){C=idbState;}
+lastJson=JSON.stringify(C);
+applyStored();
+}
+}catch(e){}
+}
 loadRemote().then(function(){applyStored();});
+});
 setTimeout(applyStored,400);
 addEventListener("load",applyStored);
 
@@ -2308,7 +2432,8 @@ addEventListener("load",applyStored);
 $("#abEdit").addEventListener("click",function(){setTextEdit(!editMode);});
 $("#abProfile").addEventListener("click",function(){
 pickFile(function(dataURL){
-C.portrait=dataURL;var im=$(".portrait img");if(im)im.src=dataURL;
+C.portrait=dataURL;var im=$(".portrait img");if(im){im.src=dataURL;im.dataset.customPortrait="1";}
+persist();
 save("✅ Profile Picture अपडेट भयो — विश्वभर sync हुँदैछ");});});
 $("#abPhoto").addEventListener("click",function(){
 pickFile(function(dataURL,file){
@@ -2333,20 +2458,20 @@ var it={uid:uid,name:file.name,size:file.size,url:dataURL,head:head,body:body};
 C.files.push(it);persist();appendFile(it);save("✅ फाइल थपियो — सेभ भयो");});},MEDIA_ACCEPT.file);});
 $("#abSpot").addEventListener("click",function(){
 /* v8.2: prompt() sandbox मा अवरुद्ध हुन्थ्यो — अब दुवै काम एकै modal मा */
-openMeta("🖼️ Slide व्यवस्थापन","नयाँ slide को headline लेख्नुहोस् — खाली छोडे त्यो slide थपिँदैन","",
+openMeta("🖼️ Slide व्यवस्थापन","","",
 function(head,body){
 if(!head.trim()){toast2("⚠️ headline खाली — slide थपिएन (सम्पादन गर्न slide नै चलाएर '⤢' खोल्नुहोस्)");return;}
 pickFile(function(dataURL,file){
 C.spot.push({uid:"s"+Date.now(),src:dataURL,head:head.trim(),body:body||""});
 persist();
-buildSlides();go(C.spot.length-1);resetAuto();
-save("✅ Slider मा नयाँ फोटो थपियो — विश्वभर sync हुँदैछ");},"image/*");});
+buildSlides();go(slideCount()-1);resetAuto();
+save("✅ Slider मा नयाँ फोटो थपियो — विश्वभर sync हुँदैछ");},"image/*");},"नयाँ slide को headline लेख्नुहोस्");
 });
 $("#abFb").addEventListener("click",function(){
 /* v8.2: prompt() हटाइयो — openMeta modal प्रयोग */
-openMeta("📘 Facebook Page URL","https://facebook.com/तपाईंको-पेज","",function(head,body){
-if(head.trim()){C.fbPage=head.trim();save("✅ FB Page अपडेट भयो");}
-else toast2("⚠️ URL खाली — केही बदलिएन");});
+openMeta("📘 Facebook Page URL",C.fbPage||"","",function(head,body){
+if(head.trim()){C.fbPage=head.trim();persist();save("✅ FB Page अपडेट भयो");}
+else toast2("⚠️ URL खाली — केही बदलिएन");},"https://facebook.com/तपाईंको-पेज");
 });
 $("#abExport").addEventListener("click",function(){
 var blob=new Blob([JSON.stringify(C,null,1)],{type:"application/json"});
@@ -2507,7 +2632,7 @@ const B_BODIES = [
   "नगरमा शान्ति, सुव्यवस्था र सुरक्षित वातावरण कायम राख्न स्थानीय सरकार र सुरक्षा निकायबीचको निरन्तर संवाद तथा प्रत्यक्ष समन्वय अत्यन्तै महत्वपूर्ण हुन्छ। महालक्ष्मी नगरपालिका, धनकुटाका नगर प्रमुख परशुराम नेपालले सुरक्षा निकायका उच्च व्यक्तित्वहरूसँग प्रत्यक्ष भेटघाट गर्नुभएको छ। उक्त भेटघाटका क्रममा नगरको समग्र शान्ति सुरक्षाको अवस्था, नागरिक सुरक्षाका प्राथमिकता, विपद् व्यवस्थापनमा संयुक्त प्रतिकार्य तथा स्थानीय प्रशासन र सुरक्षा निकायबीचको आपसी सहकार्यलाई अझ सुदृढ बनाउने विषयमा महत्वपूर्ण विचार–विमर्श भएको छ। सुरक्षित र मर्यादित समाज निर्माणका लागि नगरपालिका सधैं सकारात्मक समन्वयका साथ अघि बढ्न प्रतिबद्ध रहेको सन्देश यस भेटले प्रवाह गरेको छ।",
   "स्थानीय विकास, सामाजिक सद्भाव र नागरिकसँगको आत्मीय सम्बन्ध सुदृढ बनाउन जनप्रतिनिधिको सक्रिय उपस्थिति अत्यन्तै महत्वपूर्ण हुन्छ। महालक्ष्मी नगरपालिका, धनकुटाका नगर प्रमुख परशुराम नेपालले विभिन्न स्थानीय तथा औपचारिक कार्यक्रममा सहभागी भई नागरिक, सरोकारवाला तथा आयोजकहरूसँग प्रत्यक्ष संवाद र सहकार्य गर्नुभएको छ। समुदायका वास्तविक आवश्यकता, सुझाव र आकाङ्क्षाहरूलाई नजिकबाट सुन्दै विकास, सुशासन र जनहितका कार्यहरूलाई अझ प्रभावकारी बनाउने नगरपालिकाको निरन्तर प्रतिबद्धतालाई यस सक्रिय सहभागिताले थप उजागर गरेको छ।",
   "नागरिकको जीउधनको सुरक्षा, शान्ति सुव्यवस्था र सुरक्षित वातावरण निर्माणका लागि स्थानीय सरकार र नेपाल प्रहरीबीचको प्रत्यक्ष समन्वय तथा सहकार्य अपरिहार्य हुन्छ। महालक्ष्मी नगरपालिका, धनकुटाका नगर प्रमुख परशुराम नेपालले नेपाल प्रहरीसँग प्रत्यक्ष सुरक्षा योजना का विषयमा विशेष छलफल गर्नुभएको छ। उक्त बैठकमा नगरका मुख्य बजार, संवेदनशील क्षेत्र तथा सार्वजनिक स्थलहरूमा सुरक्षा सतर्कता बढाउने, अपराध तथा सामाजिक विकृति नियन्त्रणमा संयुक्त अभियान चलाउने, विपद् व्यवस्थापनमा तत्काल प्रतिकार्य गर्ने र स्थानीय प्रशासन तथा प्रहरीबीचको सूचना आदान–प्रदानलाई अझ प्रभावकारी बनाउने विषयमा महत्वपूर्ण निष्कर्ष निकालिएको छ।",
-  "स्वच्छ वातावरण, जनस्वास्थ्य र सुन्दर नगर निर्माणका लागि स्थानीय सरकार तथा नागरिकको साझा दायित्व अपरिहार्य हुन्छ। महालक्ष्मी नगरपालिका, धनकुटाका नगर प्रमुख परशुराम नेपालको नेतृत्व तथा सक्रिय सहभागितामा नगर सरसफाइ कार्यक्रम सञ्चालन गरिएको छ। मुख्य बजार क्षेत्र, सडक किनार तथा सार्वजनिक स्थलहरूको सरसफाइसँगै फोहोरमैलाको उचित व्यवस्थापन र प्लास्टिक न्यूनीकरणका विषयमा स्थानीय बासिन्दाहरूमा सकारात्मक सन्देश प्रवाह गरिएको छ। "स्वच्छ नगर, स्वस्थ नागरिक को अभियानलाई सफल बनाउन नगरपालिका सधैं अग्रसर रहने र यस्ता रचनात्मक कार्यमा सम्पूर्ण नगरवासीको निरन्तर सहकार्य अपेक्षित रहेको सन्देश यस कार्यक्रमले दिएको छ।",
+  "स्वच्छ वातावरण, जनस्वास्थ्य र सुन्दर नगर निर्माणका लागि स्थानीय सरकार तथा नागरिकको साझा दायित्व अपरिहार्य हुन्छ। महालक्ष्मी नगरपालिका, धनकुटाका नगर प्रमुख परशुराम नेपालको नेतृत्व तथा सक्रिय सहभागितामा नगर सरसफाइ कार्यक्रम सञ्चालन गरिएको छ। मुख्य बजार क्षेत्र, सडक किनार तथा सार्वजनिक स्थलहरूको सरसफाइसँगै फोहोरमैलाको उचित व्यवस्थापन र प्लास्टिक न्यूनीकरणका विषयमा स्थानीय बासिन्दाहरूमा सकारात्मक सन्देश प्रवाह गरिएको छ। \"स्वच्छ नगर, स्वस्थ नागरिक\" को अभियानलाई सफल बनाउन नगरपालिका सधैं अग्रसर रहने र यस्ता रचनात्मक कार्यमा सम्पूर्ण नगरवासीको निरन्तर सहकार्य अपेक्षित रहेको सन्देश यस कार्यक्रमले दिएको छ।",
   "प्रभावकारी सेवा प्रवाह, नेतृत्व विकास र दिगो सामाजिक प्रगतिका लागि निरन्तर सिकाइ तथा सीप अभिवृद्धि अत्यन्तै आवश्यक हुन्छ। महालक्ष्मी नगरपालिका, धनकुटाका नगर प्रमुख परशुराम नेपालको सहभागिता तथा शुभेच्छासहित जिल्ला स्तरीय तालिम कार्यक्रम सम्पन्न भएको छ। जिल्लाभरका विभिन्न स्थानीय तह र सरोकारवाला निकायका प्रतिनिधिहरू सहभागी यस तालिमले कार्यक्षमता वृद्धि, नीतिगत स्पष्टता, आपसी अनुभव आदान–प्रदान र संस्थागत समन्वयलाई अझ सुदृढ बनाउने अपेक्षा गरिएको छ। दक्ष जनशक्ति र सशक्त नेतृत्वमार्फत नगरको विकास र सुशासनलाई थप प्रभावकारी बनाउने प्रतिबद्धता यस अवसरले व्यक्त गरेको छ।",
   "मानव जीवनको सबैभन्दा ठूलो सम्पत्ति स्वास्थ्य हो, र नागरिकको आधारभूत स्वास्थ्य सेवामा सहज पहुँच सुनिश्चित गर्नु स्थानीय सरकारको प्रमुख दायित्व हो। महालक्ष्मी नगरपालिका, धनकुटाका नगर प्रमुख परशुराम नेपालले नगरवासीको स्वास्थ्य अवस्था र स्वास्थ्य सेवाको गुणस्तरप्रति विशेष चिन्ता तथा चासो व्यक्त गर्नुभएको छ। स्वास्थ्य संस्थाहरूको सुदृढीकरण, औषधि तथा उपकरणको पर्याप्त उपलब्धता, आमा–शिशु स्वास्थ्य, ज्येष्ठ नागरिकहरूको स्वास्थ्य परीक्षण र जनचेतनामूलक कार्यक्रमहरूलाई अझ प्रभावकारी बनाउन नगरपालिका निरन्तर सक्रिय रहेको छ। प्रत्येक नागरिकलाई समयमै र भरपर्दो स्वास्थ्य सेवा उपलब्ध गराई स्वस्थ समाज निर्माण गर्ने दृढ सङ्कल्प यस पहलले स्पष्ट पारेको छ।",
   "गुणस्तरीय र समावेशी शिक्षा नै समृद्ध नगर तथा सक्षम नागरिक निर्माणको मूल आधार हो। महालक्ष्मी नगरपालिका, धनकुटाका नगर प्रमुख परशुराम नेपालले अनिवार्य आधारभूत शिक्षा को प्रभावकारी कार्यान्वयनमा विशेष जोड दिँदै प्रत्येक बालबालिकालाई विद्यालयको पहुँचमा ल्याउने र टिकाइराख्ने प्रतिबद्धता व्यक्त गर्नुभएको छ। सामुदायिक विद्यालयहरूको भौतिक पूर्वाधार सुधार, शिक्षक तथा प्रविधिमैत्री सिकाइ, छात्रवृत्ति तथा अभिभावक सचेतना कार्यक्रमहरूलाई अझ व्यवस्थित बनाउँदै नगरलाई पूर्ण आधारभूत शिक्षाको लक्ष्यतर्फ अघि बढाउने नगरपालिकाको निरन्तर प्रयासलाई यस पहलले थप बल पुर्‍याएको छ।",
@@ -2649,6 +2774,7 @@ const open=()=>openLightbox(arr,i);
 f.addEventListener("click",open);
 f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
 box.appendChild(f);arr.push(f);
+if(window.__pnDecorateNew)window.__pnDecorateNew(f);
 }
 built=end;
 if(built<list.length)queueMore();
@@ -2722,10 +2848,21 @@ addShareBtn(card,v.title);
 return card;
 }
 const vg=$("#vidGrid");
-VIDS.forEach(v=>vg.appendChild(makeVideoCard(v)));
+VIDS.forEach(v=>{const vc=makeVideoCard(v);vg.appendChild(vc);if(window.__pnDecorateNew)window.__pnDecorateNew(vc);});
+/* Static hero portrait fallback to .jpeg/.jfif/.png if a1.jpg is missing */
+const pImg=$("#portraitImg");
+if(pImg){
+  const pCands=imgCandidates("a1");let pCi=0;
+  pImg.addEventListener("error",()=>{
+    if(pImg.dataset.customPortrait==="1")return;
+    pCi++;
+    if(pCi<pCands.length)pImg.src=pCands[pCi];
+  });
+}
 
 /* ============ LIGHTBOX ============ */
 let lbList=null,lbIdx=0;
+window.__pnClearLbList=()=>{lbList=null;};
 function openLightbox(arr,i){lbList=arr;lbIdx=i;renderLb();
 $("#lightbox").classList.add("open");document.body.style.overflow="hidden";$("#lbClose").focus();}
 function renderLb(){
@@ -2785,7 +2922,7 @@ menuBtn.setAttribute("aria-expanded",o);menuBtn.textContent=o?"✕":"☰";});
 $$("#mobileMenu a").forEach(a=>a.addEventListener("click",()=>{mMenu.classList.remove("open");menuBtn.textContent="☰";}));
 
 /* ============ CURSOR GLOW + CUSTOM CURSOR ============ */
-const glow=$("#glow");
+const glow=$("#glow"),curDot=$("#curDot"),curRing=$("#curRing");
 if(matchMedia("(pointer:fine)").matches){
 addEventListener("mousemove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";
 curDot.style.transform="translate("+(e.clientX)+"px,"+(e.clientY)+"px) translate(-50%,-50%)";
