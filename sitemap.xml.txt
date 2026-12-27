@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://parshunepalofficial.github.io/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ne" href="https://parshunepalofficial.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://parshunepalofficial.github.io/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://parshunepalofficial.github.io/?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://parshunepalofficial.github.io/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://parshunepalofficial.github.io/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://parshunepalofficial.github.io/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://parshunepalofficial.github.io/" />
+    <image:image>
+      <image:loc>https://parshunepalofficial.github.io/a1.jpg</image:loc>
+      <image:title>Parshuram Nepal (Parshu Nepal) — Founder Mayor, Mahalaxmi Municipality, Jitpur, Dhankuta</image:title>
+      <image:caption>Official portrait of Parshuram Nepal (पर्शुराम नेपाल), Founder Mayor of Mahalaxmi Municipality, Dhankuta, Nepal and CPN-UML Dhankuta District Secretary.</image:caption>
+    </image:image>
+  </url>
+</urlset>
